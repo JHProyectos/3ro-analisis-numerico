@@ -1,0 +1,11 @@
+# Grabaciones de clase: quedan solo en OneDrive.
+# La de 25-06-26 pesa 168 MB y GitHub rechaza archivos de mas de 100 MB.
+*.m4a
+*.mp3
+*.wav
+
+# Basura de Windows / OneDrive
+Thumbs.db
+desktop.ini
+~$*
+*.tmp

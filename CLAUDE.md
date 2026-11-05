@@ -1,0 +1,456 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Qué es esta carpeta
+
+No es un repositorio de código: es la carpeta de estudio de **Análisis Numérico**
+(UTN FRVT, Ingeniería en Sistemas de Información, 3er año).
+
+Idioma de trabajo: español (rioplatense).
+
+## La materia tiene DOS mitades con libros distintos
+
+Esto es lo primero que hay que tener claro, porque son temas sin relación entre sí y cada
+uno tiene su propio libro, su propia notación y su propio vocabulario.
+
+| | **Mitad 1 — Señales y Sistemas** | **Mitad 2 — Métodos numéricos** |
+|---|---|---|
+| **Cuándo** | hasta septiembre de 2026 | desde el **22/10/2026** |
+| **Libro** | Mata Hernández, *Análisis de sistemas y señales* (UNAM 2017) | **Chapra & Canale, *Métodos numéricos para ingenieros*, 5ª ed.** |
+| **PDF** | `Analisis-de-sistemas-y-señales.pdf` | `Chapra-metodos-numericos-para-ingenieros.pdf` |
+| **Temas** | entrada cero / estado cero, convolución, Laplace, polos | Gauss, pivoteo, LU, inversa, Gauss-Seidel |
+| **Evaluado en** | Parcial 1 + recuperatorio (ya rendidos) | lo que viene |
+| **Sección de acá** | "Mitad 1" (notación, temario, formulario) | "Mitad 2" |
+
+**Ojo con la historia de este archivo:** hasta el 22/10/2026 decía que "el contenido real
+es Señales y Sistemas" y que "no entran métodos numéricos clásicos". Eso valía para la
+primera mitad; **ahora sí entran** y son el tema activo.
+
+Ante cualquier duda de a qué mitad pertenece un ejercicio: si aparecen `h(t)`, `H(s)`,
+`u(t)` o `δ(t)`, es Señales. Si aparecen matrices, pivotes, iteraciones o cifras
+significativas, es Chapra.
+
+---
+
+# MITAD 1 — Señales y Sistemas (Mata Hernández)
+
+## Notación del libro de Señales (verificada contra el PDF)
+
+Usar exactamente esta, que es la del libro base y la de los enunciados de la cátedra:
+
+| Símbolo | Qué es | Dónde lo define el libro |
+|---|---|---|
+| `x(t)` | **la entrada** al sistema o función de excitación | Ec. (3.1)–(3.2), sección 3.2, p. 99 |
+| `y(t)` | la salida / respuesta | Ec. (3.1), p. 99 |
+| `u(t)` | **el escalón unitario** (también `u₋₁(t)`) | Ec. (2.55), sección 2.6.2, p. 71 |
+| `x_f(t)` | la función forzada: combinación lineal de `x(t)` y sus derivadas | Ec. (3.2), p. 99 |
+| `y_zi(t)` | respuesta de entrada cero (*zero input*) | Ec. (3.4), sección 3.3 |
+| `y_zs(t)` | respuesta de estado cero (*zero state*) | Ec. (3.4), sección 3.3 |
+| `δ(t)`, `δ[n]` | impulso unitario / muestra unitaria | secciones 2.6.1 y 2.9.1 |
+| `h(t)` | respuesta al impulso | sección 3.5 |
+| `s` | variable de la **ecuación característica** y de Laplace | p. 102 y cap. 4 |
+| `s_n` (`s₁`, `s₂`, …) | raíces de la ecuación característica = polos | Ec. (3.6), p. 102 |
+| `*` | convolución | sección 3.6 |
+
+**`x(t)` y `u(t)` NO son lo mismo y el libro usa las dos juntas.** Ejemplos textuales del
+libro: *"la entrada es un escalón `x(t) = 10u(t)`"* (problema 3.5) y
+*"`x(t) = e^{kt}u(t)`"* (problema 3.9). El enunciado del parcial 2026 hace lo mismo:
+`x(t) = u(t) − u(t−2)`. No renombrar una por la otra.
+
+**Ecuación característica:** el libro **no usa `λ`**. Supone `y_zi(t) = e^{st}`, así que la
+variable es `s` — la misma de Laplace, y por eso las raíces `s_n` son directamente los
+polos de `H(s)`. Escribir `s + 2 = 0 ⟹ s = −2`, no `λ`.
+
+## Temario de la mitad de Señales
+
+En 2025 el Parcial 1 abarcaba **todo** esto de una vez. En 2026 la cátedra lo partió en
+dos. El temario completo sale de unir los parciales viejos con el nuevo:
+
+| Bloque | Libro | ¿Dónde se evalúa en 2026? |
+|---|---|---|
+| Clasificación de sistemas y señales, funciones singulares | Caps. 1-2 | Parcial 1 (base) |
+| Entrada cero / estado cero / total, transitoria y permanente | 3.3, 3.4 | **Parcial 1** |
+| Respuesta al impulso e integral de convolución continua | 3.5, 3.6 | **Parcial 1** |
+| Transformada de Laplace, transferencia, polos/ceros, estabilidad | Cap. 4 | **Parcial 1** |
+| Tiempo discreto: ecuaciones en diferencias, convolución con deltas | Cap. 5 | Parcial 2 |
+| Transformada Z | Cap. 6 | Parcial 2 (probable) |
+| Serie y transformada de Fourier en TC, respuesta en frecuencia `H(jω)` | Cap. 7 | Parcial 2 |
+| Fourier en tiempo discreto, DFT, FFT | Caps. 8-9 | Parcial 2 (probable) |
+| Muestreo | Cap. 10 | Parcial 2 (probable) |
+
+**La columna "Parcial 2" de esa tabla quedó en duda.** Se armó suponiendo que la segunda
+mitad del año seguiría con Mata Hernández, y el 22/10/2026 la cátedra arrancó con Chapra.
+No está confirmado que Fourier, tiempo discreto, Z, DFT/FFT y muestreo sigan entrando. Los
+parciales viejos de `Parcial/` **ya no son una previsión confiable del Parcial 2**; hasta
+que la cátedra aclare el alcance, tratarlos como material de consulta y no como molde.
+
+## Parcial 1 de 2026 (rendido): el molde de los ejercicios
+
+El enunciado del Parcial 1 original está en `parciales-2026/parcial-1.jpeg` y **resuelto
+paso a paso en `parciales-2026/parcial-1-2026-resuelto.md`**; el del recuperatorio, en
+`parciales-2026/Recuperatorio-parcial-1.jpg` y `recuperatorio-1-2026-resuelto.md`.
+
+**Alcance oficial que tuvo** (captura provista por el alumno): unidades 1 a 4 del
+libro de Mata Hernández, **esencialmente las 3 y 4**. Es decir:
+
+- **Cap. 3** — Análisis de sistemas continuos: 3.3 respuesta de entrada cero / estado cero
+  / total · 3.4 transitoria y permanente · 3.5 respuesta al impulso · 3.6 integral de
+  convolución · 3.7 estabilidad
+- **Cap. 4** — Transformada de Laplace: propiedades, función de transferencia, polos y
+  ceros, respuesta del sistema, estabilidad
+- Caps. 1 y 2 como base (clasificación de sistemas y señales, funciones singulares)
+
+**Quedó afuera** (y hoy no se sabe si vuelve): Fourier (caps. 7-9), tiempo discreto y
+deltas `δ[n]` (cap. 5), transformada Z (cap. 6), muestreo (cap. 10).
+
+## Los 4 tipos de ejercicio del Parcial 1 de 2026
+
+Verificados contra `parciales-2026/parcial-1.jpeg` y contra el índice del libro:
+
+1. **EDO de 1er orden con condición inicial NO nula** → respuesta de entrada cero, de
+   estado cero, total, y separación transitoria/permanente.
+2. **Convolución continua por método gráfico**, con entrada de soporte finito (pulso
+   `u(t) − u(t−T)`) → hay que partir en regiones de superposición y dibujar.
+3. **EDO de 2º orden por Laplace** con condiciones iniciales, a veces con entrada `δ(t)`.
+4. **Preguntas conceptuales breves** (entrada cero vs estado cero, qué es `h(t)`, para qué
+   sirve Laplace).
+
+## Cómo usar el material viejo de `Parcial/`
+
+`Parcial/` contiene los parciales de **2025 y previos**, cuando el Parcial 1 abarcaba todo
+el programa de una vez: incluían **serie exponencial de Fourier** y **convolución discreta
+con deltas**, y no pedían respuesta de entrada cero.
+`Guia_Analisis_Numerico_Parciales.md` y `Parcial/Parciales-resueltos.docx` están
+construidos sobre ellos.
+
+Sirven las partes de Laplace, fracciones parciales, estabilidad, polos/ceros y convolución
+causal, que son las que efectivamente se tomaron en 2026. Los ejercicios de Fourier y de
+convolución discreta quedaron sin usar: **no descartar ese material**, pero tampoco darlo
+por seguro para lo que viene (ver la advertencia en el temario de arriba).
+
+## Formulario de Señales (Parcial 1)
+
+**Laplace de derivadas con condiciones iniciales** — el corazón del parcial 2026:
+
+    L{y'}   = sY(s) − y(0⁻)
+    L{y''}  = s²Y(s) − s·y(0⁻) − y'(0⁻)
+    L{δ(t)} = 1        L{δ(t−t₀)} = e^{−st₀}
+
+**Las dos descomposiciones de la respuesta total** (cortes distintos, no confundir):
+
+    y_total = y_entrada_cero + y_estado_cero      (por origen: CI vs entrada)
+    y_total = y_natural + y_forzada  ≈  transitoria + permanente
+
+`y_zi`: resolver la homogénea con los modos `e^{st}` e imponer las CI.
+`y_zs`: `Y(s) = H(s)X(s)` con CI nulas, o `x*h`.
+
+**Transitoria / permanente — definición textual del libro** (sección 3.4, p. 106). Citarla
+en la hoja: blinda el ítem cuando la permanente crece en vez de tender a una constante.
+
+> *"La respuesta transitoria, si existe, es la parte de la respuesta que tiende a cero
+> conforme t → ∞. La respuesta en estado estable o permanente, es la que no es cero cuando
+> t → ∞."*
+
+El libro **avisa** que esta separación no equivale a entrada cero / estado cero: al listar
+los sinónimos de cada respuesta (sección 3.3) llama a `y_zi` "respuesta transitoria" y a
+`y_zs` "respuesta permanente" pero agrega **"(no siempre correcta)"** en ambos casos.
+
+**Toda la condición inicial le toca a `y_zi`**, porque `y_zs(0⁻) = 0` por definición:
+de `y(0⁻) = y_zi(0⁻) + y_zs(0⁻)` sale `y_zi(0⁻) = y(0⁻)`. El chequeo de que `y_zs(0) = 0`
+es esa propiedad, no una casualidad numérica.
+
+**El libro determina `C` sobre la respuesta TOTAL**, no sobre `y_zi` por separado. Ejemplo
+3.3, textual: *"Donde C es una constante que depende de las condiciones iniciales y se
+determina en la respuesta total"*; el Ejemplo 3.6 escribe `v = v_zi + v_zs` y recién ahí
+evalúa en `0⁻`. Da el mismo resultado (al evaluar la total en `0⁻` el término de estado
+cero se anula solo, lleva `u(t)`), pero si piden "como el libro", ése es el orden.
+
+**Atajo/verificación — Ec. (4.12):** Laplace ya separa las dos respuestas solo, sin
+resolver ninguna homogénea. El libro parte `Y(s)` en dos mitades rotuladas *"Respuesta de
+estado cero `Y_zs(s)`"* y *"Respuesta de entrada cero `Y_zi(s)`"*. Para `y' + a·y = x`:
+
+    sY(s) − y(0⁻) + a·Y(s) = X(s)
+    Y(s) = X(s)/(s+a)  +  y(0⁻)/(s+a)
+           └─ Y_zs ──┘     └─ Y_zi ─┘
+
+**`s` vs `C`:** `s` lo determina el sistema (sus coeficientes) y no cambia con la CI; `C`
+lo determina la CI y no cambia con los coeficientes. `s` es el ADN, `C` es la memoria.
+
+**`0⁻` vs `0⁺`:** en `y_zi` se pueden mezclar (sin entrada no hay salto en el origen). Con
+entrada impulsiva **no**: `δ(t)` mete un salto de 1 en `y'`, así que `y'(0⁺) = y'(0⁻) + 1`.
+La Tabla 4.1 del libro define la derivación con `f^(m−1)(0⁻)` explícitamente.
+
+**El `u(t)` del resultado es una convención de notación**, no un factor para evaluar en
+`0⁻` (si lo evaluás ahí da 0 y parece contradecir la CI). Marca el dominio de validez: el
+libro lo aclara en el caso discreto, *"para indicar que dicha respuesta sólo es válida para
+n ≥ 0"*. Tanto `y_zi(t) = C·e^{−at}, t ≥ 0` como `C·e^{−at}u(t)` son correctas.
+
+**Antitransformadas a reconocer de memoria:**
+
+| `Y(s)` | `y(t)` |
+|---|---|
+| `1/s` | `u(t)` |
+| `1/(s−a)` | `e^{at}u(t)` |
+| `1/s²` | `t·u(t)` |
+| `(s+a)/((s+a)²+ω²)` | `e^{−at}cos(ωt)` |
+| `ω/((s+a)²+ω²)` | `e^{−at}sin(ωt)` |
+
+**Estabilidad:** estable BIBO ⟺ `Re(polos) < 0`. Factor `(s−a)` con a>0 → inestable;
+`(s+a)` con a>0 → estable.
+
+**`y_zs` por convolución — el profesor lo pide así** (es más corto para 1er orden). Para
+`y' + a·y = x` la respuesta al impulso es siempre `h(t) = e^{−at}u(t)` (el δ deja `y(0⁺)=1`
+y después el sistema evoluciona libre con su modo natural). Entonces:
+
+    y_zs(t) = ∫₀ᵗ x(τ)·e^{−a(t−τ)} dτ = e^{−at} ∫₀ᵗ x(τ)e^{aτ} dτ
+
+El truco es separar `e^{−a(t−τ)} = e^{−at}·e^{aτ}`: el primero sale de la integral, el
+segundo se suma al exponente de cada término de la entrada y queda una sola exponencial por
+término. Los límites `0 ≤ τ ≤ t` salen de intersectar `u(τ)` con `u(t−τ)`; de ahí sale el
+`u(t)` del resultado (justificarlo, no agregarlo al final). No olvidar evaluar el límite
+inferior: ese término es el que hace `y_zs(0) = 0`.
+
+**Cuándo cada método:** 1er orden + entrada exponencial/escalón → convolución (~6 renglones
+vs ~12, sin fracciones parciales). 2º orden, polos complejos, o entrada con retardos
+(`u(t−2)`, `δ(t−1)`) → Laplace.
+
+**Convolución causal con escalón** (caso fácil, sigue valiendo):
+
+    h(t) = K·e^{−at}u(t), x(t) = u(t)  ⟹  y(t) = (K/a)(1 − e^{−at})u(t)
+
+**Convolución gráfica con soporte finito** (caso del parcial 2026): partir en regiones.
+Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcial
+(`0≤τ≤t`), total (`0≤τ≤T`). Verificar continuidad en cada frontera.
+
+## Errores típicos en Señales
+
+- Olvidar el `u(t)` en el resultado final.
+- Confundir el factor `s+2` con un polo en `+2`; el polo está en `−2`.
+- No completar cuadrado antes de antitransformar (`s²+4s+5 = (s+2)²+1`).
+- Al igualar polinomios, escribir siempre `0s² + 0s + 1 = ...` para no perder los ceros.
+- **Ir directo a `Y=HX` cuando hay condición inicial no nula** — hay que separar entrada
+  cero y estado cero.
+- En convolución gráfica con pulso, olvidar la tercera región (`t ≥ T`) o no verificar
+  continuidad en la frontera.
+
+## Discrepancias conocidas en el material de Señales
+
+- **`Parcial/ejercicio4-rec2.jpg` está mal.** Resuelve `y[n] = x[n+2]*h[n]` con la
+  sumatoria desde `m=0` y descarta los índices negativos. Da `−2δ[n] − 2δ[n−2]`; lo
+  correcto es `2δ[n+3] + 4δ[n+2] + 2δ[n+1] + 2δ[n] − 2δ[n−2]`. Tenerlo presente si se
+  vuelve sobre esa hoja.
+- En `Parcial/Parciales-resueltos.docx` el ej. 3 del Parcial 1 viejo aparece transcripto
+  como `x(t)=e^(j3t)`; el original dice `e^(j√3 t)`. El resultado `|H|=2, ∠=−π/3` sale
+  con √3. `Guia_Analisis_Numerico_Parciales.md` ya lo tiene corregido.
+
+---
+
+# MITAD 2 — Métodos numéricos (Chapra)
+
+**Estado actual de la materia desde el 22/10/2026.** Libro:
+`Chapra-metodos-numericos-para-ingenieros.pdf` (Chapra & Canale, *Métodos numéricos para
+ingenieros*, 5ª ed., McGraw-Hill 2007, en español).
+
+El mapa completo y comentado está en **`chapra-parte3/00-contexto-parte3.md`**: fórmulas,
+diagrama de decisión para elegir método, qué practicar a mano, errores típicos y
+vocabulario. Lo de acá es el resumen operativo.
+
+## Dónde está cada cosa en el PDF de Chapra
+
+**Offset del PDF: página impresa + 24 = página del PDF.** La p. 233 del libro es la 257
+del PDF. Útil para `pdftotext -f N -l M`.
+
+La **Parte 3 — Ecuaciones algebraicas lineales** va de la p. 233 a la 351 (caps. 9 a 12):
+
+| Cap. | Título | Págs. libro | Contenido |
+|---|---|---|---|
+| **9** | Eliminación de Gauss | 247–281 | 9.1 sistemas chicos (gráfico, Cramer, eliminación de incógnitas) · 9.2 Gauss simple · 9.3 dificultades · 9.4 pivoteo y escalamiento · 9.7 Gauss-Jordan |
+| **10** | Descomposición LU e inversión | 282–304 | 10.1 LU · 10.2 matriz inversa · 10.3 normas y número de condición |
+| **11** | Matrices especiales y Gauss-Seidel | 305–326 | 11.1 bandeadas, Thomas, Cholesky · 11.2 Gauss-Seidel, convergencia, relajación |
+| **12** | Estudio de casos | 327–348 | reactores · armaduras · **circuitos con resistores** · masa-resorte |
+
+Secciones del libro que conviene usar como guía:
+
+- **PT3.2** (p. 236) — repaso de álgebra matricial.
+- **Tabla PT3.1** (p. 246) — los **14 objetivos de estudio** de la parte. Es el temario
+  explícito; usarla como lista de control.
+- **Epílogo PT3.4–PT3.6** (p. 349) — **tabla PT3.2** (comparación de métodos) y **tabla
+  PT3.3** (todos los algoritmos resumidos). El libro dice textual que sirve *"antes de los
+  exámenes"*.
+
+## Notación de Chapra
+
+| Símbolo | Qué es |
+|---|---|
+| `[A]{x} = {b}` | el sistema: matriz de coeficientes, incógnitas, términos independientes |
+| `a_ij` | elemento en el **renglón `i`, columna `j`** (el primer subíndice siempre es la fila) |
+| `[A|b]` | matriz aumentada: el formato de trabajo del cap. 9 |
+| `[L]`, `[U]` | triangular inferior y superior de la descomposición LU |
+| `{d}` | vector intermedio: `[L]{d}={b}` hacia adelante, `[U]{x}={d}` hacia atrás |
+| `[A]⁻¹` | inversa; `a⁻¹_ij` = respuesta del componente `i` a un estímulo unitario en `j` |
+| `Cond[A]` | número de condición, `‖A‖·‖A⁻¹‖` |
+| `HBW`, `BW` | ancho de media banda y ancho de banda; `BW = 2·HBW + 1` |
+| `ε_a`, `ε_s` | error relativo porcentual aproximado y tolerancia (criterio de paro) |
+| `λ` | factor de relajación en Gauss-Seidel |
+
+Interpretación física que usa el libro en toda la parte: las `a` son las **propiedades del
+sistema**, las `b` las **funciones forzadas**, las `x` la **respuesta**. Es el único puente
+conceptual con la mitad de Señales.
+
+## Formulario de la Parte 3
+
+**Eliminación de Gauss** — dos fases:
+
+    Eliminación hacia adelante:  f = a_ik / a_kk ;  fila_i ← fila_i − f · fila_k
+    Sustitución hacia atrás:     x_n = b_n / a_nn
+                                 x_i = (b_i − Σ_{j>i} a_ij·x_j) / a_ii
+
+**Determinante** desde la triangular, con un cambio de signo por cada intercambio de
+renglones del pivoteo:
+
+    D = (−1)^p · a_11 · a'_22 · a''_33 · …
+
+**Pivoteo parcial:** antes de eliminar con la fila `k`, buscar en la columna `k` el
+elemento de **mayor valor absoluto** de ahí para abajo e intercambiar renglones. Es la
+técnica central del cap. 9.
+
+**Descomposición LU** — se descompone una vez y se reusa con cada `{b}`:
+
+    [A] = [L][U]
+    [L]{d} = {b}    (sustitución hacia adelante)
+    [U]{x} = {d}    (sustitución hacia atrás)
+
+Los factores `f` de la eliminación de Gauss **son** los elementos de `[L]`.
+
+**Matriz inversa:** resolver `[A]{x} = {e_j}` para cada columna `j` de la identidad.
+
+**Número de condición:**
+
+    Cond[A] = ‖A‖ · ‖A⁻¹‖  ≥ 1
+
+Regla práctica del libro: si `Cond[A] ≈ 10^c` y los coeficientes tienen `t` cifras
+significativas, la solución es confiable hasta `t − c` cifras.
+
+**Cholesky** (simétricas), `[A] = [L][L]ᵀ`, para el renglón `k`:
+
+    l_ki = (a_ki − Σ_{j=1}^{i−1} l_ij·l_kj) / l_ii
+    l_kk = √(a_kk − Σ_{j=1}^{k−1} l_kj²)
+
+**Gauss-Seidel** — el único método **iterativo**:
+
+    x_i = (b_i − Σ_{j≠i} a_ij·x_j) / a_ii
+
+Cada valor recién calculado se usa **inmediatamente** en la ecuación siguiente, dentro de
+la misma iteración. (Si se guardan todos los nuevos para la iteración siguiente, eso es
+**Jacobi**, no Gauss-Seidel.)
+
+    Criterio de paro:   ε_a,i = |(x_i^j − x_i^{j−1}) / x_i^j| · 100 % < ε_s
+    Convergencia:       |a_ii| > Σ_{j≠i} |a_ij|   (dominancia diagonal, estricta, por fila)
+    Relajación:         x_i ← λ·x_i^nuevo + (1−λ)·x_i^viejo
+
+`0<λ<1` bajorrelajación (frena, sirve para hacer converger lo que divergía); `1<λ<2`
+sobrerrelajación o SOR (acelera lo que ya converge); `λ=1` es Gauss-Seidel común.
+
+**Qué método usar:** un solo `{b}` → Gauss con pivoteo parcial. Varios `{b}` o hace falta
+la inversa → LU. Tridiagonal → Thomas. Simétrica definida positiva → Cholesky (no requiere
+pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
+
+## Errores típicos en Chapra
+
+- Olvidar que **el pivoteo cambia el signo del determinante**.
+- Usar los valores **viejos** dentro de la misma iteración de Gauss-Seidel: eso es Jacobi.
+- Confundir **dominancia diagonal** (`|a_ii| > Σ|a_ij|`, estricta y por fila) con "el
+  mayor de la fila".
+- Aplicar Gauss-Seidel sin chequear dominancia y dar por buena una divergencia.
+- En LU, mezclar cuál sistema va hacia adelante (`[L]{d}={b}`) y cuál hacia atrás
+  (`[U]{x}={d}`).
+- No arrastrar suficientes cifras en la eliminación y después culpar al método.
+- En Cholesky, olvidar la **raíz cuadrada** en la diagonal.
+
+## Discrepancias conocidas en el material de Chapra
+
+- **Errata en el Ejemplo 9.5 (p. 258), eliminación de Gauss simple.** La edición en
+  español imprime el sistema triangular final como `10.0200 x3 = 70.0843` y repite
+  `10.0200` en la división. **El coeficiente correcto es `10.0120`**: es el valor que
+  tenía `a_33` *antes* del tercer paso de eliminación y quedó sin actualizar. Se verifica
+  de dos formas: rehaciendo el paso (`10.0200 − (−0.0271302)(−0.293333) = 10.0120`) y
+  dividiendo, porque el propio libro da `x3 = 7.00003` y `70.0843/10.0200 = 6.99444`,
+  mientras que `70.0843/10.0120 = 7.00003`. Queda documentado en
+  `chapra-parte3/01-eliminacion-de-gauss.md`.
+
+## Incógnitas pendientes de la Mitad 2
+
+- No se sabe si ya vieron las **Partes 1 y 2 de Chapra** (errores de redondeo y cifras
+  significativas; raíces de ecuaciones). La Parte 3 las usa de refilón: el criterio de
+  paro de Gauss-Seidel es el error relativo porcentual de la Parte 1. **Preguntar antes de
+  dar por supuesto ese fondo.**
+- No hay todavía ningún parcial ni práctica de esta mitad en la carpeta, así que **no hay
+  molde de ejercicios**. Lo de `chapra-parte3/00-contexto-parte3.md` es una previsión
+  razonada, no un dato de la cátedra.
+
+---
+
+## Inventario de material
+
+**Mitad 2 — Chapra (tema activo):**
+
+| Archivo | Qué es | Utilidad |
+|---|---|---|
+| `Chapra-metodos-numericos-para-ingenieros.pdf` | **Libro base actual** (5ª ed. en español). Parte 3 = pp. 233–351 | Máxima |
+| `chapra-parte3/00-contexto-parte3.md` | Mapa comentado de la Parte 3: fórmulas, diagrama de decisión, qué practicar | Máxima |
+| `chapra-parte3/01-eliminacion-de-gauss.md` | Método + Ejemplo 9.5 resuelto paso a paso, pivoteo (Ej. 9.9), errores típicos y un ejercicio de práctica con respuesta | Máxima |
+| `chapra-parte3/02-metodos-de-eliminacion.md` | La familia completa de métodos exactos (gráfico, Cramer, Gauss, pivoteo, Gauss-Jordan, LU, Thomas, Cholesky): qué los diferencia, el mismo sistema por Gauss y Gauss-Jordan, conteo de FLOP | Máxima |
+
+**Mitad 1 — Señales (ya evaluada):**
+
+| Archivo | Qué es | Utilidad |
+|---|---|---|
+| `Analisis-de-sistemas-y-señales.pdf` | Libro de la primera mitad (Mata Hernández, UNAM 2017) | Alta para Señales |
+| `parciales-2026/parcial-1.jpeg` + `parcial-1-2026-resuelto.md` | Parcial 1 de 2026 y su resolución paso a paso | Alta para Señales |
+| `parciales-2026/Recuperatorio-parcial-1.jpg` + `recuperatorio-1-2026-resuelto.md` | Recuperatorio y su resolución | Alta para Señales |
+| `parciales-2026/simulacro-*.md` | Simulacros con resolución | Práctica |
+| `Guia_Analisis_Numerico_Parciales.md` | Guía extensa del alumno. Muy buena en Laplace/complejos | Alta para Señales |
+| `Parcial/Parciales-resueltos.docx` | 3 parciales de 2025 resueltos + estrategias | Consulta |
+| `Parcial/*.jpg`, `*.jpeg` | Enunciados originales de los parciales de 2025 | Consulta |
+| `Parcial/Parciales_.pdf` | Redundante con la segunda mitad del docx | Baja |
+| `Parcial/laplace.pdf` | Tabla de Laplace escaneada (solo imagen) | Consulta |
+| `Oppenheim ... Signals & Systems` + `[SOLUTION]` | Bibliografía complementaria, en inglés | Ejercicios extra |
+| `Clase_1.docx`, `Clase_29-5-25.docx` | Apuntes de clase mínimos. El de 29/5 cubre convolución gráfica | Baja |
+| `Parcial/*.m4a` | Grabaciones de clase (~200 MB) | **No transcribibles acá** |
+
+## Herramientas disponibles en este entorno
+
+- **No hay Python, Node, MATLAB ni Octave.** No proponer scripts para verificar cuentas.
+  Esto pesa más en la mitad de Chapra, donde la tentación de "lo verifico con código" es
+  constante: **las cuentas van a mano, igual que en el parcial.**
+- `pdftotext` (mingw64) sirve para el **libro de Chapra** (offset: página impresa + 24 =
+  página del PDF), para el libro UNAM y para `Parciales_.pdf`. **No sirve** para
+  `laplace.pdf` ni para los jpg/jpeg (escaneos sin capa de texto): esos se leen con la
+  herramienta Read, que los interpreta como imagen.
+- Los `.docx` se leen con `unzip` + limpieza de `word/document.xml`. Las fórmulas OMML
+  quedan como texto concatenado y a veces pierden símbolos — contrastar siempre contra el
+  enunciado original en imagen.
+- Las grabaciones `.m4a` no se pueden transcribir acá.
+- **Cuidado con heredocs en Bash** para escribir estos `.md`: el contenido matemático los
+  rompe. Usar la herramienta Write.
+
+## Cómo ayudar en esta carpeta
+
+- **Primero, ubicar el ejercicio en una de las dos mitades** y decirlo. Si tiene `h(t)`,
+  `H(s)`, `u(t)` o `δ(t)` es Señales; si tiene matrices, pivotes o iteraciones es Chapra.
+  No mezclar notaciones ni libros.
+- **Resolver siempre paso a paso numerado** ("Paso 1... Paso 2..."), mostrando el álgebra
+  intermedia. Es el formato que la cátedra espera en la hoja y el que el alumno ya usa.
+  En Chapra eso significa mostrar **la matriz aumentada después de cada eliminación**, o
+  **cada iteración completa** con su `ε_a`, no solo el resultado.
+- Cerrar cada resolución con un **chequeo**:
+  - *Señales:* evaluar en `t=0` contra la condición inicial, verificar continuidad en las
+    fronteras de tramos, o `lim_{t→∞} y(t) = lim_{s→0} s·Y(s)` si el sistema es estable.
+  - *Chapra:* **sustituir la solución en las ecuaciones originales**. Para LU, verificar
+    que `[L][U] = [A]`; para la inversa, que `[A][A]⁻¹ = [I]`; para Gauss-Seidel, mirar si
+    `ε_a` está bajando de verdad.
+- Material nuevo va en la carpeta de su mitad: **Chapra → `chapra-parte3/`**, Señales →
+  `parciales-2026/`.
+- Los `.md` que lee el alumno van escritos para **mdreader** (ver el CLAUDE.md global):
+  `[TOC]`, KaTeX, bloques `mermaid` y `grafico`, sin HTML ni notas al pie.
