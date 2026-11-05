@@ -256,6 +256,25 @@ El mapa completo y comentado está en **`chapra-parte3/00-contexto-parte3.md`**:
 diagrama de decisión para elegir método, qué practicar a mano, errores típicos y
 vocabulario. Lo de acá es el resumen operativo.
 
+## El plan de estudio: leer `chapra-parte3/PLAN.md` PRIMERO
+
+**`chapra-parte3/PLAN.md` es el índice vivo de esta mitad.** Divide la Parte 3 en **12
+puntos, uno por sesión**, en orden de dependencia, y lleva marcado cuáles están hechos y
+qué archivo dejó cada uno.
+
+Al empezar cualquier sesión sobre Chapra:
+
+1. **Leer `PLAN.md`** antes que nada, para saber qué se cubrió y qué sigue.
+2. Si el alumno dice *"seguimos con el plan, punto N"* o pregunta *"¿en qué punto
+   quedamos?"*, la respuesta sale de ahí.
+3. Al terminar un punto: **marcar su casilla** en `PLAN.md`, anotar el archivo que dejó,
+   y agregar una línea a la **bitácora** del final si pasó algo que convenga recordar
+   (fecha de parcial, cambio de alcance, aclaración del profe).
+
+Cada punto deja un `.md` numerado en `chapra-parte3/`. La numeración de los archivos va
+corrida respecto de la de los puntos, porque el punto 1 dejó el `00-`; el propio `PLAN.md`
+dice qué archivo corresponde a cada punto.
+
 ## Dónde está cada cosa en el PDF de Chapra
 
 **Offset del PDF: página impresa + 24 = página del PDF.** La p. 233 del libro es la 257
@@ -397,6 +416,7 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 
 | Archivo | Qué es | Utilidad |
 |---|---|---|
+| `chapra-parte3/PLAN.md` | **El índice vivo**: 12 puntos, uno por sesión, con el estado de cada uno y la bitácora. Leerlo primero | Máxima |
 | `Chapra-metodos-numericos-para-ingenieros.pdf` | **Libro base actual** (5ª ed. en español). Parte 3 = pp. 233–351 | Máxima |
 | `chapra-parte3/00-contexto-parte3.md` | Mapa comentado de la Parte 3: fórmulas, diagrama de decisión, qué practicar | Máxima |
 | `chapra-parte3/01-eliminacion-de-gauss.md` | Método + Ejemplo 9.5 resuelto paso a paso, pivoteo (Ej. 9.9), errores típicos y un ejercicio de práctica con respuesta | Máxima |
