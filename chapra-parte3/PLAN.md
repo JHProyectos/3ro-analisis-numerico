@@ -2,6 +2,29 @@
 
 [TOC]
 
+## Aviso: para el Parcial 2 este plan no manda
+
+El **5/11/2026** se confirmó el alcance del Parcial 2 (25/11, 17:00): de Chapra entra
+**solo el capítulo 9**, secciones **1, 2, 3, 4, 6 y 7**, y **como teoría**. No entran los
+capítulos 10, 11 ni 12.
+
+Qué significa para este plan:
+
+| Punto | ¿Entra en el Parcial 2? |
+|---|---|
+| 1, 2, 3 (hechos) | ✅ cubren 9.1, 9.2 y 9.7 |
+| **4** Dificultades (9.3, 9.4) | ✅ **falta hacerlo** |
+| **5** Gauss-Jordan e inversa (9.7) | ⚠️ solo la parte de Gauss-Jordan |
+| 6 LU · 7 Inversa · 8 Condición | ❌ |
+| 9 Thomas y Cholesky · 10 Gauss-Seidel | ❌ |
+| 11 Casos · 12 Repaso | ❌ |
+
+**Falta además la sección 9.6 (sistemas de ecuaciones no lineales), que no tiene punto en
+este plan.** Se cubre en el punto 8 del plan del parcial.
+
+> Mientras falte para el 25/11, el índice vivo es
+> **`parciales-2026/parcial-2/PLAN-parcial-2.md`**. Este plan vuelve a mandar después.
+
 ## Cómo funciona este plan
 
 Un **punto por sesión**. Cada punto cubre un tema completo, se puede hacer de una sentada,
@@ -254,4 +277,5 @@ alcance, temas que agregue o saque.
 | Fecha | Qué pasó |
 |---|---|
 | 22/10/2026 | La cátedra arranca la Parte 3 de Chapra. Se hacen los puntos 1, 2 y 3. |
+| 05/11/2026 | Se confirma el alcance del Parcial 2 (25/11, 17:00): de Chapra solo el cap. 9 (secciones 1, 2, 3, 4, 6 y 7) y como **teoría**. Los caps. 10 a 12 quedan afuera, así que los puntos 6 a 12 de este plan no son prioridad hasta después del parcial. Aparece un hueco: la sección 9.6 (no lineales) no tiene punto acá. El índice activo pasa a ser `parciales-2026/parcial-2/PLAN-parcial-2.md`. |
 | | |

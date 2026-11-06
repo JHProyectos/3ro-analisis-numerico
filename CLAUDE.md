@@ -31,6 +31,31 @@ Ante cualquier duda de a qué mitad pertenece un ejercicio: si aparecen `h(t)`, 
 `u(t)` o `δ(t)`, es Señales. Si aparecen matrices, pivotes, iteraciones o cifras
 significativas, es Chapra.
 
+## TEMA ACTIVO: el Parcial 2 es el 25/11/2026 a las 17:00
+
+**Es un parcial mixto: cruza las dos mitades.** El alcance está confirmado por la foto
+`parciales-2026/parcial-2/temas-parcial-2.jpeg`:
+
+| Qué | Libro | Cómo entra |
+|---|---|---|
+| **Cap. 5 completo** (tiempo discreto) | Mata Hernández | **práctica** |
+| **Cap. 7, secciones 1 a 4** (serie de Fourier en TC) | Mata Hernández | **práctica** |
+| **Cap. 9, secciones 1, 2, 3, 4, 6 y 7** | Chapra | **teoría** |
+
+El profe marcó además que las **Ecs. (7.11) y (7.16)** del libro de Señales van en el
+parcial: son la forma cosenoidal y la forma trigonométrica de la serie de Fourier
+(pp. 268–269 del libro, 275–276 del PDF).
+
+**El plan de estudio vive en `parciales-2026/parcial-2/PLAN-parcial-2.md`.** Tiene 10
+puntos, uno por sesión, con el estado de cada uno, el calendario y una bitácora. **Leerlo
+primero** al empezar cualquier sesión sobre el Parcial 2, igual que se hace con
+`chapra-parte3/PLAN.md` para la Parte 3.
+
+Lo que **no** entra: caps. 6, 8, 9 y 10 de Señales (transformada Z, Fourier discreto,
+DFT/FFT, muestreo), las secciones 7.5 a 7.7 (transformada de Fourier continua), y los
+caps. 10, 11 y 12 de Chapra (LU, inversa, condición, Thomas, Cholesky, Gauss-Seidel,
+casos de ingeniería).
+
 ---
 
 # MITAD 1 — Señales y Sistemas (Mata Hernández)
@@ -73,23 +98,28 @@ dos. El temario completo sale de unir los parciales viejos con el nuevo:
 | Entrada cero / estado cero / total, transitoria y permanente | 3.3, 3.4 | **Parcial 1** |
 | Respuesta al impulso e integral de convolución continua | 3.5, 3.6 | **Parcial 1** |
 | Transformada de Laplace, transferencia, polos/ceros, estabilidad | Cap. 4 | **Parcial 1** |
-| Tiempo discreto: ecuaciones en diferencias, convolución con deltas | Cap. 5 | Parcial 2 |
-| Transformada Z | Cap. 6 | Parcial 2 (probable) |
-| Serie y transformada de Fourier en TC, respuesta en frecuencia `H(jω)` | Cap. 7 | Parcial 2 |
-| Fourier en tiempo discreto, DFT, FFT | Caps. 8-9 | Parcial 2 (probable) |
-| Muestreo | Cap. 10 | Parcial 2 (probable) |
+| Tiempo discreto: ecuaciones en diferencias, convolución con deltas | Cap. 5 | **Parcial 2** (confirmado, todo) |
+| Transformada Z | Cap. 6 | **No entra** |
+| Serie de Fourier en TC, función propia, `H(jω)` | 7.1 a 7.4 | **Parcial 2** (confirmado) |
+| Transformada de Fourier en TC | 7.5 a 7.7 | **No entra** |
+| Fourier en tiempo discreto, DFT, FFT | Caps. 8-9 | **No entra** |
+| Muestreo | Cap. 10 | **No entra** |
 
-**La columna "Parcial 2" de esa tabla quedó en duda.** Se armó suponiendo que la segunda
-mitad del año seguiría con Mata Hernández, y el 22/10/2026 la cátedra arrancó con Chapra.
-No está confirmado que Fourier, tiempo discreto, Z, DFT/FFT y muestreo sigan entrando. Los
-parciales viejos de `Parcial/` **ya no son una previsión confiable del Parcial 2**; hasta
-que la cátedra aclare el alcance, tratarlos como material de consulta y no como molde.
+**La columna se confirmó el 5/11/2026** con la foto del alcance
+(`parciales-2026/parcial-2/temas-parcial-2.jpeg`). El Parcial 2 toma, de Señales, el
+**cap. 5 completo** y el **cap. 7 solo hasta la sección 7.4**, los dos como *práctica*.
+Todo lo demás de Mata Hernández queda afuera.
+
+Eso devuelve valor al material viejo de `Parcial/`: los parciales de 2025 incluían
+**serie exponencial de Fourier** y **convolución discreta con deltas**, que son
+justamente los temas centrales de este parcial. Vuelven a ser molde, con los reparos
+anotados en "Discrepancias conocidas".
 
 ## Parcial 1 de 2026 (rendido): el molde de los ejercicios
 
-El enunciado del Parcial 1 original está en `parciales-2026/parcial-1.jpeg` y **resuelto
-paso a paso en `parciales-2026/parcial-1-2026-resuelto.md`**; el del recuperatorio, en
-`parciales-2026/Recuperatorio-parcial-1.jpg` y `recuperatorio-1-2026-resuelto.md`.
+El enunciado del Parcial 1 original está en `parciales-2026/parcial-1/parcial-1.jpeg` y **resuelto
+paso a paso en `parciales-2026/parcial-1/parcial-1-2026-resuelto.md`**; el del recuperatorio, en
+`parciales-2026/parcial-1/Recuperatorio-parcial-1.jpg` y `recuperatorio-1-2026-resuelto.md`.
 
 **Alcance oficial que tuvo** (captura provista por el alumno): unidades 1 a 4 del
 libro de Mata Hernández, **esencialmente las 3 y 4**. Es decir:
@@ -106,7 +136,7 @@ deltas `δ[n]` (cap. 5), transformada Z (cap. 6), muestreo (cap. 10).
 
 ## Los 4 tipos de ejercicio del Parcial 1 de 2026
 
-Verificados contra `parciales-2026/parcial-1.jpeg` y contra el índice del libro:
+Verificados contra `parciales-2026/parcial-1/parcial-1.jpeg` y contra el índice del libro:
 
 1. **EDO de 1er orden con condición inicial NO nula** → respuesta de entrada cero, de
    estado cero, total, y separación transitoria/permanente.
@@ -243,6 +273,26 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
 - En `Parcial/Parciales-resueltos.docx` el ej. 3 del Parcial 1 viejo aparece transcripto
   como `x(t)=e^(j3t)`; el original dice `e^(j√3 t)`. El resultado `|H|=2, ∠=−π/3` sale
   con √3. `Guia_Analisis_Numerico_Parciales.md` ya lo tiene corregido.
+- **Errata en el Ejemplo 7.6 (p. 272), serie de Fourier de la señal cuadrada.** El
+  renglón intermedio de la integral imprime
+
+      a_k = (1/T) ∫ e^{−jkω₀t} dt = −(1/T) · e^{−jkω₀t}/(kω₀T) |
+
+  con **dos errores en ese denominador**: le falta la `j` y le sobra una `T` (el `T` ya
+  está en el `1/T` de afuera). Lo correcto es `jkω₀` solo, porque la primitiva de
+  `e^{−jkω₀t}` es `e^{−jkω₀t}/(−jkω₀)`. El renglón siguiente **sí** escribe `jkω₀` bien,
+  así que es un error de un solo renglón, no del razonamiento. Parece que se copió el
+  denominador `kω₀T` del resultado final hacia el paso intermedio.
+
+  **El resultado final `a_k = 2/(kω₀T)·sin(kω₀T₁)` es correcto.** El `2` que aparece sin
+  justificar sale de la identidad de Euler `e^{jθ} − e^{−jθ} = 2j·sin θ`, paso que el
+  libro se saltea. La `T` del denominador final viene del `1/T` de afuera, no de la
+  integración. Se verifica con el inciso b: con `T=4`, `T₁=1`, `ω₀=π/2` queda
+  `a_k = sin(kπ/2)/(kπ)`, que es lo que el libro usa después.
+
+  Vale la pena saberlo porque **el Ejemplo 7.6 es el ejemplo donde el libro aplica la Ec.
+  (7.11)**, una de las dos que el profe marcó para el Parcial 2. El ejemplo está resuelto
+  y explicado entero en `parciales-2026/parcial-2/ejemplo-7-6-explicado.md`.
 
 ---
 
@@ -256,11 +306,25 @@ El mapa completo y comentado está en **`chapra-parte3/00-contexto-parte3.md`**:
 diagrama de decisión para elegir método, qué practicar a mano, errores típicos y
 vocabulario. Lo de acá es el resumen operativo.
 
+## Qué parte de Chapra entra en el Parcial 2
+
+**Solo el capítulo 9, y solo las secciones 1, 2, 3, 4, 6 y 7 — como teoría.** No entran
+los caps. 10, 11 ni 12. Eso deja fuera del Parcial 2 los puntos 6 a 11 del
+`chapra-parte3/PLAN.md` (LU, inversa, normas y condición, Thomas, Cholesky, Gauss-Seidel,
+casos de ingeniería): siguen siendo material de la materia, pero **no son prioridad hasta
+después del 25/11**.
+
+Lo que falta cubrir del alcance del parcial: **9.3** entera, **9.4** completa
+(escalamiento, pivoteo completo) y **9.6** (sistemas no lineales, Newton-Raphson
+multidimensional con el Jacobiano), que no figuraba en ningún punto del plan viejo.
+La sección 9.5 (sistemas complejos) **no entra**.
+
 ## El plan de estudio: leer `chapra-parte3/PLAN.md` PRIMERO
 
 **`chapra-parte3/PLAN.md` es el índice vivo de esta mitad.** Divide la Parte 3 en **12
 puntos, uno por sesión**, en orden de dependencia, y lleva marcado cuáles están hechos y
-qué archivo dejó cada uno.
+qué archivo dejó cada uno. Para lo que entra en el Parcial 2, el índice que manda es
+`parciales-2026/parcial-2/PLAN-parcial-2.md`.
 
 Al empezar cualquier sesión sobre Chapra:
 
@@ -401,35 +465,46 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 ## Incógnitas pendientes de la Mitad 2
 
 - No se sabe si ya vieron las **Partes 1 y 2 de Chapra** (errores de redondeo y cifras
-  significativas; raíces de ecuaciones). La Parte 3 las usa de refilón: el criterio de
-  paro de Gauss-Seidel es el error relativo porcentual de la Parte 1. **Preguntar antes de
-  dar por supuesto ese fondo.**
+  significativas; raíces de ecuaciones). **Ahora importa más que antes**, porque la
+  sección 9.6 (que sí entra en el Parcial 2) se apoya en el **método de Newton-Raphson de
+  una variable**, que es el cap. 6, de la Parte 2. **Preguntar antes de dar por supuesto
+  ese fondo.**
+- No está claro qué significa "teoría" para el cap. 9: preguntas a desarrollar, multiple
+  choice, o si igual puede caer una eliminación numérica. **Preguntarlo.**
 - No hay todavía ningún parcial ni práctica de esta mitad en la carpeta, así que **no hay
-  molde de ejercicios**. Lo de `chapra-parte3/00-contexto-parte3.md` es una previsión
-  razonada, no un dato de la cátedra.
+  molde de ejercicios de Chapra**. Lo de `chapra-parte3/00-contexto-parte3.md` es una
+  previsión razonada, no un dato de la cátedra.
 
 ---
 
 ## Inventario de material
 
-**Mitad 2 — Chapra (tema activo):**
+**Parcial 2 (tema activo, 25/11/2026):**
 
 | Archivo | Qué es | Utilidad |
 |---|---|---|
-| `chapra-parte3/PLAN.md` | **El índice vivo**: 12 puntos, uno por sesión, con el estado de cada uno y la bitácora. Leerlo primero | Máxima |
+| `parciales-2026/parcial-2/PLAN-parcial-2.md` | **El índice vivo del Parcial 2**: alcance confirmado, 10 puntos, calendario y bitácora. Leerlo primero | Máxima |
+| `parciales-2026/parcial-2/temas-parcial-2.jpeg` | La foto del pizarrón con el alcance y la fecha. Es la fuente del alcance | Máxima |
+| `parciales-2026/parcial-2/ejemplo-7-6-explicado.md` | El Ejemplo 7.6 (serie de Fourier de la señal cuadrada) resuelto paso a paso, con la errata del libro y el origen del factor 2 | Máxima |
+
+**Mitad 2 — Chapra:**
+
+| Archivo | Qué es | Utilidad |
+|---|---|---|
+| `chapra-parte3/PLAN.md` | Índice de la Parte 3 completa: 12 puntos. Para el Parcial 2 solo aplican los puntos 4 y 5 | Alta |
 | `Chapra-metodos-numericos-para-ingenieros.pdf` | **Libro base actual** (5ª ed. en español). Parte 3 = pp. 233–351 | Máxima |
 | `chapra-parte3/00-contexto-parte3.md` | Mapa comentado de la Parte 3: fórmulas, diagrama de decisión, qué practicar | Máxima |
 | `chapra-parte3/01-eliminacion-de-gauss.md` | Método + Ejemplo 9.5 resuelto paso a paso, pivoteo (Ej. 9.9), errores típicos y un ejercicio de práctica con respuesta | Máxima |
 | `chapra-parte3/02-metodos-de-eliminacion.md` | La familia completa de métodos exactos (gráfico, Cramer, Gauss, pivoteo, Gauss-Jordan, LU, Thomas, Cholesky): qué los diferencia, el mismo sistema por Gauss y Gauss-Jordan, conteo de FLOP | Máxima |
 
-**Mitad 1 — Señales (ya evaluada):**
+**Mitad 1 — Señales (el cap. 5 y el 7 son tema activo del Parcial 2):**
 
 | Archivo | Qué es | Utilidad |
 |---|---|---|
 | `Analisis-de-sistemas-y-señales.pdf` | Libro de la primera mitad (Mata Hernández, UNAM 2017) | Alta para Señales |
-| `parciales-2026/parcial-1.jpeg` + `parcial-1-2026-resuelto.md` | Parcial 1 de 2026 y su resolución paso a paso | Alta para Señales |
-| `parciales-2026/Recuperatorio-parcial-1.jpg` + `recuperatorio-1-2026-resuelto.md` | Recuperatorio y su resolución | Alta para Señales |
-| `parciales-2026/simulacro-*.md` | Simulacros con resolución | Práctica |
+| `parciales-2026/parcial-1/parcial-1.jpeg` + `parcial-1-2026-resuelto.md` | Parcial 1 de 2026 y su resolución paso a paso | Alta para Señales |
+| `parciales-2026/parcial-1/Recuperatorio-parcial-1.jpg` + `recuperatorio-1-2026-resuelto.md` | Recuperatorio y su resolución | Alta para Señales |
+| `parciales-2026/parcial-1/simulacro-*.md` | Simulacros con resolución | Práctica |
 | `Guia_Analisis_Numerico_Parciales.md` | Guía extensa del alumno. Muy buena en Laplace/complejos | Alta para Señales |
 | `Parcial/Parciales-resueltos.docx` | 3 parciales de 2025 resueltos + estrategias | Consulta |
 | `Parcial/*.jpg`, `*.jpeg` | Enunciados originales de los parciales de 2025 | Consulta |
@@ -470,7 +545,8 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
   - *Chapra:* **sustituir la solución en las ecuaciones originales**. Para LU, verificar
     que `[L][U] = [A]`; para la inversa, que `[A][A]⁻¹ = [I]`; para Gauss-Seidel, mirar si
     `ε_a` está bajando de verdad.
-- Material nuevo va en la carpeta de su mitad: **Chapra → `chapra-parte3/`**, Señales →
-  `parciales-2026/`.
+- Material nuevo va en la carpeta que corresponde: lo del **Parcial 2 de Señales**
+  (caps. 5 y 7) → `parciales-2026/parcial-2/`; lo de **Chapra** → `chapra-parte3/`; lo
+  del Parcial 1 → `parciales-2026/parcial-1/`.
 - Los `.md` que lee el alumno van escritos para **mdreader** (ver el CLAUDE.md global):
   `[TOC]`, KaTeX, bloques `mermaid` y `grafico`, sin HTML ni notas al pie.
