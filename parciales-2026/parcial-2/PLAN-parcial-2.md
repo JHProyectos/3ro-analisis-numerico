@@ -125,7 +125,7 @@ de Chapra).
 - [ ] **7.** Chapra 9.3 y 9.4: dificultades, pivoteo, escalamiento
 - [ ] **8.** Chapra 9.6 y 9.7 + repaso de 9.1–9.2
 - [ ] **9.** El resumen único: hoja de fórmulas del Parcial 2
-- [ ] **10.** Tres simulacros con resolución
+- [x] **10.** Tres simulacros con resolución → `simulacro-1.md` a `simulacro-3.md` y sus `-resuelto.md`
 
 ---
 
@@ -335,6 +335,8 @@ transcribir a mano si se permite hoja. Estructura propuesta:
 
 ### 10. Tres simulacros con resolución
 
+> **Hecho el 24/11/2026.** Los tres simulacros están escritos, con resolución paso a paso y verificación en cada ejercicio. Cubren, entre los tres: raíz real simple, raíz doble y par complejo en TD; convolución por deltas, por tabla de productos y con `h[n]` no causal; serie de Fourier de un diente de sierra, de un pulso par y de una señal impar; y valor propio con coseno, con varias armónicas y con seno.
+
 **Deja:** `simulacro-1.md` … `simulacro-3.md` y sus `-resuelto.md`
 
 Mismo formato que los simulacros del Parcial 1, que funcionaron bien. Estructura de cada
@@ -462,4 +464,4 @@ plan:
 | Fecha | Qué pasó |
 |---|---|
 | 05/11/2026 | Llega la foto con el alcance del Parcial 2. Se arma este plan. Quedan afuera los caps. 6, 8, 9 y 10 de Señales y los caps. 10, 11 y 12 de Chapra. |
-| 24/11/2026 | Se arranca el plan recien hoy, con el parcial al dia siguiente. Se hacen los puntos 1 y 5 y se reemplaza el calendario por el de las ultimas horas. Queda resuelto el signo de la Ec. (7.16): usar 7.16 con + junto con 7.14. Despues se hace el punto 2 (convolucion discreta), con el ejercicio4-rec2 rehecho bien. Despues el punto 3 (respuestas y estabilidad en TD): se confirma que la variable caracteristica del libro es **z**, no **r**, y aparece la trampa de las dos convenciones de indices (Ecs. 5.25 vs 5.44). Despues el punto 4 (funcion propia y valor propio): se verifica que el ejercicio viejo de |H|=2, angulo −pi/3 es el mismo denominador s²+2s+5 del Ejemplo 7.5 con K=8. **Con esto queda completo el calendario de las ultimas horas: puntos 1, 2, 3, 4 y 5 hechos.** Sin hacer, conscientemente: 6, 7, 8, 9 y 10. |
+| 24/11/2026 | Se arranca el plan recien hoy, con el parcial al dia siguiente. Se hacen los puntos 1 y 5 y se reemplaza el calendario por el de las ultimas horas. Queda resuelto el signo de la Ec. (7.16): usar 7.16 con + junto con 7.14. Despues se hace el punto 2 (convolucion discreta), con el ejercicio4-rec2 rehecho bien. Despues el punto 3 (respuestas y estabilidad en TD): se confirma que la variable caracteristica del libro es **z**, no **r**, y aparece la trampa de las dos convenciones de indices (Ecs. 5.25 vs 5.44). Despues el punto 4 (funcion propia y valor propio): se verifica que el ejercicio viejo de |H|=2, angulo −pi/3 es el mismo denominador s²+2s+5 del Ejemplo 7.5 con K=8. **Con esto queda completo el calendario de las ultimas horas: puntos 1, 2, 3, 4 y 5 hechos.** Despues se hace el punto 10: los tres simulacros con resolucion. La teoria de Chapra para el ejercicio 5 de cada uno se extrajo del libro en el momento, asi que los `-resuelto` tapan en parte el hueco de los puntos 7 y 8. Sin hacer, conscientemente: 6, 7, 8 y 9. |
