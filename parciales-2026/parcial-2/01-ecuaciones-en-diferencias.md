@@ -19,8 +19,8 @@ no estás aprendiendo conceptos nuevos: estás aprendiendo a escribirlos de otra
 | $\delta(t)$ | $\delta[n]$ | de distribución a número |
 | $u(t)$ | $u[n]$ | igual, pero con escalones |
 | $\int$ convolución | $\sum$ convolución | integral → sumatoria |
-| modos $e^{st}$ | modos $r^n$ | **la variable es $r$, no $s$** |
-| estable: $\mathrm{Re}(s) < 0$ | estable: $\lvert r \rvert < 1$ | **semiplano → círculo** |
+| modos $e^{st}$ | modos $z^n$ | **la variable es $z$, no $s$** |
+| estable: $\mathrm{Re}(s) < 0$ | estable: $\lvert z \rvert < 1$ | **semiplano → círculo** |
 
 > **Los corchetes no son decoración.** $x[n]$ solo existe para $n$ entero. Preguntar
 > cuánto vale $x[1.5]$ no tiene sentido. Escribir $x(n)$ con paréntesis en el parcial es
