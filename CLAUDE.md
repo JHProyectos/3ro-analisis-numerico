@@ -76,6 +76,9 @@ Usar exactamente esta, que es la del libro base y la de los enunciados de la cá
 | `h(t)` | respuesta al impulso | sección 3.5 |
 | `s` | variable de la **ecuación característica** y de Laplace | p. 102 y cap. 4 |
 | `s_n` (`s₁`, `s₂`, …) | raíces de la ecuación característica = polos | Ec. (3.6), p. 102 |
+| `z` | variable de la ecuación característica **en tiempo discreto** (se supone `y_zi[n] = zⁿ`) | Ecs. (5.28)–(5.30) |
+| `z_m` (`z₁`, `z₂`, …) | valores característicos = raíces de `Σ a_m zᵐ = 0` | Ec. (5.29) |
+| `x_f[n]`, `h_f[n]` | excitación discreta y su respuesta al impulso (distinta de `h[n]`) | Ecs. (5.25), (5.34) |
 | `*` | convolución | sección 3.6 |
 
 **`x(t)` y `u(t)` NO son lo mismo y el libro usa las dos juntas.** Ejemplos textuales del
@@ -86,6 +89,11 @@ libro: *"la entrada es un escalón `x(t) = 10u(t)`"* (problema 3.5) y
 **Ecuación característica:** el libro **no usa `λ`**. Supone `y_zi(t) = e^{st}`, así que la
 variable es `s` — la misma de Laplace, y por eso las raíces `s_n` son directamente los
 polos de `H(s)`. Escribir `s + 2 = 0 ⟹ s = −2`, no `λ`.
+
+**En tiempo discreto (cap. 5) la variable es `z`, no `s`.** El libro supone
+`y_zi[n] = zⁿ` y la característica queda `Σ a_m zᵐ = 0` (Ecs. 5.28–5.30). Y el criterio
+de estabilidad cambia con ella: en TC es `Re(s) < 0`, en TD es `|z| < 1`. Confundirlos
+es el error clásico del capítulo 5.
 
 ## Temario de la mitad de Señales
 
@@ -269,10 +277,14 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
 - **`Parcial/ejercicio4-rec2.jpg` está mal.** Resuelve `y[n] = x[n+2]*h[n]` con la
   sumatoria desde `m=0` y descarta los índices negativos. Da `−2δ[n] − 2δ[n−2]`; lo
   correcto es `2δ[n+3] + 4δ[n+2] + 2δ[n+1] + 2δ[n] − 2δ[n−2]`. Tenerlo presente si se
-  vuelve sobre esa hoja.
+  vuelve sobre esa hoja. **Está rehecho paso a paso en `parciales-2026/parcial-2/02-convolucion-discreta.md`.**
 - En `Parcial/Parciales-resueltos.docx` el ej. 3 del Parcial 1 viejo aparece transcripto
   como `x(t)=e^(j3t)`; el original dice `e^(j√3 t)`. El resultado `|H|=2, ∠=−π/3` sale
   con √3. `Guia_Analisis_Numerico_Parciales.md` ya lo tiene corregido.
+  **Dato útil (verificado 24/11):** ese ejercicio es el **mismo sistema del Ejemplo 7.5
+  del libro**. Cualquier `H(s) = K/(s²+2s+5)` evaluada en `s = j√3` da `∠H = −π/3` y
+  `|H| = K/4`; con `K = 8` sale `|H| = 2`. O sea que la cátedra ya tomó el ejercicio de
+  función propia, con el denominador del 7.5 y otro numerador.
 - **Errata en el Ejemplo 7.6 (p. 272), serie de Fourier de la señal cuadrada.** El
   renglón intermedio de la integral imprime
 
@@ -293,6 +305,23 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
   Vale la pena saberlo porque **el Ejemplo 7.6 es el ejemplo donde el libro aplica la Ec.
   (7.11)**, una de las dos que el profe marcó para el Parcial 2. El ejemplo está resuelto
   y explicado entero en `parciales-2026/parcial-2/ejemplo-7-6-explicado.md`.
+- **Problema de signo en la Ec. (7.16) y alrededores (p. 269).** El libro imprime
+  `Im{a_k} = (1/T)∫x·sin(kω₀t)dt` **sin el signo menos** que sale del `e^{−jkω₀t}`. Por eso
+  quedan dos definiciones incompatibles de `c_k` en la misma página: vía la fase
+  (Ecs. 7.12–7.13) `c_k = 2·Im{a_k}` y la serie **resta** el término de seno; vía las
+  integrales (Ec. 7.14) `c_k = (2/T)∫x·sin` y la Ec. (7.16) lo **suma**. Las dos son
+  correctas por separado, pero los `c_k` difieren en signo y **no se pueden mezclar**.
+  **Lo que hay que usar: la Ec. (7.16) con el `+` junto con la Ec. (7.14)** — esa pareja es
+  la serie trigonométrica clásica. Verificado con `x(t)=sin(ω₀t)`, que esa combinación
+  reconstruye bien y la otra invierte. Desarrollado en
+  `parciales-2026/parcial-2/05-serie-de-fourier.md`.
+- **Dos convenciones de coeficientes `a_m` en el cap. 5, numeradas al revés.** No es
+  errata, pero confunde: la Ec. (5.25) escribe `Σ a_m y[n+m]` (adelantos) y la Ec. (5.44)
+  escribe `Σ a_k y[n−k]` (atrasos). Para el mismo sistema `y[n+2]+3y[n+1]+2y[n]`, el
+  Ejemplo 5.11 da `a₀=2, a₁=3, a₂=1` y el Ejemplo 5.7 da `a₀=1, a₁=3, a₂=2`. **Importa
+  porque la Ec. (5.35) usa el `a_N` de la 5.25**, o sea el del adelanto más alto: con la
+  otra convención, `h_f[n]` sale mal escalada. Documentado en
+  `parciales-2026/parcial-2/03-respuestas-tiempo-discreto.md`.
 
 ---
 
@@ -486,6 +515,11 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 | `parciales-2026/parcial-2/PLAN-parcial-2.md` | **El índice vivo del Parcial 2**: alcance confirmado, 10 puntos, calendario y bitácora. Leerlo primero | Máxima |
 | `parciales-2026/parcial-2/temas-parcial-2.jpeg` | La foto del pizarrón con el alcance y la fecha. Es la fuente del alcance | Máxima |
 | `parciales-2026/parcial-2/ejemplo-7-6-explicado.md` | El Ejemplo 7.6 (serie de Fourier de la señal cuadrada) resuelto paso a paso, con la errata del libro y el origen del factor 2 | Máxima |
+| `parciales-2026/parcial-2/01-ecuaciones-en-diferencias.md` | **Punto 1**: notación TD, orden, método recursivo, `δ[n]`/`u[n]`/`r[n]` y la propiedad de muestreo (Ec. 5.12). Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/02-convolucion-discreta.md` | **Punto 2**: `h[n]`, la suma de convolución (Ecs. 5.17 a 5.23), de dónde salen los límites de la sumatoria, los tres métodos, el atajo de las deltas y **`ejercicio4-rec2.jpg` rehecho bien**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/03-respuestas-tiempo-discreto.md` | **Punto 3**: ecuación característica en `z`, `y_zi`/`y_zs`/total en TD, el método del libro para `h_f[n]` y `h[n]` (Ecs. 5.34, 5.35, 5.41), estabilidad `\|z\|<1` por cuatro caminos y la **tabla comparativa TC ↔ TD**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/04-funcion-propia.md` | **Punto 4**: función propia y valor propio (Ecs. 7.1–7.3), las dos formas de sacar `H(s)`, la receta "magnitud multiplica / fase suma", los Ejemplos 7.1 a 7.5 y el **puente con el Parcial 1**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/05-serie-de-fourier.md` | **Punto 5**: las tres formas de la serie (exponencial, 7.11 y 7.16), los puentes entre ellas, simetrías, Dirichlet y la onda cuadrada impar resuelta. **Resuelve el problema de signo de la Ec. (7.16)** | Máxima |
 
 **Mitad 2 — Chapra:**
 

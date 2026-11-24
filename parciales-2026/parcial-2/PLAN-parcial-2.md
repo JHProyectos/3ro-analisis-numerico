@@ -116,11 +116,11 @@ de Chapra).
 
 ### Estado
 
-- [ ] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3)
-- [ ] **2.** Respuesta al impulso y suma de convolución (5.4)
-- [ ] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6)
-- [ ] **4.** Función propia y valor propio (7.1–7.2)
-- [ ] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) — **sesión doble**
+- [x] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3) → `01-ecuaciones-en-diferencias.md`
+- [x] **2.** Respuesta al impulso y suma de convolución (5.4) → `02-convolucion-discreta.md`
+- [x] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6) → `03-respuestas-tiempo-discreto.md`
+- [x] **4.** Función propia y valor propio (7.1–7.2) → `04-funcion-propia.md`
+- [x] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) → `05-serie-de-fourier.md`
 - [ ] **6.** Propiedades de la serie y espectros (7.4)
 - [ ] **7.** Chapra 9.3 y 9.4: dificultades, pivoteo, escalamiento
 - [ ] **8.** Chapra 9.6 y 9.7 + repaso de 9.1–9.2
@@ -174,12 +174,12 @@ gusta.
 
 **Libro:** 5.5–5.6 (pp. 198–214) · **Deja:** `03-respuestas-tiempo-discreto.md`
 
-- La ecuación característica en TD: se supone $y_{zi}[n] = r^n$ y queda un polinomio en
-  `r`. **Ojo: acá la variable es `r` (o `z`), no `s`.** El `s` era de tiempo continuo.
+- La ecuación característica en TD: se supone $y_{zi}[n] = z^n$ y queda un polinomio en
+  `z`. **Ojo: la variable del libro es `z`, no `r` ni `s`** (verificado en las Ecs. 5.28–5.30 y en los Ejemplos 5.9 y 5.13). El `s` era de tiempo continuo.
 - $y_{zi}[n]$, $y_{zs}[n]$ y total, con el mismo corte conceptual del capítulo 3 pero en
   discreto.
 - Raíces repetidas y raíces complejas: qué forma toma la solución.
-- **Estabilidad en TD (5.6):** el criterio es $|r_i| < 1$ (dentro del círculo unitario),
+- **Estabilidad en TD (5.6):** el criterio es $|z_i| < 1$ (dentro del círculo unitario),
   **no** `Re < 0`. Confundirlos es el error clásico.
 - Tabla comparativa TC ↔ TD de una página: es media respuesta conceptual del parcial.
 
@@ -253,17 +253,13 @@ Lo que la sesión tiene que dejar resuelto:
 > chequeo final con la serie de Leibniz. **Leerlo antes de encarar este punto**: adelanta
 > buena parte de la sesión.
 
-> **Un signo a verificar contra el libro en papel.** En el desarrollo previo a la Ec.
-> (7.16) el texto escribe la suma como `[b_k cos − c_k sin]` (con menos), pero la Ec.
-> (7.16) la imprime con `+`. También define `Im{a_k} = (1/T)∫x sin`, cuando de
-> $a_k = \frac{1}{T}\int x\,e^{-jk\omega_0 t}dt$ sale con signo menos. **Abrir esas dos
-> páginas en el PDF y mirarlas antes de copiar la fórmula a la hoja**: p. 268–269 del
-> libro, p. 275–276 del PDF.
->
-> Esto dejó de ser una sospecha teórica: **tres páginas más adelante hay una errata
-> confirmada** (el Ejemplo 7.6, ver abajo), donde justamente se pierde una `j`. Esta zona
-> del libro tiene problemas de tipografía con los símbolos complejos, así que **cualquier
-> fórmula de acá hay que rehacerla a mano antes de confiar en ella**.
+> **El signo de la Ec. (7.16): resuelto.** Lo que estaba en duda ya está zanjado en
+> `05-serie-de-fourier.md`. En resumen: al libro se le pierde el signo menos en
+> `Im{a_k} = −(1/T)∫x sin`, y eso deja dos definiciones de `c_k` con signo opuesto en la
+> misma página. **Para el parcial: usar la Ec. (7.16) con el `+` junto con la Ec. (7.14).**
+> Esa pareja es la serie trigonométrica clásica y es correcta; está verificada con
+> $x(t)=\sin(\omega_0 t)$, que la reconstruye bien. El renglón intermedio con el menos es
+> el que hay que ignorar.
 
 **Pedilo así:** *"Punto 5 del plan del Parcial 2: serie de Fourier, las tres formas."*
 
@@ -379,10 +375,15 @@ Los tres bloques —capítulo 5, capítulo 7 y Chapra— son **independientes en
 pueden intercalar como convenga. Lo único rígido es: 1 antes que 2 y 3; 4 antes que 5
 antes que 6; el resumen después de los contenidos; los simulacros al final.
 
-## Calendario sugerido
+## Calendario
 
-Veinte días, diez puntos, con margen. Dos puntos por semana al principio y el cierre
-concentrado:
+> ### 🔴 El calendario original venció
+>
+> Se armó el 5/11 para veinte días. **El 24/11 el plan arrancó recién por el punto 1**,
+> con el parcial al día siguiente. Los diez puntos ya no entran: lo que sigue es el plan
+> de las últimas horas, no el original.
+
+### El original (venció, queda como referencia)
 
 | Semana | Días | Puntos | Carga |
 |---|---|---|---|
@@ -390,6 +391,28 @@ concentrado:
 | 2 | 12 al 18/11 | 3, 5, 6 | la semana pesada: Fourier entero |
 | 3 | 19 al 22/11 | 7, 8, 9 | Chapra y el resumen |
 | Final | 23 al 24/11 | 10 | simulacros y repaso del resumen |
+
+### El real: las últimas horas
+
+El parcial es el **25/11 a las 17:00**. Desde la tarde del 24 quedan, con suerte, unas
+diez horas útiles. Con eso **no entran diez puntos: entran cuatro o cinco**, y hay que
+elegirlos por rendimiento, no por orden.
+
+| Cuándo | Qué | Por qué |
+|---|---|---|
+| **Tarde del 24** | Punto 1 ✅ · Punto 5 (Fourier) | El 5 es el único tema que el profe nombró por ecuación. Es lo más seguro del parcial. |
+| **Noche del 24** | Punto 2 (convolución discreta) | El tema más tomado del cap. 5 y el más parecido a lo que ya cayó. |
+| **Mañana del 25** | Punto 3 (entrada cero / estado cero en TD) · Punto 4 (valor propio) | El 3 es el tipo 1 del Parcial 1 traducido; el 4 es media carilla y rinde. |
+| **Mediodía del 25** | Leer el resumen y el Ejemplo 7.6 | Repaso, no material nuevo. |
+
+**Lo que se deja afuera conscientemente:** el punto 6 (propiedades de la serie), los
+puntos 7 y 8 (Chapra) y el punto 10 (simulacros). Chapra entra como teoría y lo que ya
+está en `chapra-parte3/01-eliminacion-de-gauss.md` y `02-metodos-de-eliminacion.md` cubre
+9.1, 9.2 y 9.7 — leerlos es más barato que estudiar 9.3, 9.4 y 9.6 desde cero.
+
+> **Dormir cuenta como estudiar.** Un parcial a las 17:00 se rinde mejor con seis horas de
+> sueño y cuatro temas sólidos que con diez temas leídos por encima a las cuatro de la
+> mañana.
 
 ```grafico
 tipo: barras
@@ -439,4 +462,4 @@ plan:
 | Fecha | Qué pasó |
 |---|---|
 | 05/11/2026 | Llega la foto con el alcance del Parcial 2. Se arma este plan. Quedan afuera los caps. 6, 8, 9 y 10 de Señales y los caps. 10, 11 y 12 de Chapra. |
-| | |
+| 24/11/2026 | Se arranca el plan recien hoy, con el parcial al dia siguiente. Se hacen los puntos 1 y 5 y se reemplaza el calendario por el de las ultimas horas. Queda resuelto el signo de la Ec. (7.16): usar 7.16 con + junto con 7.14. Despues se hace el punto 2 (convolucion discreta), con el ejercicio4-rec2 rehecho bien. Despues el punto 3 (respuestas y estabilidad en TD): se confirma que la variable caracteristica del libro es **z**, no **r**, y aparece la trampa de las dos convenciones de indices (Ecs. 5.25 vs 5.44). Despues el punto 4 (funcion propia y valor propio): se verifica que el ejercicio viejo de |H|=2, angulo −pi/3 es el mismo denominador s²+2s+5 del Ejemplo 7.5 con K=8. **Con esto queda completo el calendario de las ultimas horas: puntos 1, 2, 3, 4 y 5 hechos.** Sin hacer, conscientemente: 6, 7, 8, 9 y 10. |
