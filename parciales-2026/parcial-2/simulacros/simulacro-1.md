@@ -1,6 +1,6 @@
 # Simulacro 1 — Parcial 2 (Análisis Numérico 2026)
 
-Calcado de la proporción del alcance confirmado en `temas-parcial-2.jpeg`:
+Calcado de la proporción del alcance confirmado en `../temas-parcial-2.jpeg`:
 cap. 5 y cap. 7 (1 a 4) de Mata Hernández como **práctica**, cap. 9 de Chapra
 como **teoría**.
 

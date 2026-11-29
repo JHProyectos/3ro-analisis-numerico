@@ -212,7 +212,7 @@ reales, y el resultado sale mal — en particular se perderían las muestras de
 $y[-2]$ y $y[-1]$, que existen justamente porque el sistema es no causal.
 
 > **Es el mismo error de la hoja `Parcial/ejercicio4-rec2.jpg`**, documentado en
-> `02-convolucion-discreta.md`. Los límites se **deducen intersecando soportes**,
+> `../teoria/02-convolucion-discreta.md`. Los límites se **deducen intersecando soportes**,
 > nunca se escriben de memoria.
 
 ---
@@ -274,7 +274,7 @@ $$\boxed{\,x(t) = \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k}\sin(k\pi 
 > **Usar la Ec. (7.16) con el signo $+$ junto con la Ec. (7.14)**, que es la
 > pareja consistente. El libro tiene un problema de signo en esa página: si se
 > mezcla con la definición vía la fase (Ecs. 7.12–7.13), la serie sale invertida.
-> Está desarrollado en `05-serie-de-fourier.md`.
+> Está desarrollado en `../teoria/05-serie-de-fourier.md`.
 
 ### c) Los `a_k` por los puentes
 
@@ -536,29 +536,44 @@ hay que **iterar**, porque $[Z]$ y $\{F_i\}$ cambian en cada paso. La curva se
 reemplaza por su tangente, se resuelve el problema lineal, y se vuelve a
 linealizar en el punto nuevo.
 
-### e) El costo `n³/3` al duplicar las ecuaciones
+### e) El costo cúbico al duplicar las ecuaciones
 
-Si el esfuerzo crece como $n^3/3$, duplicar el número de ecuaciones multiplica el
-trabajo por
+> **Corregido el 29/11/2026.** Este inciso decía antes que el costo era $n^3/3$. El
+> conteo del libro (Tabla 9.1) es **$2n^3/3$**: cuenta por separado las
+> multiplicaciones/divisiones ($\approx n^3/3$) y las sumas/restas ($\approx n^3/3$), y
+> **suma las dos**. El $n^3/3$ es solo la mitad. **Esta pregunta cayó textual en el
+> parcial del 25/11.**
 
-$$\frac{(2n)^3/3}{n^3/3} = 2^3 = \boxed{8}$$
+El costo de la eliminación de Gauss, según la Tabla 9.1:
 
-**Ocho veces más operaciones**, no el doble.
-
-| $n$ | FLOP aproximados ($n^3/3$) |
+| Etapa | FLOP |
 |---|---|
-| 10 | $\approx 333$ |
-| 20 | $\approx 2\,667$ |
-| 100 | $\approx 333\,000$ |
-| 200 | $\approx 2{,}7$ millones |
+| Eliminación hacia adelante | $\dfrac{2n^3}{3} + O(n^2)$ |
+| Sustitución hacia atrás | $n^2 + O(n)$ |
+| **Total** | $\dfrac{2n^3}{3} + O(n^2)$ |
+
+Como el esfuerzo crece con el **cubo** de $n$, duplicar el número de ecuaciones
+multiplica el trabajo por
+
+$$\frac{2(2n)^3/3}{2n^3/3} = 2^3 = \boxed{8}$$
+
+**Ocho veces más operaciones**, no el doble. El factor $2/3$ se cancela: la conclusión
+no depende de la constante, solo del exponente.
+
+| $n$ | FLOP aproximados ($2n^3/3$) |
+|---|---|
+| 10 | $\approx 667$ |
+| 20 | $\approx 5\,333$ |
+| 100 | $\approx 667\,000$ |
+| 200 | $\approx 5{,}3$ millones |
 
 Consecuencias prácticas:
 
-- El **término $n^3/3$ domina** sobre los de orden $n^2$ (la sustitución hacia
+- El **término cúbico domina** sobre los de orden $n^2$ (la sustitución hacia
   atrás), así que para sistemas grandes casi todo el tiempo se va en la
   eliminación hacia adelante. Optimizar la sustitución no sirve de nada.
 - Por eso tiene sentido la **descomposición LU**: si hay que resolver con varios
-  vectores $\{b\}$ distintos, se hace **una sola vez** el trabajo $n^3/3$ y
+  vectores $\{b\}$ distintos, se hace **una sola vez** el trabajo $2n^3/3$ y
   después cada $\{b\}$ nuevo cuesta sólo $n^2$. Con Gauss habría que repetir
   todo desde cero cada vez.
 - Y por eso, para sistemas muy grandes, **dispersos y diagonalmente dominantes**,

@@ -31,10 +31,40 @@ Ante cualquier duda de a qué mitad pertenece un ejercicio: si aparecen `h(t)`, 
 `u(t)` o `δ(t)`, es Señales. Si aparecen matrices, pivotes, iteraciones o cifras
 significativas, es Chapra.
 
-## TEMA ACTIVO: el Parcial 2 es el 25/11/2026 a las 17:00
+## TEMA ACTIVO: el Parcial 2 YA SE RINDIÓ (25/11/2026). Ahora apunta al recuperatorio
 
-**Es un parcial mixto: cruza las dos mitades.** El alcance está confirmado por la foto
-`parciales-2026/parcial-2/temas-parcial-2.jpeg`:
+El enunciado real está en `parciales-2026/parcial-2/parcial-tomado/parcial-2-2026.jpeg` y **resuelto,
+comparado con lo que habíamos preparado, en `parcial-2-2026-resuelto.md`**. Leer ese
+archivo antes que nada: tiene el molde real de los ejercicios.
+
+**El parcial tuvo CUATRO ejercicios, no cinco**, y fue más mecánico que los simulacros:
+pide resultados directos, no justificaciones ni análisis de estabilidad.
+
+| Ej. | Qué pidió |
+|---|---|
+| 1 | $h[n]$ de tres sistemas en TD (uno FIR, dos recursivos). Sin condiciones iniciales |
+| 2 | $h(t)=5e^{-4t}u(t)$ con entrada $\frac12 e^{j4t}$: salida amplificada y desfasada |
+| 3 | Diente de sierra: $T$, $\omega_0$, $a_k$, **espectros de $\lvert a_k\rvert$ y $\theta_k$**, y la Ec. (7.11) hasta el 5º armónico |
+| 4 | Teoría: FLOP de Gauss · pivoteo parcial · **métodos para resolver EDO** |
+
+**EL ALCANCE ESCRITO NO AGOTÓ LO QUE ENTRÓ.** Dos sorpresas, las dos documentadas en
+`parcial-tomado/parcial-2-2026-resuelto.md`:
+
+- **Métodos para EDO** (Euler, Heun, Runge-Kutta) son la **Parte 7 de Chapra, caps. 25
+  y 26**, y cayeron igual pese a que el pizarrón decía "cap. 9".
+- **Los espectros de magnitud y fase** son la sección **7.4**, que estaba en el alcance
+  pero era el punto 6 del plan y había quedado sin cubrir.
+
+Lo que **no** cayó, pese a estar en el alcance escrito: convolución discreta, entrada
+cero / estado cero en TD, estabilidad $\lvert z\rvert<1$, Chapra 9.3 y 9.6.
+
+**Para el recuperatorio:** hay tres simulacros nuevos con el molde real
+(`simulacros/simulacro-4.md` a `simulacro-6.md`) y los tres viejos siguen sirviendo como práctica
+más exigente.
+
+### El alcance que se había anunciado
+
+Foto del pizarrón: `parciales-2026/parcial-2/temas-parcial-2.jpeg`.
 
 | Qué | Libro | Cómo entra |
 |---|---|---|
@@ -277,7 +307,7 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
 - **`Parcial/ejercicio4-rec2.jpg` está mal.** Resuelve `y[n] = x[n+2]*h[n]` con la
   sumatoria desde `m=0` y descarta los índices negativos. Da `−2δ[n] − 2δ[n−2]`; lo
   correcto es `2δ[n+3] + 4δ[n+2] + 2δ[n+1] + 2δ[n] − 2δ[n−2]`. Tenerlo presente si se
-  vuelve sobre esa hoja. **Está rehecho paso a paso en `parciales-2026/parcial-2/02-convolucion-discreta.md`.**
+  vuelve sobre esa hoja. **Está rehecho paso a paso en `parciales-2026/parcial-2/teoria/02-convolucion-discreta.md`.**
 - En `Parcial/Parciales-resueltos.docx` el ej. 3 del Parcial 1 viejo aparece transcripto
   como `x(t)=e^(j3t)`; el original dice `e^(j√3 t)`. El resultado `|H|=2, ∠=−π/3` sale
   con √3. `Guia_Analisis_Numerico_Parciales.md` ya lo tiene corregido.
@@ -304,7 +334,7 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
 
   Vale la pena saberlo porque **el Ejemplo 7.6 es el ejemplo donde el libro aplica la Ec.
   (7.11)**, una de las dos que el profe marcó para el Parcial 2. El ejemplo está resuelto
-  y explicado entero en `parciales-2026/parcial-2/ejemplo-7-6-explicado.md`.
+  y explicado entero en `parciales-2026/parcial-2/teoria/ejemplo-7-6-explicado.md`.
 - **Problema de signo en la Ec. (7.16) y alrededores (p. 269).** El libro imprime
   `Im{a_k} = (1/T)∫x·sin(kω₀t)dt` **sin el signo menos** que sale del `e^{−jkω₀t}`. Por eso
   quedan dos definiciones incompatibles de `c_k` en la misma página: vía la fase
@@ -314,14 +344,14 @@ Con pulso de ancho `T` y `h` causal salen tres: sin solapamiento (`t<0`), parcia
   **Lo que hay que usar: la Ec. (7.16) con el `+` junto con la Ec. (7.14)** — esa pareja es
   la serie trigonométrica clásica. Verificado con `x(t)=sin(ω₀t)`, que esa combinación
   reconstruye bien y la otra invierte. Desarrollado en
-  `parciales-2026/parcial-2/05-serie-de-fourier.md`.
+  `parciales-2026/parcial-2/teoria/05-serie-de-fourier.md`.
 - **Dos convenciones de coeficientes `a_m` en el cap. 5, numeradas al revés.** No es
   errata, pero confunde: la Ec. (5.25) escribe `Σ a_m y[n+m]` (adelantos) y la Ec. (5.44)
   escribe `Σ a_k y[n−k]` (atrasos). Para el mismo sistema `y[n+2]+3y[n+1]+2y[n]`, el
   Ejemplo 5.11 da `a₀=2, a₁=3, a₂=1` y el Ejemplo 5.7 da `a₀=1, a₁=3, a₂=2`. **Importa
   porque la Ec. (5.35) usa el `a_N` de la 5.25**, o sea el del adelanto más alto: con la
   otra convención, `h_f[n]` sale mal escalada. Documentado en
-  `parciales-2026/parcial-2/03-respuestas-tiempo-discreto.md`.
+  `parciales-2026/parcial-2/teoria/03-respuestas-tiempo-discreto.md`.
 
 ---
 
@@ -482,6 +512,13 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 
 ## Discrepancias conocidas en el material de Chapra
 
+- **El conteo de FLOP de la eliminación de Gauss es `2n³/3`, no `n³/3`.** El libro
+  (Tabla 9.1, p. 261) cuenta **por separado** las multiplicaciones/divisiones (`≈ n³/3`)
+  y las sumas/restas (`≈ n³/3`), y **suma las dos**. La sustitución hacia atrás agrega
+  `n²`, despreciable. Total: `2n³/3 + O(n²)`. **Cayó textual en el Parcial 2 de 2026.**
+  `chapra-parte3/02-metodos-de-eliminacion.md` ya lo tenía bien;
+  `parciales-2026/parcial-2/simulacros/simulacro-3-resuelto.md` decía `n³/3` y quedó corregido el
+  29/11/2026.
 - **Errata en el Ejemplo 9.5 (p. 258), eliminación de Gauss simple.** La edición en
   español imprime el sistema triangular final como `10.0200 x3 = 70.0843` y repite
   `10.0200` en la división. **El coeficiente correcto es `10.0120`**: es el valor que
@@ -498,29 +535,48 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
   sección 9.6 (que sí entra en el Parcial 2) se apoya en el **método de Newton-Raphson de
   una variable**, que es el cap. 6, de la Parte 2. **Preguntar antes de dar por supuesto
   ese fondo.**
-- No está claro qué significa "teoría" para el cap. 9: preguntas a desarrollar, multiple
-  choice, o si igual puede caer una eliminación numérica. **Preguntarlo.**
-- No hay todavía ningún parcial ni práctica de esta mitad en la carpeta, así que **no hay
-  molde de ejercicios de Chapra**. Lo de `chapra-parte3/00-contexto-parte3.md` es una
-  previsión razonada, no un dato de la cátedra.
+- ~~No está claro qué significa "teoría" para el cap. 9.~~ **Resuelto por el parcial del
+  25/11/2026:** son **preguntas cortas a desarrollar**, tres por parcial, de media
+  carilla cada una. No cayó ninguna cuenta numérica de Chapra.
+- ~~No hay molde de ejercicios de Chapra.~~ **Ahora sí lo hay:**
+  `parciales-2026/parcial-2/parcial-tomado/parcial-2-2026.jpeg`, ejercicio 4.
+- **Las EDO entran aunque no estén en el alcance escrito.** El parcial preguntó por los
+  métodos numéricos para resolver EDO, que son la **Parte 7 de Chapra**: cap. 25 (Euler,
+  Heun, punto medio, Runge-Kutta) y cap. 26 (rigidez y pasos múltiples). Están
+  desarrollados en los `-resuelto` de los simulacros 4, 5 y 6, pero **no hay archivo de
+  estudio propio** de esa parte. Si el recuperatorio la mantiene, conviene hacerlo.
 
 ---
 
 ## Inventario de material
 
+### Cómo está organizada `parciales-2026/parcial-2/`
+
+Tres subcarpetas, una por tipo de material, más el índice y la foto del alcance sueltos
+en la raíz porque hablan de las tres:
+
+- **`parcial-tomado/`** — el enunciado real, su resolución y el PDF para imprimir. Es el
+  molde verdadero.
+- **`teoria/`** — los resúmenes `01-` a `05-`, el Ejemplo 7.6 explicado y el PDF para
+  imprimir.
+- **`simulacros/`** — los seis simulacros con sus `-resuelto.md` y el PDF para imprimir.
+
 **Parcial 2 (tema activo, 25/11/2026):**
 
 | Archivo | Qué es | Utilidad |
 |---|---|---|
-| `parciales-2026/parcial-2/PLAN-parcial-2.md` | **El índice vivo del Parcial 2**: alcance confirmado, 10 puntos, calendario y bitácora. Leerlo primero | Máxima |
-| `parciales-2026/parcial-2/temas-parcial-2.jpeg` | La foto del pizarrón con el alcance y la fecha. Es la fuente del alcance | Máxima |
-| `parciales-2026/parcial-2/ejemplo-7-6-explicado.md` | El Ejemplo 7.6 (serie de Fourier de la señal cuadrada) resuelto paso a paso, con la errata del libro y el origen del factor 2 | Máxima |
-| `parciales-2026/parcial-2/01-ecuaciones-en-diferencias.md` | **Punto 1**: notación TD, orden, método recursivo, `δ[n]`/`u[n]`/`r[n]` y la propiedad de muestreo (Ec. 5.12). Con autoevaluación | Máxima |
-| `parciales-2026/parcial-2/02-convolucion-discreta.md` | **Punto 2**: `h[n]`, la suma de convolución (Ecs. 5.17 a 5.23), de dónde salen los límites de la sumatoria, los tres métodos, el atajo de las deltas y **`ejercicio4-rec2.jpg` rehecho bien**. Con autoevaluación | Máxima |
-| `parciales-2026/parcial-2/03-respuestas-tiempo-discreto.md` | **Punto 3**: ecuación característica en `z`, `y_zi`/`y_zs`/total en TD, el método del libro para `h_f[n]` y `h[n]` (Ecs. 5.34, 5.35, 5.41), estabilidad `\|z\|<1` por cuatro caminos y la **tabla comparativa TC ↔ TD**. Con autoevaluación | Máxima |
-| `parciales-2026/parcial-2/04-funcion-propia.md` | **Punto 4**: función propia y valor propio (Ecs. 7.1–7.3), las dos formas de sacar `H(s)`, la receta "magnitud multiplica / fase suma", los Ejemplos 7.1 a 7.5 y el **puente con el Parcial 1**. Con autoevaluación | Máxima |
-| `parciales-2026/parcial-2/simulacro-1.md` a `simulacro-3.md` + sus `-resuelto.md` | **Punto 10**: tres simulacros completos de 5 ejercicios (ecuación en diferencias · convolución discreta · serie de Fourier · valor propio · teoría de Chapra), con resolución paso a paso y verificación. Entre los tres cubren raíz simple, doble y compleja; convolución por deltas, por tabla y con `h[n]` no causal; diente de sierra, pulso par y señal impar; y entrada coseno, multiarmónica y seno. **Los `-resuelto` traen además la teoría de Chapra 9.3, 9.4, 9.6 y 9.7 desarrollada**, que no tiene archivo propio | Máxima |
-| `parciales-2026/parcial-2/05-serie-de-fourier.md` | **Punto 5**: las tres formas de la serie (exponencial, 7.11 y 7.16), los puentes entre ellas, simetrías, Dirichlet y la onda cuadrada impar resuelta. **Resuelve el problema de signo de la Ec. (7.16)** | Máxima |
+| `parciales-2026/parcial-2/parcial-tomado/parcial-2-2026.jpeg` | **El enunciado real del Parcial 2 rendido el 25/11/2026.** Es el único molde verdadero que hay | Máxima |
+| `parciales-2026/parcial-2/parcial-tomado/parcial-2-2026-resuelto.md` | **El parcial resuelto paso a paso**, más la comparación con lo que se había preparado, los dos huecos (espectros y EDO) y las lecciones para el recuperatorio. **Leerlo primero** | Máxima |
+| `parciales-2026/parcial-2/simulacros/simulacro-4.md` a `simulacro-6.md` + sus `-resuelto.md` | **Simulacros con el molde real**: cuatro ejercicios, incluidos espectros de Fourier y teoría de EDO. Entre los tres cubren FIR, `h[n]` no causal, promedio móvil, raíces reales distintas, dobles y complejas; cuadrada, pulso par y triangular; Euler, Heun y RK4 | Máxima |
+| `parciales-2026/parcial-2/PLAN-parcial-2.md` | El índice del Parcial 2: alcance anunciado, 10 puntos, calendario y bitácora. Histórico ya, pero la bitácora sirve | Alta |
+| `parciales-2026/parcial-2/temas-parcial-2.jpeg` | La foto del pizarrón con el alcance **anunciado**. Ojo: no agotó lo que entró | Alta |
+| `parciales-2026/parcial-2/teoria/ejemplo-7-6-explicado.md` | El Ejemplo 7.6 (serie de Fourier de la señal cuadrada) resuelto paso a paso, con la errata del libro y el origen del factor 2 | Máxima |
+| `parciales-2026/parcial-2/teoria/01-ecuaciones-en-diferencias.md` | **Punto 1**: notación TD, orden, método recursivo, `δ[n]`/`u[n]`/`r[n]` y la propiedad de muestreo (Ec. 5.12). Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/teoria/02-convolucion-discreta.md` | **Punto 2**: `h[n]`, la suma de convolución (Ecs. 5.17 a 5.23), de dónde salen los límites de la sumatoria, los tres métodos, el atajo de las deltas y **`ejercicio4-rec2.jpg` rehecho bien**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/teoria/03-respuestas-tiempo-discreto.md` | **Punto 3**: ecuación característica en `z`, `y_zi`/`y_zs`/total en TD, el método del libro para `h_f[n]` y `h[n]` (Ecs. 5.34, 5.35, 5.41), estabilidad `\|z\|<1` por cuatro caminos y la **tabla comparativa TC ↔ TD**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/teoria/04-funcion-propia.md` | **Punto 4**: función propia y valor propio (Ecs. 7.1–7.3), las dos formas de sacar `H(s)`, la receta "magnitud multiplica / fase suma", los Ejemplos 7.1 a 7.5 y el **puente con el Parcial 1**. Con autoevaluación | Máxima |
+| `parciales-2026/parcial-2/simulacros/simulacro-1.md` a `simulacro-3.md` + sus `-resuelto.md` | **Punto 10**: tres simulacros completos de 5 ejercicios (ecuación en diferencias · convolución discreta · serie de Fourier · valor propio · teoría de Chapra), con resolución paso a paso y verificación. Entre los tres cubren raíz simple, doble y compleja; convolución por deltas, por tabla y con `h[n]` no causal; diente de sierra, pulso par y señal impar; y entrada coseno, multiarmónica y seno. **Los `-resuelto` traen además la teoría de Chapra 9.3, 9.4, 9.6 y 9.7 desarrollada**, que no tiene archivo propio | Máxima |
+| `parciales-2026/parcial-2/teoria/05-serie-de-fourier.md` | **Punto 5**: las tres formas de la serie (exponencial, 7.11 y 7.16), los puentes entre ellas, simetrías, Dirichlet y la onda cuadrada impar resuelta. **Resuelve el problema de signo de la Ec. (7.16)** | Máxima |
 
 **Mitad 2 — Chapra:**
 

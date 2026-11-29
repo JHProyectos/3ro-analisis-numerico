@@ -92,6 +92,6 @@ $$x(t) = 3\sin(3t)$$
 - **d)** En el método de Newton-Raphson multidimensional, el problema original es
   no lineal. ¿Por qué el sistema de la Ec. (9.35) que se resuelve en cada
   iteración **sí** es lineal?
-- **e)** El libro dice que la eliminación de Gauss cuesta del orden de $n^3/3$
-  operaciones. ¿Qué consecuencia práctica tiene eso al duplicar el número de
-  ecuaciones?
+- **e)** ¿Cuántas operaciones de punto flotante (FLOP) requiere aproximadamente la
+  eliminación de Gauss para un sistema de $n$ ecuaciones? ¿Qué consecuencia práctica
+  tiene eso al duplicar el número de ecuaciones?

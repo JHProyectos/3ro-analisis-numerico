@@ -116,22 +116,22 @@ de Chapra).
 
 ### Estado
 
-- [x] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3) → `01-ecuaciones-en-diferencias.md`
-- [x] **2.** Respuesta al impulso y suma de convolución (5.4) → `02-convolucion-discreta.md`
-- [x] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6) → `03-respuestas-tiempo-discreto.md`
-- [x] **4.** Función propia y valor propio (7.1–7.2) → `04-funcion-propia.md`
-- [x] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) → `05-serie-de-fourier.md`
+- [x] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3) → `teoria/01-ecuaciones-en-diferencias.md`
+- [x] **2.** Respuesta al impulso y suma de convolución (5.4) → `teoria/02-convolucion-discreta.md`
+- [x] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6) → `teoria/03-respuestas-tiempo-discreto.md`
+- [x] **4.** Función propia y valor propio (7.1–7.2) → `teoria/04-funcion-propia.md`
+- [x] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) → `teoria/05-serie-de-fourier.md`
 - [ ] **6.** Propiedades de la serie y espectros (7.4)
 - [ ] **7.** Chapra 9.3 y 9.4: dificultades, pivoteo, escalamiento
 - [ ] **8.** Chapra 9.6 y 9.7 + repaso de 9.1–9.2
 - [ ] **9.** El resumen único: hoja de fórmulas del Parcial 2
-- [x] **10.** Tres simulacros con resolución → `simulacro-1.md` a `simulacro-3.md` y sus `-resuelto.md`
+- [x] **10.** Tres simulacros con resolución → `simulacros/simulacro-1.md` a `simulacros/simulacro-3.md` y sus `-resuelto.md`
 
 ---
 
 ### 1. Ecuaciones en diferencias y secuencias
 
-**Libro:** 5.1–5.3 (pp. 171–179) · **Deja:** `01-ecuaciones-en-diferencias.md`
+**Libro:** 5.1–5.3 (pp. 171–179) · **Deja:** `teoria/01-ecuaciones-en-diferencias.md`
 
 - Qué es una ecuación en diferencias y cómo se lee el orden.
 - El salto de notación: `t → n`, `y(t) → y[n]`, `δ(t) → δ[n]`, `u(t) → u[n]`.
@@ -149,7 +149,7 @@ doble.
 
 ### 2. Respuesta al impulso y suma de convolución
 
-**Libro:** 5.4 (pp. 180–197) · **Deja:** `02-convolucion-discreta.md`
+**Libro:** 5.4 (pp. 180–197) · **Deja:** `teoria/02-convolucion-discreta.md`
 
 - `h[n]` como respuesta a `δ[n]` con el sistema en reposo.
 - La **suma de convolución** (Ec. 5.19):
@@ -172,7 +172,7 @@ gusta.
 
 ### 3. Entrada cero, estado cero y estabilidad en TD
 
-**Libro:** 5.5–5.6 (pp. 198–214) · **Deja:** `03-respuestas-tiempo-discreto.md`
+**Libro:** 5.5–5.6 (pp. 198–214) · **Deja:** `teoria/03-respuestas-tiempo-discreto.md`
 
 - La ecuación característica en TD: se supone $y_{zi}[n] = z^n$ y queda un polinomio en
   `z`. **Ojo: la variable del libro es `z`, no `r` ni `s`** (verificado en las Ecs. 5.28–5.30 y en los Ejemplos 5.9 y 5.13). El `s` era de tiempo continuo.
@@ -187,7 +187,7 @@ gusta.
 
 ### 4. Función propia y valor propio
 
-**Libro:** 7.1–7.2 (pp. 257–265) · **Deja:** `04-funcion-propia.md`
+**Libro:** 7.1–7.2 (pp. 257–265) · **Deja:** `teoria/04-funcion-propia.md`
 
 - Por qué $e^{j\omega_0 t}$ es **función propia** de todo sistema LIT: entra una
   exponencial compleja y sale la misma exponencial multiplicada por un número.
@@ -206,7 +206,7 @@ tipo `|H|=2, ∠=−π/3` del ej. 3 de los parciales viejos.
 
 ### 5. Serie de Fourier: las tres formas — sesión doble
 
-**Libro:** 7.3 (pp. 266–269) · **Deja:** `05-serie-de-fourier.md`
+**Libro:** 7.3 (pp. 266–269) · **Deja:** `teoria/05-serie-de-fourier.md`
 
 **Este es el punto central del parcial.** El profe marcó dos ecuaciones por nombre, y las
 dos están acá.
@@ -247,14 +247,14 @@ Lo que la sesión tiene que dejar resuelto:
 - Los ejercicios de serie exponencial de los parciales de 2025 en `Parcial/`.
 
 > **El Ejemplo 7.6 ya está resuelto y explicado** en
-> `ejemplo-7-6-explicado.md`, en esta misma carpeta: los tres incisos paso a paso, de
+> `teoria/ejemplo-7-6-explicado.md`: los tres incisos paso a paso, de
 > dónde sale el 2 (la identidad de Euler), la errata del renglón de la primitiva
 > (le falta la $j$ y le sobra una $T$), la forma con sinc que cubre el caso $k=0$, y el
 > chequeo final con la serie de Leibniz. **Leerlo antes de encarar este punto**: adelanta
 > buena parte de la sesión.
 
 > **El signo de la Ec. (7.16): resuelto.** Lo que estaba en duda ya está zanjado en
-> `05-serie-de-fourier.md`. En resumen: al libro se le pierde el signo menos en
+> `teoria/05-serie-de-fourier.md`. En resumen: al libro se le pierde el signo menos en
 > `Im{a_k} = −(1/T)∫x sin`, y eso deja dos definiciones de `c_k` con signo opuesto en la
 > misma página. **Para el parcial: usar la Ec. (7.16) con el `+` junto con la Ec. (7.14).**
 > Esa pareja es la serie trigonométrica clásica y es correcta; está verificada con
@@ -304,9 +304,9 @@ eliminación."*
 - **9.6 Sistemas de ecuaciones no lineales:** iteración de punto fijo multidimensional y
   **Newton-Raphson para multiecuaciones** con el **Jacobiano**. Sus dos desventajas, que
   el libro enumera explícitamente.
-- **9.7 Gauss-Jordan:** ya está en `02-metodos-de-eliminacion.md`; acá solo repasar y
+- **9.7 Gauss-Jordan:** ya está en `teoria/02-metodos-de-eliminacion.md`; acá solo repasar y
   cerrar la respuesta a "Gauss vs Gauss-Jordan, cuál conviene y por qué".
-- Repaso rápido de 9.1 y 9.2 desde `01-eliminacion-de-gauss.md`.
+- Repaso rápido de 9.1 y 9.2 desde `teoria/01-eliminacion-de-gauss.md`.
 
 > **Alerta de prerrequisito.** La sección 9.6 se apoya en el **método de Newton-Raphson de
 > una variable**, que es la Parte 2 de Chapra (cap. 6). Si la cátedra no la dio,
@@ -337,7 +337,7 @@ transcribir a mano si se permite hoja. Estructura propuesta:
 
 > **Hecho el 24/11/2026.** Los tres simulacros están escritos, con resolución paso a paso y verificación en cada ejercicio. Cubren, entre los tres: raíz real simple, raíz doble y par complejo en TD; convolución por deltas, por tabla de productos y con `h[n]` no causal; serie de Fourier de un diente de sierra, de un pulso par y de una señal impar; y valor propio con coseno, con varias armónicas y con seno.
 
-**Deja:** `simulacro-1.md` … `simulacro-3.md` y sus `-resuelto.md`
+**Deja:** `simulacros/simulacro-1.md` … `simulacros/simulacro-3.md` y sus `-resuelto.md`
 
 Mismo formato que los simulacros del Parcial 1, que funcionaron bien. Estructura de cada
 simulacro, calcada de la proporción del alcance:
@@ -409,7 +409,7 @@ elegirlos por rendimiento, no por orden.
 
 **Lo que se deja afuera conscientemente:** el punto 6 (propiedades de la serie), los
 puntos 7 y 8 (Chapra) y el punto 10 (simulacros). Chapra entra como teoría y lo que ya
-está en `chapra-parte3/01-eliminacion-de-gauss.md` y `02-metodos-de-eliminacion.md` cubre
+está en `chapra-parte3/01-eliminacion-de-gauss.md` y `teoria/02-metodos-de-eliminacion.md` cubre
 9.1, 9.2 y 9.7 — leerlos es más barato que estudiar 9.3, 9.4 y 9.6 desde cero.
 
 > **Dormir cuenta como estudiar.** Un parcial a las 17:00 se rinde mejor con seis horas de
@@ -465,3 +465,5 @@ plan:
 |---|---|
 | 05/11/2026 | Llega la foto con el alcance del Parcial 2. Se arma este plan. Quedan afuera los caps. 6, 8, 9 y 10 de Señales y los caps. 10, 11 y 12 de Chapra. |
 | 24/11/2026 | Se arranca el plan recien hoy, con el parcial al dia siguiente. Se hacen los puntos 1 y 5 y se reemplaza el calendario por el de las ultimas horas. Queda resuelto el signo de la Ec. (7.16): usar 7.16 con + junto con 7.14. Despues se hace el punto 2 (convolucion discreta), con el ejercicio4-rec2 rehecho bien. Despues el punto 3 (respuestas y estabilidad en TD): se confirma que la variable caracteristica del libro es **z**, no **r**, y aparece la trampa de las dos convenciones de indices (Ecs. 5.25 vs 5.44). Despues el punto 4 (funcion propia y valor propio): se verifica que el ejercicio viejo de |H|=2, angulo −pi/3 es el mismo denominador s²+2s+5 del Ejemplo 7.5 con K=8. **Con esto queda completo el calendario de las ultimas horas: puntos 1, 2, 3, 4 y 5 hechos.** Despues se hace el punto 10: los tres simulacros con resolucion. La teoria de Chapra para el ejercicio 5 de cada uno se extrajo del libro en el momento, asi que los `-resuelto` tapan en parte el hueco de los puntos 7 y 8. Sin hacer, conscientemente: 6, 7, 8 y 9. |
+| 25/11/2026 | **Se rinde el Parcial 2.** Enunciado real en `parcial-tomado/parcial-2-2026.jpeg`. |
+| 29/11/2026 | Se carga la foto del parcial y se resuelve entero en `parcial-tomado/parcial-2-2026-resuelto.md`, con la comparacion contra lo preparado. **Tres de los cuatro ejercicios cayeron dentro de lo practicado.** Los dos huecos: los espectros de magnitud y fase (seccion 7.4, el punto 6 que no se hizo) y los metodos numericos para EDO, que son la Parte 7 de Chapra y **no estaban en el alcance escrito**. Se descubre ademas que el conteo de FLOP correcto es 2n3/3 y no n3/3: estaba mal en el simulacro 3, ya corregido, y la pregunta cayo textual. Se agregan los simulacros 4, 5 y 6 con el molde real de cuatro ejercicios, pensados para el recuperatorio. |

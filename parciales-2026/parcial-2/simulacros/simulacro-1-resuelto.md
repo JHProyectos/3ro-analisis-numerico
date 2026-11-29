@@ -247,7 +247,7 @@ rampa impar alrededor de $t = 1$.
 
 ### c) Coeficientes trigonométricos y la Ec. (7.16)
 
-Por los puentes (ver `05-serie-de-fourier.md`):
+Por los puentes (ver `../teoria/05-serie-de-fourier.md`):
 
 $$b_k = 2\operatorname{Re}\{a_k\} = 2(0) = 0$$
 $$c_k = -2\operatorname{Im}\{a_k\} = -2\cdot\frac{1}{k\pi} = -\frac{2}{k\pi}$$
