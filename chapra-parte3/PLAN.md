@@ -52,7 +52,7 @@ con:
 - [x] **1.** Contexto general de la Parte 3 → `00-contexto-parte3.md`
 - [x] **2.** Eliminación de Gauss → `01-eliminacion-de-gauss.md`
 - [x] **3.** La familia de métodos exactos → `02-metodos-de-eliminacion.md`
-- [ ] **4.** Dificultades: singular, mal condicionado, escalamiento
+- [x] **4.** Dificultades: singular, mal condicionado, escalamiento → `03-dificultades-y-condicion.md`
 - [ ] **5.** Gauss-Jordan y la inversa a mano
 - [ ] **6.** Descomposición LU
 - [ ] **7.** La matriz inversa por LU y qué significa
@@ -102,7 +102,7 @@ conteo de FLOP y por qué la eliminación se lleva el 99 % del trabajo.
 
 ### 4. Dificultades: singular, mal condicionado, escalamiento
 
-**Libro:** 9.3 (p. 261) y 9.4 (p. 267) · **Dejaría:** `03-dificultades-y-condicion.md`
+**Libro:** 9.3 (p. 261) y 9.4 (p. 267) · **Dejó:** `03-dificultades-y-condicion.md` (4/12/2026, como punto 7 del plan del Parcial 2)
 
 **Qué cubre:**
 
