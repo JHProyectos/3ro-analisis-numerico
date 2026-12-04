@@ -1,10 +1,10 @@
-# Simulacro 1 — Resolución
+# Simulacro 7 — Resolución
 
 [TOC]
 
-> No abrir hasta haber resuelto `simulacro-1.md`.
+> No abrir hasta haber resuelto `simulacro-7.md`.
 
-Puntaje sugerido: 20 puntos por ejercicio. Aprobás con 60. Al corregir, anotá **en qué paso** te equivocaste y buscá ese error en la lista de `RESUMEN-parcial-2.md`.
+Puntaje sugerido: 20 puntos por ejercicio. Aprobás con 60. Al corregir, anotá **en qué paso** te equivocaste y buscá ese error en la lista de `../teoria/RESUMEN-parcial-2.md`.
 
 ---
 
@@ -344,8 +344,8 @@ $$[Z]\{X_{i+1}\} = -\{F_i\} + [Z]\{X_i\} \qquad\text{o bien}\qquad [Z]\{\Delta X
 
 | Ej. | Si fallaste en… | Repasá |
 |---|---|---|
-| 1 | $(0.5)^{-1}$, constantes, $h$ en reposo | `03-respuestas-tiempo-discreto.md`, secciones 2 y 3 |
-| 2 | corrimientos, límites de la suma | `02-convolucion-discreta.md`, secciones 3 y 4 |
-| 3 | $a_0$, primitiva, signo de $c_k$, el 2 de la (7.11) | `05-serie-de-fourier.md`, secciones 2 y 3 |
-| 4 | $H(j\omega)$, fase | `04-funcion-propia.md`, secciones 3 y 5 |
-| 5 | definiciones | `RESUMEN-parcial-2.md`, sección 4 |
+| 1 | $(0.5)^{-1}$, constantes, $h$ en reposo | `../teoria/03-respuestas-tiempo-discreto.md`, secciones 2 y 3 |
+| 2 | corrimientos, límites de la suma | `../teoria/02-convolucion-discreta.md`, secciones 2 y 4 |
+| 3 | $a_0$, primitiva, signo de $c_k$, el 2 de la (7.11) | `../teoria/05-serie-de-fourier.md`, las tres formas y los puentes |
+| 4 | $H(j\omega)$, fase | `../teoria/04-funcion-propia.md`, secciones 3 y 4 |
+| 5 | definiciones | `../teoria/RESUMEN-parcial-2.md`, sección 4 |

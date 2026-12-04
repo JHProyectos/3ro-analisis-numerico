@@ -1,8 +1,8 @@
-# Simulacro 1 — Recuperatorio del Parcial 2 (Análisis Numérico 2026)
+# Simulacro 7 — Recuperatorio del Parcial 2 (Análisis Numérico 2026)
 
 Mismo alcance que el recuperatorio: cap. 5 y cap. 7 (7.1–7.4) de Mata Hernández como práctica, y cap. 9 de Chapra como teoría.
 
-**Tiempo sugerido: 2 horas, sin mirar apuntes.** La resolución está en `simulacro-1-resuelto.md`: no abrirla hasta terminar.
+**Tiempo sugerido: 2 horas, sin mirar apuntes.** La resolución está en `simulacro-7-resuelto.md`: no abrirla hasta terminar.
 
 Puntaje sugerido: 20 puntos por ejercicio. Se aprueba con 60.
 

@@ -4,7 +4,7 @@
 
 **Para qué es:** leerlo el día anterior y la mañana del parcial, o transcribirlo a mano si se permite hoja. Junta lo esencial de los puntos 1 a 8. El desarrollo de cada tema está en el archivo que se cita.
 
-**Alcance** (foto `temas-parcial-2.jpeg`):
+**Alcance** (foto `../temas-parcial-2.jpeg`):
 
 | Bloque | Libro | Cómo entra |
 |---|---|---|
@@ -13,6 +13,8 @@
 | Cap. 9: 9.1, 9.2, 9.3, 9.4, 9.6, 9.7 | Chapra | **teoría** |
 
 El profe marcó las **Ecs. (7.11) y (7.16)**.
+
+> **Ojo:** el P2 real del 25/11 incluyó **métodos numéricos para EDO** (Parte 7 de Chapra), que no figuraban en el alcance escrito y **no están en este resumen**. Ver `../parcial-tomado/parcial-2-2026-resuelto.md` y los simulacros 4 a 6.
 
 ## 1. Notación: continuo ↔ discreto
 
@@ -173,7 +175,7 @@ Absolutamente integrable en un período; finitos máximos y mínimos; finitas di
 
 ## 4. Capítulo 9 de Chapra — Definiciones listas para la hoja
 
-Archivos: `../../chapra-parte3/03-dificultades-y-condicion.md` y `04-no-lineales-y-jordan.md`; antes, `01-` y `02-`.
+Archivos: `../../../chapra-parte3/03-dificultades-y-condicion.md` y `04-no-lineales-y-jordan.md`; antes, `01-` y `02-`. Los simulacros están en `../simulacros/` (el 4 a 6 siguen el molde real del P2) y el parcial tomado, resuelto, en `../parcial-tomado/`.
 
 **Gauss simple (9.2).** Dos fases: **eliminación hacia adelante** ($f = a_{ik}/a_{kk}$, $\text{renglón}_i \leftarrow \text{renglón}_i - f\cdot\text{renglón}_k$) hasta una triangular superior, y **sustitución hacia atrás**. Costo $\approx 2n^3/3$, casi todo en la eliminación. Se llama "simple" porque no evita pivotes nulos.
 

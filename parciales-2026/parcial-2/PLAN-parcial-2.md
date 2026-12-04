@@ -6,7 +6,7 @@
 
 > **Actualización 4/12:** el alumno no se presentó al Parcial 2 del 25/11. El objetivo
 > ahora es el **recuperatorio: miércoles 9 de diciembre de 2026, 17:00**, con el mismo
-> alcance. Si lo aprueba, puede recuperar el P1. El plan comprimido de 5 días está en
+> alcance escrito (ojo: el P2 real metió EDO numéricas, fuera de ese alcance; ver bitácora del 29/11). Si lo aprueba, puede recuperar el P1. El plan comprimido de 5 días está en
 > "Calendario del recuperatorio", más abajo.
 
 **Parcial 2: miércoles 25 de noviembre de 2026, 17:00.**
@@ -121,22 +121,22 @@ de Chapra).
 
 ### Estado
 
-- [x] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3) → `01-ecuaciones-en-diferencias.md` (4/12)
-- [x] **2.** Respuesta al impulso y suma de convolución (5.4) → `02-convolucion-discreta.md` (4/12), incluye `ejercicio4-rec2.jpg` rehecho
-- [x] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6) → `03-respuestas-tiempo-discreto.md` (4/12)
-- [x] **4.** Función propia y valor propio (7.1–7.2) → `04-funcion-propia.md` (4/12)
-- [x] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) — **sesión doble** → `05-serie-de-fourier.md` (4/12)
-- [x] **6.** Propiedades de la serie y espectros (7.4) → `06-propiedades-serie-fourier.md` (4/12)
+- [x] **1.** Ecuaciones en diferencias y secuencias (5.1–5.3) → `teoria/01-ecuaciones-en-diferencias.md` (24/11)
+- [x] **2.** Respuesta al impulso y suma de convolución (5.4) → `teoria/02-convolucion-discreta.md` (24/11), incluye `ejercicio4-rec2.jpg` rehecho
+- [x] **3.** Entrada cero, estado cero y estabilidad en TD (5.5–5.6) → `teoria/03-respuestas-tiempo-discreto.md` (24/11)
+- [x] **4.** Función propia y valor propio (7.1–7.2) → `teoria/04-funcion-propia.md` (24/11)
+- [x] **5.** Serie de Fourier: las tres formas (7.3, con 7.11 y 7.16) → `teoria/05-serie-de-fourier.md` (24/11)
+- [x] **6.** Propiedades de la serie y espectros (7.4) → `teoria/06-propiedades-serie-fourier.md` (4/12)
 - [x] **7.** Chapra 9.3 y 9.4: dificultades, pivoteo, escalamiento → `chapra-parte3/03-dificultades-y-condicion.md` (4/12)
 - [x] **8.** Chapra 9.6 y 9.7 + repaso de 9.1–9.2 → `chapra-parte3/04-no-lineales-y-jordan.md` (4/12)
-- [x] **9.** El resumen único: hoja de fórmulas del Parcial 2 → `RESUMEN-parcial-2.md` (4/12)
-- [x] **10.** Simulacros con resolución → `simulacro-1.md` + `simulacro-1-resuelto.md` (4/12; uno solo, según el calendario del recuperatorio)
+- [x] **9.** El resumen único: hoja de fórmulas del Parcial 2 → `teoria/RESUMEN-parcial-2.md` (4/12)
+- [x] **10.** Simulacros con resolución → `simulacros/simulacro-1` a `-3` (24/11), `-4` a `-6` con el molde real de cuatro ejercicios (29/11) y `-7` (4/12), cada uno con su `-resuelto.md`
 
 ---
 
 ### 1. Ecuaciones en diferencias y secuencias
 
-**Libro:** 5.1–5.3 (pp. 171–179) · **Deja:** `01-ecuaciones-en-diferencias.md`
+**Libro:** 5.1–5.3 (pp. 171–179) · **Deja:** `teoria/01-ecuaciones-en-diferencias.md`
 
 - Qué es una ecuación en diferencias y cómo se lee el orden.
 - El salto de notación: `t → n`, `y(t) → y[n]`, `δ(t) → δ[n]`, `u(t) → u[n]`.
@@ -154,7 +154,7 @@ doble.
 
 ### 2. Respuesta al impulso y suma de convolución
 
-**Libro:** 5.4 (pp. 180–197) · **Deja:** `02-convolucion-discreta.md`
+**Libro:** 5.4 (pp. 180–197) · **Deja:** `teoria/02-convolucion-discreta.md`
 
 - `h[n]` como respuesta a `δ[n]` con el sistema en reposo.
 - La **suma de convolución** (Ec. 5.19):
@@ -177,11 +177,10 @@ gusta.
 
 ### 3. Entrada cero, estado cero y estabilidad en TD
 
-**Libro:** 5.5–5.6 (pp. 198–214) · **Deja:** `03-respuestas-tiempo-discreto.md`
+**Libro:** 5.5–5.6 (pp. 198–214) · **Deja:** `teoria/03-respuestas-tiempo-discreto.md`
 
 - La ecuación característica en TD: se supone $y_{zi}[n] = z^n$ y queda un polinomio en
-  `z`. **Ojo: el libro usa `z` (verificado, Ec. 5.29), no `s` ni `r`.** El `s` era de
-  tiempo continuo.
+  `z`. **Ojo: la variable del libro es `z`, no `r` ni `s`** (verificado en las Ecs. 5.28–5.30 y en los Ejemplos 5.9 y 5.13). El `s` era de tiempo continuo.
 - $y_{zi}[n]$, $y_{zs}[n]$ y total, con el mismo corte conceptual del capítulo 3 pero en
   discreto.
 - Raíces repetidas y raíces complejas: qué forma toma la solución.
@@ -193,7 +192,7 @@ gusta.
 
 ### 4. Función propia y valor propio
 
-**Libro:** 7.1–7.2 (pp. 257–265) · **Deja:** `04-funcion-propia.md`
+**Libro:** 7.1–7.2 (pp. 257–265) · **Deja:** `teoria/04-funcion-propia.md`
 
 - Por qué $e^{j\omega_0 t}$ es **función propia** de todo sistema LIT: entra una
   exponencial compleja y sale la misma exponencial multiplicada por un número.
@@ -212,7 +211,7 @@ tipo `|H|=2, ∠=−π/3` del ej. 3 de los parciales viejos.
 
 ### 5. Serie de Fourier: las tres formas — sesión doble
 
-**Libro:** 7.3 (pp. 266–269) · **Deja:** `05-serie-de-fourier.md`
+**Libro:** 7.3 (pp. 266–269) · **Deja:** `teoria/05-serie-de-fourier.md`
 
 **Este es el punto central del parcial.** El profe marcó dos ecuaciones por nombre, y las
 dos están acá.
@@ -236,7 +235,7 @@ $$b_k = \frac{2}{T}\int_0^T x(t)\cos(k\omega_0 t)\,dt \qquad
 c_k = \frac{2}{T}\int_0^T x(t)\sin(k\omega_0 t)\,dt$$
 
 Y los puentes entre las tres, Ec. (7.15): $b_k = 2\,\mathrm{Re}\{a_k\}$,
-$c_k = 2\,\mathrm{Im}\{a_k\}$, $a_k = \tfrac{1}{2}(b_k - jc_k)$.
+$c_k = -2\,\mathrm{Im}\{a_k\}$ (con menos: ver abajo), $a_k = \tfrac{1}{2}(b_k - jc_k)$.
 
 Lo que la sesión tiene que dejar resuelto:
 
@@ -253,33 +252,25 @@ Lo que la sesión tiene que dejar resuelto:
 - Los ejercicios de serie exponencial de los parciales de 2025 en `Parcial/`.
 
 > **El Ejemplo 7.6 ya está resuelto y explicado** en
-> `ejemplo-7-6-explicado.md`, en esta misma carpeta: los tres incisos paso a paso, de
+> `teoria/ejemplo-7-6-explicado.md`: los tres incisos paso a paso, de
 > dónde sale el 2 (la identidad de Euler), la errata del renglón de la primitiva
 > (le falta la $j$ y le sobra una $T$), la forma con sinc que cubre el caso $k=0$, y el
 > chequeo final con la serie de Leibniz. **Leerlo antes de encarar este punto**: adelanta
 > buena parte de la sesión.
 
-> **Resuelto el 4/12** (ver bitácora y `05-serie-de-fourier.md`, sección 3): el renglón de
-> $\mathrm{Im}\{a_k\}$ está mal y las Ecs. (7.14)–(7.16) son las correctas. Lo de abajo
-> queda como registro de cómo se detectó.
->
-> **Un signo a verificar contra el libro en papel.** En el desarrollo previo a la Ec.
-> (7.16) el texto escribe la suma como `[b_k cos − c_k sin]` (con menos), pero la Ec.
-> (7.16) la imprime con `+`. También define `Im{a_k} = (1/T)∫x sin`, cuando de
-> $a_k = \frac{1}{T}\int x\,e^{-jk\omega_0 t}dt$ sale con signo menos. **Abrir esas dos
-> páginas en el PDF y mirarlas antes de copiar la fórmula a la hoja**: p. 268–269 del
-> libro, p. 275–276 del PDF.
->
-> Esto dejó de ser una sospecha teórica: **tres páginas más adelante hay una errata
-> confirmada** (el Ejemplo 7.6, ver abajo), donde justamente se pierde una `j`. Esta zona
-> del libro tiene problemas de tipografía con los símbolos complejos, así que **cualquier
-> fórmula de acá hay que rehacerla a mano antes de confiar en ella**.
+> **El signo de la Ec. (7.16): resuelto.** Lo que estaba en duda ya está zanjado en
+> `teoria/05-serie-de-fourier.md`. En resumen: al libro se le pierde el signo menos en
+> `Im{a_k} = −(1/T)∫x sin`, y eso deja dos definiciones de `c_k` con signo opuesto en la
+> misma página. **Para el parcial: usar la Ec. (7.16) con el `+` junto con la Ec. (7.14).**
+> Esa pareja es la serie trigonométrica clásica y es correcta; está verificada con
+> $x(t)=\sin(\omega_0 t)$, que la reconstruye bien. El renglón intermedio con el menos es
+> el que hay que ignorar.
 
 **Pedilo así:** *"Punto 5 del plan del Parcial 2: serie de Fourier, las tres formas."*
 
 ### 6. Propiedades de la serie y espectros
 
-**Libro:** 7.4 (pp. 270–283) · **Deja:** `06-propiedades-serie-fourier.md`
+**Libro:** 7.4 (pp. 270–283) · **Deja:** `teoria/06-propiedades-serie-fourier.md` (hecho el 4/12)
 
 - La tabla de propiedades: linealidad, desplazamiento en el tiempo, inversión,
   escalamiento, conjugación, multiplicación, **Parseval**.
@@ -313,14 +304,14 @@ eliminación."*
 
 ### 8. Chapra 9.6 y 9.7 + repaso de 9.1–9.2
 
-**Libro:** 9.6 y 9.7 (pp. 275–279) · **Deja:** `chapra-parte3/04-no-lineales-y-jordan.md`
+**Libro:** 9.6 y 9.7 (pp. 275–279) · **Deja:** `chapra-parte3/04-no-lineales-y-jordan.md` (hecho el 4/12)
 
 - **9.6 Sistemas de ecuaciones no lineales:** iteración de punto fijo multidimensional y
   **Newton-Raphson para multiecuaciones** con el **Jacobiano**. Sus dos desventajas, que
   el libro enumera explícitamente.
-- **9.7 Gauss-Jordan:** ya está en `02-metodos-de-eliminacion.md`; acá solo repasar y
+- **9.7 Gauss-Jordan:** ya está en `chapra-parte3/02-metodos-de-eliminacion.md`; acá solo repasar y
   cerrar la respuesta a "Gauss vs Gauss-Jordan, cuál conviene y por qué".
-- Repaso rápido de 9.1 y 9.2 desde `01-eliminacion-de-gauss.md`.
+- Repaso rápido de 9.1 y 9.2 desde `chapra-parte3/01-eliminacion-de-gauss.md`.
 
 > **Alerta de prerrequisito.** La sección 9.6 se apoya en el **método de Newton-Raphson de
 > una variable**, que es la Parte 2 de Chapra (cap. 6). Si la cátedra no la dio,
@@ -331,13 +322,13 @@ eliminación."*
 
 ### 9. El resumen único: hoja de fórmulas del Parcial 2
 
-**Deja:** `RESUMEN-parcial-2.md`
+**Deja:** `teoria/RESUMEN-parcial-2.md` (hecho el 4/12)
 
 Un solo archivo con **todo** lo del parcial, armado para leer el día antes y para
 transcribir a mano si se permite hoja. Estructura propuesta:
 
 1. Tabla de notación TC ↔ TD en una página.
-2. Capítulo 5: ecuación característica en `r`, suma de convolución, criterio de
+2. Capítulo 5: ecuación característica en `z`, suma de convolución, criterio de
    estabilidad, los tres métodos de convolución.
 3. Capítulo 7: las tres formas de la serie (con 7.11 y 7.16 destacadas), el par
    síntesis/análisis, los puentes entre coeficientes, valor propio, Dirichlet.
@@ -349,7 +340,9 @@ transcribir a mano si se permite hoja. Estructura propuesta:
 
 ### 10. Tres simulacros con resolución
 
-**Deja:** `simulacro-1.md` … `simulacro-3.md` y sus `-resuelto.md`
+> **Hecho el 24/11/2026.** Los tres simulacros están escritos, con resolución paso a paso y verificación en cada ejercicio. Cubren, entre los tres: raíz real simple, raíz doble y par complejo en TD; convolución por deltas, por tabla de productos y con `h[n]` no causal; serie de Fourier de un diente de sierra, de un pulso par y de una señal impar; y valor propio con coseno, con varias armónicas y con seno.
+
+**Deja:** `simulacros/simulacro-1.md` … `simulacros/simulacro-3.md` y sus `-resuelto.md`
 
 Mismo formato que los simulacros del Parcial 1, que funcionaron bien. Estructura de cada
 simulacro, calcada de la proporción del alcance:
@@ -389,10 +382,15 @@ Los tres bloques —capítulo 5, capítulo 7 y Chapra— son **independientes en
 pueden intercalar como convenga. Lo único rígido es: 1 antes que 2 y 3; 4 antes que 5
 antes que 6; el resumen después de los contenidos; los simulacros al final.
 
-## Calendario sugerido
+## Calendario
 
-Veinte días, diez puntos, con margen. Dos puntos por semana al principio y el cierre
-concentrado:
+> ### 🔴 El calendario original venció
+>
+> Se armó el 5/11 para veinte días. **El 24/11 el plan arrancó recién por el punto 1**,
+> con el parcial al día siguiente. Los diez puntos ya no entran: lo que sigue es el plan
+> de las últimas horas, no el original.
+
+### El original (venció, queda como referencia)
 
 | Semana | Días | Puntos | Carga |
 |---|---|---|---|
@@ -400,6 +398,28 @@ concentrado:
 | 2 | 12 al 18/11 | 3, 5, 6 | la semana pesada: Fourier entero |
 | 3 | 19 al 22/11 | 7, 8, 9 | Chapra y el resumen |
 | Final | 23 al 24/11 | 10 | simulacros y repaso del resumen |
+
+### El real: las últimas horas
+
+El parcial es el **25/11 a las 17:00**. Desde la tarde del 24 quedan, con suerte, unas
+diez horas útiles. Con eso **no entran diez puntos: entran cuatro o cinco**, y hay que
+elegirlos por rendimiento, no por orden.
+
+| Cuándo | Qué | Por qué |
+|---|---|---|
+| **Tarde del 24** | Punto 1 ✅ · Punto 5 (Fourier) | El 5 es el único tema que el profe nombró por ecuación. Es lo más seguro del parcial. |
+| **Noche del 24** | Punto 2 (convolución discreta) | El tema más tomado del cap. 5 y el más parecido a lo que ya cayó. |
+| **Mañana del 25** | Punto 3 (entrada cero / estado cero en TD) · Punto 4 (valor propio) | El 3 es el tipo 1 del Parcial 1 traducido; el 4 es media carilla y rinde. |
+| **Mediodía del 25** | Leer el resumen y el Ejemplo 7.6 | Repaso, no material nuevo. |
+
+**Lo que se deja afuera conscientemente:** el punto 6 (propiedades de la serie), los
+puntos 7 y 8 (Chapra) y el punto 10 (simulacros). Chapra entra como teoría y lo que ya
+está en `chapra-parte3/01-eliminacion-de-gauss.md` y `chapra-parte3/02-metodos-de-eliminacion.md` cubre
+9.1, 9.2 y 9.7 — leerlos es más barato que estudiar 9.3, 9.4 y 9.6 desde cero.
+
+> **Dormir cuenta como estudiar.** Un parcial a las 17:00 se rinde mejor con seis horas de
+> sueño y cuatro temas sólidos que con diez temas leídos por encima a las cuatro de la
+> mañana.
 
 ```grafico
 tipo: barras
@@ -418,7 +438,7 @@ puntaje, corregirlo acá.
 
 ## Calendario del recuperatorio (9/12)
 
-Cinco días y ningún punto hecho todavía: hay que comprimir. Criterios:
+Cinco días para el recuperatorio. Este calendario se armó el 4/12 sobre una copia local que no tenía los commits del 24 al 30/11, así que suponía que no había nada hecho; al integrarlos resultó que los puntos 1 a 5 y seis simulacros ya existían. Igual sirve como guía de prioridades. Criterios:
 
 - **Discreto (cap. 5) primero.** Es el tema donde el profe se equivocó dos veces en clase
   y llenó pizarrones que después anuló, así que los apuntes de esas clases **no son
@@ -473,10 +493,10 @@ plan:
 | Fecha | Qué pasó |
 |---|---|
 | 05/11/2026 | Llega la foto con el alcance del Parcial 2. Se arma este plan. Quedan afuera los caps. 6, 8, 9 y 10 de Señales y los caps. 10, 11 y 12 de Chapra. |
-| 04/12/2026 | El alumno no rindió el P2 del 25/11 (no se sentía preparado). Recuperatorio del P2: **9/12, 17:00**. Si lo aprueba, habilita recuperar el P1. Clase de consulta fue el 1/12. Ningún punto del plan estaba hecho: se arma el calendario comprimido de 5 días. Dato de clase: el profe se equivocó dos veces explicando un tema de **tiempo discreto** (anuló dos pizarrones), así que el cap. 5 se estudia del libro, no de apuntes. |
-| 04/12/2026 | Hechos los puntos 1 a 4 en un día (adelantado sobre el calendario). Dos dudas del PDF a verificar en papel: en el Ej. 7.5 la frecuencia tiene que ser $\sqrt{3}$ (con 3 no da $5/4$ ni $\pi/3$; pdftotext pierde la raíz), y en el Ej. 7.2b el renglón de $a_{\pm 2}$ se lee $a_{-2} = a_2$, cuando debe ser $a_{-2} = -a_2$. |
-| 04/12/2026 | Punto 5 hecho. **Resuelta la duda del signo** de la p. 268: el renglón $\mathrm{Im}\{a_k\} = \frac{1}{T}\int x\sin$ está mal (falta un menos), y por eso el $c_k$ de las Ecs. (7.12)–(7.13) tiene el signo opuesto al de la (7.14). Las Ecs. (7.14), (7.15) y (7.16) son coherentes entre sí: usar esas, con $c_k = -2\,\mathrm{Im}\{a_k\}$. Verificado con $\sin(\omega_0 t)$ y con un pulso sin centrar. |
-| 04/12/2026 | Puntos 6 y 7 hechos: todo lo de los días 4 a 7/12 quedó cubierto el viernes. El 7 tiene las respuestas de teoría redactadas para la hoja. Errata menor de Chapra (Ej. 9.6, p. 263): con $a_{21} = 1.05$, el numerador de $x_2$ sigue imprimiendo $1.1(10)$; con eso daría 6, y el resultado correcto, $x_2 = 1$, sale con $1.05(10)$. |
-| 04/12/2026 | Punto 8 hecho. Como no se sabe si se dio el cap. 6, el archivo incluye un repaso de Newton-Raphson de una variable (6.2) y de 6.5 (punto fijo y Newton para 2 ecuaciones, Ej. 6.10 y 6.11), con una segunda iteración del Ej. 6.11 hecha a mano: $(1.99870,\ 3.00229)$. Ojo: la iteración de punto fijo multidimensional **no** está en 9.6 sino en 6.5.1. El Ej. 9.12 (Gauss-Jordan) imprime bien $10.0120$, lo que confirma la errata del Ej. 9.5. El punto 5 de `chapra-parte3/PLAN.md` (Gauss-Jordan **e inversa**) queda abierto: la inversa no entra en el parcial. |
-| 04/12/2026 | Puntos 9 y 10 hechos: el plan quedó completo el viernes. El simulacro 1 sigue la estructura del punto 10 (ec. en diferencias, convolución, serie de Fourier, valor propio, teoría de Chapra con un 2×2 mal condicionado) y todas sus cuentas están verificadas dos veces (iteración o tabla). Quedan sábado a martes para **hacer** el simulacro sin mirar, corregirlo y repetir los ejercicios de los archivos 01–06. Si sobra tiempo, se puede armar un simulacro 2. |
-| | |
+| 24/11/2026 | Se arranca el plan recien hoy, con el parcial al dia siguiente. Se hacen los puntos 1 y 5 y se reemplaza el calendario por el de las ultimas horas. Queda resuelto el signo de la Ec. (7.16): usar 7.16 con + junto con 7.14. Despues se hace el punto 2 (convolucion discreta), con el ejercicio4-rec2 rehecho bien. Despues el punto 3 (respuestas y estabilidad en TD): se confirma que la variable caracteristica del libro es **z**, no **r**, y aparece la trampa de las dos convenciones de indices (Ecs. 5.25 vs 5.44). Despues el punto 4 (funcion propia y valor propio): se verifica que el ejercicio viejo de |H|=2, angulo −pi/3 es el mismo denominador s²+2s+5 del Ejemplo 7.5 con K=8. **Con esto queda completo el calendario de las ultimas horas: puntos 1, 2, 3, 4 y 5 hechos.** Despues se hace el punto 10: los tres simulacros con resolucion. La teoria de Chapra para el ejercicio 5 de cada uno se extrajo del libro en el momento, asi que los `-resuelto` tapan en parte el hueco de los puntos 7 y 8. Sin hacer, conscientemente: 6, 7, 8 y 9. |
+| 25/11/2026 | **Se rinde el Parcial 2.** Enunciado real en `parcial-tomado/parcial-2-2026.jpeg`. |
+| 29/11/2026 | Se carga la foto del parcial y se resuelve entero en `parcial-tomado/parcial-2-2026-resuelto.md`, con la comparacion contra lo preparado. **Tres de los cuatro ejercicios cayeron dentro de lo practicado.** Los dos huecos: los espectros de magnitud y fase (seccion 7.4, el punto 6 que no se hizo) y los metodos numericos para EDO, que son la Parte 7 de Chapra y **no estaban en el alcance escrito**. Se descubre ademas que el conteo de FLOP correcto es 2n3/3 y no n3/3: estaba mal en el simulacro 3, ya corregido, y la pregunta cayo textual. Se agregan los simulacros 4, 5 y 6 con el molde real de cuatro ejercicios, pensados para el recuperatorio. |
+| 04/12/2026 | El alumno no se presentó al P2 del 25/11 (no se sentía preparado). Recuperatorio: **9/12, 17:00**. Si lo aprueba, habilita recuperar el P1. Dato de clase: el profe se equivocó dos veces explicando un tema de **tiempo discreto** (anuló dos pizarrones), así que el cap. 5 se estudia del libro, no de apuntes. |
+| 04/12/2026 | Sesión sobre una copia local que **no tenía los commits del 24 al 30/11**: se rehicieron los puntos 1 a 5 y se hicieron del 6 al 10. Al pushear apareció el remoto; se integró quedándose con `teoria/01` a `05` del 24/11 y sumando lo nuevo. Hallazgos de esa sesión que siguen valiendo: en el Ej. 7.5 la frecuencia tiene que ser $\sqrt{3}$ (pdftotext pierde la raíz); en el Ej. 7.2b debe ser $a_{-2} = -a_2$; con la (7.14), $c_k = -2\,\mathrm{Im}\{a_k\}$. |
+| 04/12/2026 | Puntos 6 a 9 hechos: `teoria/06-propiedades-serie-fourier.md`, `chapra-parte3/03-dificultades-y-condicion.md`, `chapra-parte3/04-no-lineales-y-jordan.md` y `teoria/RESUMEN-parcial-2.md`. Erratas de Chapra encontradas: Ej. 9.6 (p. 263), con $a_{21} = 1.05$ el numerador de $x_2$ sigue imprimiendo $1.1(10)$; el Ej. 9.12 imprime bien $10.0120$, lo que confirma la errata del Ej. 9.5. La iteración de punto fijo multidimensional **no** está en 9.6 sino en 6.5.1. El punto 5 de `chapra-parte3/PLAN.md` (Gauss-Jordan **e inversa**) queda abierto: la inversa no entra. |
+| 04/12/2026 | Se agrega `simulacros/simulacro-7.md` (molde de cinco ejercicios del punto 10, con un 2×2 mal condicionado en la parte de Chapra). **Ojo:** el molde real del P2 fue de cuatro ejercicios y metió métodos numéricos para EDO (ver 29/11), así que para el recuperatorio pesan más los simulacros 4 a 6. El resumen todavía **no** cubre EDO numéricas. |
