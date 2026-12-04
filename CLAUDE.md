@@ -527,6 +527,12 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
   dividiendo, porque el propio libro da `x3 = 7.00003` y `70.0843/10.0200 = 6.99444`,
   mientras que `70.0843/10.0120 = 7.00003`. Queda documentado en
   `chapra-parte3/01-eliminacion-de-gauss.md`.
+- **Erratas del cap. 25 (EDO).** Ej. 25.5 (p. 735): el predictor `y = 5` contra el
+  verdadero `6.194631` da un error de **19.3 %**, no del 25.3 % que imprime el libro (el
+  19.3 % es lo que cuadra con el "factor 2.4" que el mismo libro da para Heun). Ej. 25.7b
+  (p. 748), RK4: el paso 4 imprime `2 + 3.071785(0.5)` donde va `k3 = 3.446785`, y el
+  resultado final, con el propio `φ = 3.503399`, es `3.751700`, no `3.751669`. Documentado
+  en `parciales-2026/parcial-2/teoria/07-edo-numericas.md`.
 
 ## Incógnitas pendientes de la Mitad 2
 
@@ -543,8 +549,9 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 - **Las EDO entran aunque no estén en el alcance escrito.** El parcial preguntó por los
   métodos numéricos para resolver EDO, que son la **Parte 7 de Chapra**: cap. 25 (Euler,
   Heun, punto medio, Runge-Kutta) y cap. 26 (rigidez y pasos múltiples). Están
-  desarrollados en los `-resuelto` de los simulacros 4, 5 y 6, pero **no hay archivo de
-  estudio propio** de esa parte. Si el recuperatorio la mantiene, conviene hacerlo.
+  desarrollados en los `-resuelto` de los simulacros 4, 5 y 6 y, desde el 4/12, en su
+  propio archivo de estudio: `parciales-2026/parcial-2/teoria/07-edo-numericas.md`
+  (resumido en la sección 5 de `teoria/RESUMEN-parcial-2.md`).
 
 ---
 
@@ -577,6 +584,8 @@ en la raíz porque hablan de las tres:
 | `parciales-2026/parcial-2/teoria/04-funcion-propia.md` | **Punto 4**: función propia y valor propio (Ecs. 7.1–7.3), las dos formas de sacar `H(s)`, la receta "magnitud multiplica / fase suma", los Ejemplos 7.1 a 7.5 y el **puente con el Parcial 1**. Con autoevaluación | Máxima |
 | `parciales-2026/parcial-2/simulacros/simulacro-1.md` a `simulacro-3.md` + sus `-resuelto.md` | **Punto 10**: tres simulacros completos de 5 ejercicios (ecuación en diferencias · convolución discreta · serie de Fourier · valor propio · teoría de Chapra), con resolución paso a paso y verificación. Entre los tres cubren raíz simple, doble y compleja; convolución por deltas, por tabla y con `h[n]` no causal; diente de sierra, pulso par y señal impar; y entrada coseno, multiarmónica y seno. **Los `-resuelto` traen además la teoría de Chapra 9.3, 9.4, 9.6 y 9.7 desarrollada**, que no tiene archivo propio | Máxima |
 | `parciales-2026/parcial-2/teoria/05-serie-de-fourier.md` | **Punto 5**: las tres formas de la serie (exponencial, 7.11 y 7.16), los puentes entre ellas, simetrías, Dirichlet y la onda cuadrada impar resuelta. **Resuelve el problema de signo de la Ec. (7.16)** | Máxima |
+| `parciales-2026/parcial-2/teoria/07-edo-numericas.md` | **EDO numéricas (Chapra caps. 25–26)**, que cayeron fuera del alcance escrito: Euler, Heun, punto medio, RK2/RK4, orden y error, estabilidad (puente $z = 1 - ah$ con el cap. 5), rigidez, un paso vs pasos múltiples, sistemas, respuestas modelo para las preguntas del P2 y los simulacros 4–6, y autoevaluación | Máxima |
+| `parciales-2026/parcial-2/teoria/RESUMEN-parcial-2.md` | **Resumen único para la víspera**: TD, Fourier, definiciones de Chapra 9, EDO, errores típicos, diagrama de decisión y checklist de la mañana | Máxima |
 
 **Mitad 2 — Chapra:**
 

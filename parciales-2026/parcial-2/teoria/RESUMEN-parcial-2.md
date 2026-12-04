@@ -2,7 +2,7 @@
 
 [TOC]
 
-**Para qué es:** leerlo el día anterior y la mañana del parcial, o transcribirlo a mano si se permite hoja. Junta lo esencial de los puntos 1 a 8. El desarrollo de cada tema está en el archivo que se cita.
+**Para qué es:** leerlo el día anterior y la mañana del parcial, o transcribirlo a mano si se permite hoja. Junta lo esencial de los puntos 1 a 8, más las EDO numéricas que cayeron en el P2. El desarrollo de cada tema está en el archivo que se cita.
 
 **Alcance** (foto `../temas-parcial-2.jpeg`):
 
@@ -14,7 +14,7 @@
 
 El profe marcó las **Ecs. (7.11) y (7.16)**.
 
-> **Ojo:** el P2 real del 25/11 incluyó **métodos numéricos para EDO** (Parte 7 de Chapra), que no figuraban en el alcance escrito y **no están en este resumen**. Ver `../parcial-tomado/parcial-2-2026-resuelto.md` y los simulacros 4 a 6.
+> **Ojo:** el P2 real del 25/11 incluyó **métodos numéricos para EDO** (Parte 7 de Chapra, caps. 25 y 26), que no figuraban en el alcance escrito. Están en la **sección 5** de este resumen y desarrollados en `07-edo-numericas.md`.
 
 ## 1. Notación: continuo ↔ discreto
 
@@ -205,7 +205,32 @@ $$[Z]\{X_{i+1}\} = -\{F_i\} + [Z]\{X_i\} \quad\Longleftrightarrow\quad [Z]\{\Del
 
 **Gauss-Jordan (9.7).** *Elimina cada incógnita de **todas** las ecuaciones y normaliza cada renglón por su pivote: queda la identidad y no hay sustitución hacia atrás. Pero hace $\approx n^3$ operaciones contra $2n^3/3$ de Gauss (50 % más), así que se prefiere Gauss. Se usa, por ejemplo, para la inversa.*
 
-## 5. Errores típicos (lista corta)
+## 5. EDO numéricas (Chapra caps. 25–26) — fuera del alcance escrito, pero cayó
+
+Archivo: `07-edo-numericas.md`.
+
+**Problema:** $\frac{dy}{dx} = f(x, y)$ con $y(x_0) = y_0$; calcular $y$ en puntos separados por $h$. **Todos** avanzan con $y_{i+1} = y_i + \phi h$, donde $\phi$ es una estimación de la pendiente: se diferencian en cómo la estiman.
+
+| Método | Fórmula | Evaluaciones de $f$ | Error global |
+|---|---|---|---|
+| **Euler** | $y_{i+1} = y_i + f(x_i, y_i)h$ (pendiente al principio) | 1 | $O(h)$ |
+| **Heun** | predictor $y^0_{i+1} = y_i + f(x_i, y_i)h$; corrector $y_{i+1} = y_i + \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}h$ | 2 | $O(h^2)$ |
+| **Punto medio** | $y_{i+1/2} = y_i + f(x_i, y_i)\frac h2$; $y_{i+1} = y_i + f(x_{i+1/2}, y_{i+1/2})h$ | 2 | $O(h^2)$ |
+| **RK4** | $y_{i+1} = y_i + \frac16(k_1 + 2k_2 + 2k_3 + k_4)h$ | 4 | $O(h^4)$ |
+
+RK4: $k_1 = f(x_i, y_i)$; $k_2 = f(x_i + \frac h2,\ y_i + \frac12 k_1h)$; $k_3 = f(x_i + \frac h2,\ y_i + \frac12 k_2h)$; $k_4 = f(x_i + h,\ y_i + k_3h)$.
+
+- **Error local** = una potencia más que el global. El orden del método se dice por el **global**.
+- **Euler** = Taylor cortado en el término lineal. Limitación: supone la pendiente del principio en todo el intervalo; hace falta $h$ muy chico.
+- **Predictor-corrector:** una fórmula estima (Euler) y otra mejora con esa estimación (trapecio). El corrector de Heun se puede iterar, pero no converge al valor exacto.
+- **Heun y punto medio son RK de 2º orden** ($a_2 = \frac12$ y $a_2 = 1$); Ralston, $a_2 = \frac23$. Euler es RK1.
+- **Por qué RK4:** cuarto orden ($h/2$ divide el error por 16), no deriva $f$, arranca solo, mejor exactitud por evaluación.
+- **Un paso** (Euler, Heun, RK4): usan solo $(x_i, y_i)$, arrancan solos. **Pasos múltiples** (Heun sin autoinicio $y^0_{i+1} = y_{i-1} + f(x_i, y_i)2h$, Adams, Milne): usan puntos previos, no arrancan solos. Todo multipaso es predictor-corrector, no al revés.
+- **Estabilidad (puente con el cap. 5):** Euler en $y' = -ay$ da $y_{i+1} = (1 - ah)y_i$, o sea $z = 1 - ah$. Estable si $\lvert z\rvert < 1 \iff h < 2/a$.
+- **Rígida:** partes muy rápidas y muy lentas; la rápida impone $h$ chico en todo el intervalo. Solución: **implícitos** (Euler hacia atrás $y_{i+1} = y_i + f(x_{i+1}, y_{i+1})h$, incondicionalmente estable, pero hay que despejar en cada paso).
+- **Sistemas:** orden $n$ → $n$ EDO de primer orden; en cada paso, todas las pendientes con los valores viejos.
+
+## 6. Errores típicos (lista corta)
 
 **Discreto**
 
@@ -234,7 +259,13 @@ $$[Z]\{X_{i+1}\} = -\{F_i\} + [Z]\{X_i\} \quad\Longleftrightarrow\quad [Z]\{\Del
 - "Gauss-Jordan es más rápido porque no tiene sustitución hacia atrás." Falso.
 - Jacobiano traspuesto (fila = **ecuación**) u olvidar el menos de $-\{F\}$.
 
-## 6. Diagrama de decisión
+**EDO**
+
+- Confundir error local con global: Euler es de **primer** orden (global $O(h)$).
+- RK4: ir al medio con $h$ entero, o calcular $k_3$ con $k_1$ (va con $k_2$).
+- "Heun es multipaso porque es predictor-corrector." Es de **un** paso.
+
+## 7. Diagrama de decisión
 
 ```mermaid
 flowchart TD
@@ -251,11 +282,14 @@ flowchart TD
     D -- "No, es exponencial o coseno" --> F["Valor propio: H(s) con s = jw, el modulo multiplica y el angulo se suma"]
     A --> G{"Matrices o pregunta teorica?"}
     G -- "Si" --> H["Chapra cap. 9: respuesta en prosa con definicion, causa, remedio y ejemplo"]
+    A --> I{"Pregunta sobre EDO?"}
+    I -- "Si" --> J["Euler, Heun, punto medio, RK4: formula, orden, ventaja y limitacion"]
 ```
 
-## 7. La mañana del parcial
+## 8. La mañana del parcial
 
 - [ ] Releer las secciones 2 y 3 de este resumen.
 - [ ] Escribir de memoria las Ecs. (7.11), (7.14), (7.15) y (7.16).
+- [ ] Escribir de memoria Euler, Heun y RK4 con su orden (sección 5).
 - [ ] Repasar la lista de errores típicos.
 - [ ] Nada nuevo.
