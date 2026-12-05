@@ -349,6 +349,71 @@ $u[5] - u[0] = 1 - 1 = 0$, está afuera.
 La regla general, por si la querés memorizada: $u[n] - u[n-N]$ dura $N$ muestras, que van
 desde cero hasta $N-1$.
 
+### La verificación de los bordes, despacio
+
+Vamos de nuevo con esas dos cuentas, pero sin saltear nada.
+
+Evaluar el pulso en una muestra es reemplazar la $n$ por ese número. En la muestra cuatro:
+
+$$p[4] = u[4] - u[4-5] = u[4] - u[-1]$$
+
+Ese $u[-1]$ no sale de la nada. Sale de que el segundo escalón está corrido: adentro dice
+$n-5$, y con $n$ igual a cuatro queda cuatro menos cinco, menos uno.
+
+Y para saber cuánto vale cada escalón, la única regla es la definición: el escalón vale uno
+si lo que tiene adentro es mayor o igual que cero, y vale cero si es negativo. No hay que
+mirar otra cosa que el signo de lo que quedó entre corchetes.
+
+En la muestra cuatro, $u[4]$ vale uno porque cuatro es positivo, y $u[-1]$ vale cero porque
+menos uno es negativo. Uno menos cero, uno. Está adentro.
+
+En la muestra cinco queda $u[5] - u[0]$. $u[5]$ vale uno. Y $u[0]$ también vale uno: acá
+vuelve el mayor o igual de la sección anterior, el escalón ya está prendido en el origen.
+Uno menos uno, cero. Está afuera.
+
+Si querés ver la película entera, esta es la tabla:
+
+| $n$ | $n-5$ | $u[n]$ | $u[n-5]$ | $p[n]$ |
+|---|---|---|---|---|
+| −1 | −6 | 0 | 0 | **0** |
+| 0 | −5 | 1 | 0 | **1** |
+| 1 | −4 | 1 | 0 | **1** |
+| 2 | −3 | 1 | 0 | **1** |
+| 3 | −2 | 1 | 0 | **1** |
+| 4 | −1 | 1 | 0 | **1** |
+| 5 | 0 | 1 | 1 | **0** |
+| 6 | 1 | 1 | 1 | **0** |
+
+Mirala y vas a ver tres zonas. Antes del cero, los dos escalones están apagados: cero menos
+cero. Del cero al cuatro, el primero ya se prendió y el segundo todavía no: uno menos cero.
+Ese es el pulso. Y del cinco en adelante están prendidos los dos y se cancelan: uno menos
+uno.
+
+### Por qué alcanza con los bordes
+
+Porque adentro de cada zona no puede pasar nada raro: el resultado es el mismo en todas sus
+muestras. Lo único que puede salir mal es dónde se pasa de una zona a la otra. Y eso pasa en
+los bordes.
+
+Entonces mirás solo dos muestras: la última que tiene que estar adentro, que tiene que dar
+uno, y la primera que tiene que estar afuera, que tiene que dar cero. Si las dos dan bien,
+el pulso está bien. Con el borde de la izquierda podés hacer lo mismo: $p[0]$ da uno menos
+cero, uno, y $p[-1]$ da cero menos cero, cero.
+
+### La prueba de que sirve
+
+Hacele la misma verificación a la versión tentadora, $u[n] - u[n-4]$, en la muestra cuatro:
+
+$$u[4] - u[0] = 1 - 1 = 0$$
+
+Da cero. La muestra cuatro quedó afuera, así que ese pulso termina en la tres. Dos cuentas
+de cinco segundos y te diste cuenta antes de entregar.
+
+Y de ahí sale la regla, ahora entendida y no memorizada: en $u[n] - u[n-N]$, el segundo
+escalón se prende recién cuando $n - N$ vale cero, o sea en la muestra $N$. Esa es la
+primera muestra que se cancela. Así que el pulso va de cero a $N-1$, que son $N$ muestras.
+Con $N$ igual a cinco: cero, uno, dos, tres y cuatro.
+
 ## 6. Los errores que más se cobran
 
 Repaso rápido de lo que conviene no hacer.
