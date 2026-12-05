@@ -1,0 +1,617 @@
+# EDO numéricas habladas — Euler, Heun, punto medio y Runge-Kutta
+
+> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están en KaTeX
+> porque el lector las pronuncia.
+
+## Antes de arrancar
+
+Empecemos por lo más importante: **esto cayó en el parcial y no estaba en el alcance
+escrito.**
+
+El pizarrón decía "Chapra, capítulo 9". Los métodos para resolver ecuaciones diferenciales
+son la **Parte 7**, capítulos 25 y 26. Y el ejercicio cuatro, punto c, los pidió igual.
+
+Así que para el recuperatorio: esto entra, y entra **como teoría**. Preguntas cortas a
+desarrollar, de media carilla, igual que el resto de Chapra. No te van a pedir que hagas
+veinte pasos de Runge-Kutta a mano. Te van a pedir que **expliques**.
+
+Vamos a construirlo de abajo para arriba, porque los cuatro métodos son el mismo método con
+una sola cosa distinta.
+
+## 1. El problema, y la única idea que hay que entender
+
+Tenés una ecuación diferencial de primer orden con una condición inicial:
+
+$$\frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0$$
+
+Y fijate qué información te da eso. **No te dice cuánto vale la función. Te dice cuánto
+vale su pendiente en cada punto.** Más la posición de arranque.
+
+Es exactamente la situación de alguien manejando de noche con la radio puesta. No ves el
+mapa, pero sabés dónde arrancaste y en cada instante sabés a qué velocidad y en qué
+dirección vas. Con eso, ¿podés reconstruir el recorrido? Sí: avanzás un ratito en la
+dirección que tenés, mirás de nuevo, avanzás otro ratito.
+
+Eso es **todo** lo que hacen estos métodos. No buscan la fórmula de la solución: calculan
+sus **valores en una grilla de puntos**, separados por un **tamaño de paso** que se llama
+$h$.
+
+Y todos, absolutamente todos los del capítulo 25, tienen la misma forma:
+
+$$y_{i+1} = y_i + \phi h$$
+
+Que en palabras es: **valor nuevo igual a valor viejo, más pendiente por tamaño de paso.**
+
+Esa $\phi$ es la **estimación de la pendiente** en el intervalo. Y acá está la clave de
+todo el capítulo:
+
+**Lo único que diferencia un método de otro es cómo estima esa pendiente.** Nada más. Si te
+acordás de esto, el resto se deduce.
+
+| El método… | estima la pendiente como… |
+|---|---|
+| Euler | la pendiente **al principio** del intervalo |
+| Heun | el **promedio** entre la del principio y la del final |
+| punto medio | la pendiente **en el centro** del intervalo |
+| Runge-Kutta de cuarto orden | un **promedio ponderado de cuatro** pendientes |
+
+Y se llaman **métodos de un paso** porque para calcular el valor siguiente solo usan el
+punto anterior. Guardá ese término, que vuelve al final.
+
+Un detalle de notación: Chapra usa $x$ como variable independiente y la resolución del
+parcial usa $t$. Es lo mismo.
+
+## 2. Euler, el más simple de todos
+
+### La fórmula
+
+Tomás la pendiente en el punto donde estás parado y la usás para todo el intervalo:
+
+$$y_{i+1} = y_i + f(x_i, y_i)\,h$$
+
+Gráficamente: trazás la **recta tangente** en el punto donde estás y caminás sobre ella una
+distancia $h$. Nada más.
+
+La analogía: es manejar mirando solo el volante en este instante y no tocarlo durante toda
+la cuadra. Si la calle es recta, perfecto. Si dobla, te vas al cordón.
+
+### Qué tan mal sale
+
+Hagamos el ejemplo del libro para que veas la magnitud del problema.
+
+La ecuación es un polinomio, la condición inicial es uno, y el paso es cero coma cinco.
+
+**Primer paso.** La pendiente en cero vale ocho coma cinco. Entonces el valor estimado es
+uno más ocho coma cinco por cero coma cinco, igual a **cinco coma veinticinco**. El valor
+verdadero era **tres coma veintidós**. El error es del **sesenta y tres por ciento**.
+
+**Segundo paso.** Ahora la pendiente vale uno coma veinticinco, y el nuevo valor da cinco
+coma ochenta y siete. El verdadero era tres. El error subió al **noventa y seis por
+ciento**.
+
+¿Ves lo que pasó? El segundo paso partió de un valor que **ya estaba mal**. El error no
+solo se repite: **se arrastra y se acumula**. Eso tiene nombre.
+
+### Los dos tipos de error
+
+Hay dos familias y conviene no mezclarlas.
+
+El **error de truncamiento**, también llamado de discretización, sale de aproximar una
+curva con una recta. Y tiene dos partes: el **local**, que es el que comete un solo paso
+partiendo de un valor exacto, y el **propagado**, que es el que viene arrastrado de los
+pasos anteriores. Los dos juntos dan el **error global**.
+
+El **error de redondeo** es otra cosa: sale de trabajar con un número finito de cifras.
+
+### El orden del método
+
+Euler es la **serie de Taylor cortada en el primer término**. Lo que descarta son los
+términos con $h$ al cuadrado y de ahí para arriba.
+
+De eso salen los dos números que hay que saber: **el error local es del orden de $h$ al
+cuadrado, y el error global es del orden de $h$.**
+
+Y acá va una definición que te pueden preguntar directamente: **el orden de un método es el
+exponente de $h$ en el error GLOBAL.** Entonces Euler es de **primer orden**, aunque su
+error local tenga un cuadrado. No los confundas, es el error más típico del tema.
+
+La consecuencia práctica, que es lo que importa: **si dividís el paso por dos, el error
+global se divide por dos.** Nada más que por dos. Y el local por cuatro.
+
+Dato lindo para el chequeo: Euler da el resultado **exacto** cuando la solución es una
+**recta**. Tiene sentido, porque ahí la tangente y la curva son la misma cosa.
+
+### Ventaja y limitación
+
+La ventaja es que es simple de entender, simple de programar y sirve para una estimación
+rápida.
+
+La limitación, que es la que hay que saber decir, es que **supone que la pendiente del
+principio vale para todo el intervalo**. Para bajar el error necesitás un paso chiquísimo
+y, por lo tanto, muchísimos pasos. El libro muestra que en ese problema, ni siquiera con
+cinco mil pasos baja del cero coma uno por ciento de error.
+
+Y hay una segunda limitación, que te cuento en la sección de estabilidad: con un paso
+grande, Euler puede **explotar**.
+
+## 3. Heun, o cómo arreglar a Euler con sentido común
+
+### La idea
+
+El defecto de Euler es usar **una sola** pendiente, la del principio. ¿Y si usamos dos, la
+del principio y la del final, y las promediamos?
+
+La analogía: si querés saber a qué velocidad promedio hiciste un viaje, no mirás solo el
+velocímetro al salir. Mirás al salir, mirás al llegar, y promediás. Mucho más razonable.
+
+Pero hay un problema obvio: para calcular la pendiente **al final** necesitás saber el
+valor al final, que es justamente lo que estás tratando de averiguar. Es circular.
+
+La solución es elegante: **primero lo estimás con Euler, y después lo corregís.**
+
+### Las dos fórmulas
+
+El **predictor**, que es Euler común:
+
+$$y^0_{i+1} = y_i + f(x_i, y_i)\,h$$
+
+Y el **corrector**, que usa el promedio de las dos pendientes:
+
+$$y_{i+1} = y_i + \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}\,h$$
+
+### Qué significa predictor-corrector
+
+Esto te lo pueden preguntar con esas palabras exactas, así que tenelo armado.
+
+El **predictor** da una primera estimación, grosera, del valor nuevo. El **corrector** la
+usa para calcular la pendiente al final del intervalo y producir una estimación mejor.
+
+Y como el valor nuevo aparece de los dos lados del corrector, **se puede iterar**: metés el
+valor corregido otra vez a la derecha, y repetís hasta que el error relativo aproximado
+baje de la tolerancia.
+
+Pero ojo con una trampa: **iterar no te lleva al valor verdadero.** Converge a un valor que
+todavía tiene error de truncamiento. Y peor: con pasos grandes, alguna iteración puede
+incluso **empeorar** el resultado antes de estabilizarse. En el ejemplo del libro, la
+primera iteración baja el error a uno coma tres por ciento, la segunda lo sube a tres por
+ciento, y después de quince iteraciones converge en dos coma siete. Así que iterar no es
+gratis ni es mágico.
+
+### El ejemplo del libro, en cinco pasos
+
+La ecuación tiene una exponencial y un término en $y$, la condición inicial es dos y el
+paso es uno. El valor verdadero es seis coma diecinueve.
+
+Pendiente al principio: **tres**.
+
+Predictor, o sea Euler puro: dos más tres por uno, igual a **cinco**. Error del diecinueve
+por ciento.
+
+Pendiente al final, usando ese valor predicho: **seis coma cuarenta**.
+
+Promedio de las dos: **cuatro coma setenta**.
+
+Corrector: dos más cuatro coma setenta por uno, igual a **seis coma setenta**. Error de
+ocho coma dos por ciento.
+
+**Un solo paso y el error bajó dos veces y media.** Esa es la ganancia de Heun.
+
+### El orden, y una conexión linda
+
+Si la función depende solo de $x$, el corrector de Heun **es exactamente la regla del
+trapecio** de integración. Promediar las alturas de los dos extremos: eso es un trapecio.
+
+De ahí sale que el error local es del orden de $h$ al cubo y el global, de $h$ al cuadrado.
+Es un método de **segundo orden**. Y es **exacto cuando la solución es una cuadrática**.
+
+La consecuencia práctica: **dividir el paso por dos divide el error por cuatro**, no por
+dos como en Euler.
+
+El precio son **dos evaluaciones de la función por paso**, en vez de una.
+
+## 4. Punto medio
+
+Otra forma de arreglar a Euler, distinta. En vez de promediar los dos extremos, usá la
+pendiente **en el centro** del intervalo.
+
+Son tres movimientos:
+
+Uno: avanzá **medio paso** con Euler, para llegar al centro.
+
+Dos: calculá la pendiente **ahí**.
+
+Tres, y acá está el detalle que todo el mundo se come: usá esa pendiente para dar el paso
+**completo**, pero **partiendo del punto original**, no del punto medio.
+
+$$y_{i+1} = y_i + f(x_{i+1/2},\, y_{i+1/2})\,h$$
+
+El punto medio es solo un **andamio**: vas hasta ahí para medir la pendiente y después
+volvés al principio para dar el salto bueno.
+
+Con el mismo polinomio de antes, da un error del **tres coma cuatro por ciento** donde
+Euler tenía sesenta y tres. Brutal.
+
+Es de **segundo orden**, igual que Heun. Y funciona mejor que Euler por la misma razón por
+la que la **diferencia centrada** aproxima mejor una derivada que la diferencia hacia
+adelante: mirar desde el centro es más representativo que mirar desde un borde.
+
+Así como Heun se corresponde con la regla del trapecio, este se corresponde con la **regla
+del punto medio** de integración.
+
+Y una diferencia con Heun que vale la pena: **este no se puede iterar**, porque el valor
+nuevo no aparece del lado derecho.
+
+## 5. Runge-Kutta: la generalización
+
+### De qué se trata
+
+Hasta acá: una pendiente, dos pendientes, una en el medio. La familia Runge-Kutta
+sistematiza la idea.
+
+La frase que hay que saber decir: **los Runge-Kutta logran la exactitud de la serie de
+Taylor de orden alto SIN tener que calcular derivadas de orden superior.** Solo evalúan la
+función en varios puntos del intervalo.
+
+Y eso es enorme, porque derivar una función de dos variables varias veces, con regla de la
+cadena, se vuelve impracticable muy rápido.
+
+La forma general es:
+
+$$y_{i+1} = y_i + \phi h, \qquad \phi = a_1 k_1 + a_2 k_2 + \cdots + a_n k_n$$
+
+Esa $\phi$ se llama **función incremento**, y cada $k$ es una pendiente evaluada en un
+punto que depende de la $k$ anterior. Las constantes salen de igualar con la serie de
+Taylor.
+
+Y acá va un dato que ordena todo: **con una sola pendiente, sale Euler.** O sea que **Euler
+es el Runge-Kutta de primer orden**. No es un método aparte: es el caso más chico de esta
+familia.
+
+### Los de segundo orden son una familia entera
+
+Con dos pendientes, igualar con Taylor da **tres ecuaciones y cuatro incógnitas**. Sobra un
+grado de libertad, así que hay **infinitas versiones** válidas. Elegís un parámetro y sale
+una.
+
+| Eligiendo el peso… | sale el método… | que es… |
+|---|---|---|
+| un medio | **Heun** sin iterar | el promedio de los dos extremos |
+| uno | **punto medio** | toda la pendiente tomada del centro |
+| dos tercios | **Ralston** | el que minimiza el error de truncamiento |
+
+O sea que **Heun y punto medio no son métodos independientes: son dos casos particulares
+del Runge-Kutta de segundo orden.** Eso ordena el capítulo entero.
+
+Y Ralston, el tercero, es el que da el menor error de la familia.
+
+Acá está la comparación contra la solución verdadera:
+
+```grafico
+tipo: lineas
+titulo: Euler y dos metodos de segundo orden
+
+x, Verdadera, Euler, Heun, Punto medio
+0, 1, 1, 1, 1
+0.5, 3.21875, 5.25, 3.4375, 3.109375
+1, 3, 5.875, 3.375, 2.8125
+1.5, 2.21875, 5.125, 2.6875, 1.984375
+2, 2, 4.5, 2.5, 1.75
+2.5, 2.71875, 4.75, 3.1875, 2.484375
+3, 4, 5.875, 4.375, 3.8125
+3.5, 4.71875, 7.125, 4.9375, 4.609375
+4, 3, 7, 3, 3
+```
+
+Mirá cómo la curva de Euler se despega enseguida y nunca vuelve, mientras las dos de
+segundo orden acompañan a la verdadera de cerca. Ralston, que no está dibujado para no
+amontonar, va todavía más pegado a la verdadera que esas dos.
+
+### El Runge-Kutta de cuarto orden, el estándar
+
+Este es **el más usado del mundo** para resolver ecuaciones diferenciales. Si te preguntan
+uno solo, es este.
+
+$$y_{i+1} = y_i + \frac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)h$$
+
+con las cuatro pendientes:
+
+$$k_1 = f(x_i,\ y_i)$$
+
+$$k_2 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_1 h\right)$$
+
+$$k_3 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_2 h\right)$$
+
+$$k_4 = f\!\left(x_i + h,\ y_i + k_3 h\right)$$
+
+Dicho en palabras, que es como hay que contarlo en un parcial:
+
+La primera es la pendiente **al principio**, que es la de Euler. La segunda es la pendiente
+**en el medio**, llegando ahí con la primera. La tercera es la pendiente **en el medio otra
+vez**, pero llegando con la segunda, que es una estimación mejor. Y la cuarta es la
+pendiente **al final**, llegando con la tercera.
+
+O sea: tantea, mejora el tanteo, vuelve a mejorarlo, y recién entonces mira el final.
+
+Y los pesos uno, dos, dos, uno, que suman seis, no son arbitrarios: son los de la **regla
+de Simpson de un tercio**. De hecho, si la función depende solo de $x$, Runge-Kutta de
+cuarto orden **es** Simpson.
+
+### Un paso resuelto
+
+Con la ecuación de la exponencial, condición inicial dos, paso cero coma cinco.
+
+La primera pendiente da **tres**.
+
+Voy al medio con ella y la segunda da **tres coma cincuenta y uno**.
+
+Voy al medio otra vez, ahora con la segunda, y la tercera da **tres coma cuarenta y siete**.
+Fijate que es parecida pero no igual: esa pequeña corrección es la que mejora todo.
+
+Voy al final con la tercera y la cuarta da **cuatro coma once**.
+
+El promedio ponderado da tres coma cincuenta, y el resultado final es **tres coma setenta y
+cinco**. El valor verdadero es tres coma setenta y cinco también: el error es del **cero
+coma cero cero cinco por ciento**.
+
+Comparalo con el sesenta y tres por ciento de Euler. Esa es la diferencia.
+
+Y un detalle: con el polinomio de cuarto grado del primer ejemplo, Runge-Kutta de cuarto
+orden da el valor **exacto**, porque es exacto hasta cuárticas.
+
+### Por qué es el estándar: las cuatro razones
+
+Esto es respuesta de parcial, así que te las doy numeradas.
+
+**Una: es de cuarto orden.** El error global va como $h$ a la cuarta, así que **dividir el
+paso por dos divide el error por dieciséis**. Euler lo dividía por dos. Dieciséis contra
+dos.
+
+**Dos: solo usa la función de la ecuación.** No hay que derivarla. El método de Taylor de
+orden alto daría la misma exactitud, pero exige derivar con regla de la cadena cada vez,
+y eso se vuelve impracticable.
+
+**Tres: es de un paso, o sea autoiniciable.** Arranca con la condición inicial sola, y
+podés cambiar el tamaño del paso cuando quieras.
+
+**Cuatro: tiene la mejor relación entre exactitud y trabajo.** Pasar a quinto orden cuesta
+**seis** evaluaciones en vez de cinco, y la ganancia es cada vez menor. Cuatro es el punto
+de equilibrio, y por eso la industria se quedó ahí.
+
+El costo son cuatro evaluaciones de la función por paso.
+
+## 6. La tabla que resume todo
+
+| El método… | cuesta por paso… | tiene error global… | y es exacto si la solución es… |
+|---|---|---|---|
+| Euler, o RK1 | una evaluación | de orden $h$ | una recta |
+| Heun, un RK2 | dos evaluaciones | de orden $h^2$ | una cuadrática |
+| punto medio, otro RK2 | dos evaluaciones | de orden $h^2$ | una cuadrática |
+| Ralston, otro RK2 | dos evaluaciones | de orden $h^2$ | una cuadrática |
+| RK3 | tres evaluaciones | de orden $h^3$ | una cúbica |
+| **RK4 clásico** | cuatro evaluaciones | de orden $h^4$ | una cuártica |
+
+Mirá el patrón, que es perfecto: **el orden del método es igual al número de evaluaciones
+por paso, y es igual al grado del polinomio que resuelve exacto.** Eso se memoriza solo.
+
+Y la regla que conecta los dos errores: **el error global es una potencia menos que el
+local.** El motivo es simple: cada paso mete un error local, y hay aproximadamente uno
+sobre $h$ pasos. Se multiplica por uno sobre $h$ y baja un grado.
+
+De los seis, **Heun es el único que se puede iterar**, porque es el único donde el valor
+nuevo aparece del lado derecho.
+
+## 7. Estabilidad: el puente con tiempo discreto
+
+Esta sección es oro, porque conecta las dos mitades de la materia. Si la decís en un
+parcial, se nota que entendiste.
+
+Tomemos la ecuación de prueba más simple: la derivada de $y$ igual a menos $a$ por $y$, con
+$a$ positivo. Su solución exacta es una exponencial decreciente: **tiende a cero**.
+
+Apliquemos Euler:
+
+$$y_{i+1} = y_i + (-a y_i)h = (1 - ah)\,y_i$$
+
+Y ahora mirá bien lo que quedó. **Eso es una ecuación en diferencias de primer orden.**
+Exactamente las del capítulo 5 de Señales.
+
+Su valor característico es $z$ igual a uno menos $a$ por $h$. Y el criterio de estabilidad
+del capítulo 5 decía que el módulo de $z$ tiene que ser menor que uno. Aplicándolo:
+
+$$\lvert 1 - ah\rvert < 1 \iff 0 < h < \frac{2}{a}$$
+
+Y eso es **exactamente** lo que dice Chapra por su lado, sin mencionar señales en ningún
+momento: **si el paso supera dos sobre $a$, Euler explota**, aunque la solución verdadera
+tienda tranquilamente a cero.
+
+Hay un caso intermedio que también vale la pena: si el paso está entre uno sobre $a$ y dos
+sobre $a$, el valor característico es **negativo**, y entonces la solución numérica
+**oscila cambiando de signo** en cada paso, aunque no explote. La verdadera no oscila
+nada.
+
+**La frase que resume todo esto:** un método numérico para ecuaciones diferenciales
+convierte una ecuación **diferencial**, que es de tiempo continuo, en una ecuación **en
+diferencias**, que es de tiempo discreto. Y la estabilidad del método es, literalmente, la
+estabilidad de esa ecuación en diferencias.
+
+Las dos mitades de la materia hablando del mismo objeto.
+
+## 8. Rigidez y métodos implícitos
+
+### Qué es una ecuación rígida
+
+Una ecuación es **rígida** cuando tiene componentes que cambian **muy rápido** junto con
+otros que cambian **muy lento**.
+
+El ejemplo del libro tiene dos exponenciales: una que se apaga en menos de cinco
+milésimas de unidad de tiempo, y otra que tarda varias unidades.
+
+Y acá está el drama. Esa exponencial rapidísima **desaparece casi al instante**, así que
+después de un ratito no influye en nada. Pero **por estabilidad** te obliga a usar un paso
+chiquísimo **durante todo el intervalo**, incluso cuando ya no existe.
+
+La analogía: es como manejar a treinta por hora en toda la autopista porque los primeros
+diez metros tenían un lomo de burro.
+
+Y ojo: **el paso adaptativo no te salva**, porque el límite acá no es de exactitud sino de
+estabilidad. No importa que la solución esté suave: si agrandás el paso, el método explota.
+
+### La solución: métodos implícitos
+
+Euler **hacia atrás**, también llamado implícito, evalúa la pendiente en el punto **nuevo**
+en vez del viejo:
+
+$$y_{i+1} = y_i + f(x_{i+1}, y_{i+1})\,h$$
+
+Para la ecuación de prueba, eso da un valor característico de uno sobre uno más $a$ por
+$h$. Y ese número tiene módulo menor que uno **para cualquier paso positivo**. O sea que es
+**incondicionalmente estable**. Nunca explota, elijas el paso que elijas.
+
+**El precio**, porque siempre hay uno: la incógnita quedó de los dos lados. Así que en cada
+paso hay que **despejar**, resolviendo una ecuación. Y si es un sistema, un sistema de
+ecuaciones. Y si además es no lineal, hay que usar Newton-Raphson en cada paso.
+
+Además es de primer orden. El más usado en la práctica para sistemas rígidos es el **método
+de Gear**, que es implícito y está basado en diferencias hacia atrás.
+
+| En un método… | la pendiente se evalúa en… | y el paso… |
+|---|---|---|
+| **explícito** | el punto conocido | se calcula directo, pero la estabilidad depende de $h$ |
+| **implícito** | el punto nuevo | exige resolver una ecuación, pero es estable con cualquier $h$ |
+
+Explícitos: Euler, Heun, Runge-Kutta. Implícitos: Euler hacia atrás, Gear.
+
+## 9. Un paso contra pasos múltiples
+
+Esta distinción cayó como pregunta en los simulacros, así que tenela clara.
+
+Los **métodos de un paso** calculan el valor siguiente usando **solo el punto anterior**.
+Si necesitan más información, la consiguen evaluando la función en puntos **de adentro**
+del intervalo. Son Euler, Heun, punto medio, Ralston, Runge-Kutta.
+
+Los **métodos de pasos múltiples** usan **varios puntos anteriores** que ya tenían
+calculados. La idea es que la curvatura que dibujan esos puntos ya te dice algo de hacia
+dónde va la trayectoria, y eso se aprovecha gratis, sin evaluar la función en lugares
+nuevos.
+
+La analogía: un método de un paso es alguien que mira solo dónde está parado y tantea
+alrededor. Un multipaso es alguien que además **mira por el espejo retrovisor**: si venía
+curvando, probablemente siga curvando.
+
+| En los de… | la información que usan es… | y arrancan… |
+|---|---|---|
+| **un paso** | solo el punto anterior | solos: son **autoiniciables** |
+| **pasos múltiples** | varios puntos ya calculados | **no solos**: les hace falta arrancar con un método de un paso |
+
+Otras diferencias que conviene nombrar: en los multipaso es **engorroso cambiar el tamaño
+del paso**, porque los puntos viejos te quedan mal espaciados. A cambio, necesitan **menos
+evaluaciones** de la función y te dan **una estimación del error gratis**, comparando el
+predictor con el corrector.
+
+El ejemplo más simple de multipaso es el **Heun sin autoinicio**, que mejora el predictor
+usando el punto de **dos lugares atrás** y un paso doble. Los clásicos son
+**Adams-Bashforth** como predictor, **Adams-Moulton** como corrector, y **Milne**.
+
+Y ahora la frase que es objetivo explícito de la Parte 7, y que es una trampa de examen:
+**todos los métodos de pasos múltiples son predictor-corrector, pero no al revés.** Heun es
+predictor-corrector y sin embargo es **de un solo paso**. Si te preguntan si Heun es
+multipaso, la respuesta es no.
+
+## 10. Sistemas y ecuaciones de orden superior
+
+Pregunta razonable: todo esto fue para ecuaciones de primer orden. ¿Y si la ecuación es de
+segundo orden?
+
+La respuesta es que **no hace falta nada nuevo**. Una ecuación de orden $n$ se convierte en
+un **sistema de $n$ ecuaciones de primer orden**.
+
+El truco es bautizar las derivadas como variables nuevas. Si llamás $y_1$ a la función e
+$y_2$ a su derivada, entonces la derivada de $y_1$ es $y_2$ —eso sale gratis— y la derivada
+de $y_2$ es lo que te diga la ecuación original despejada.
+
+Y obviamente hacen falta $n$ condiciones iniciales: el valor y la derivada.
+
+Después aplicás el método **a cada ecuación en el mismo paso**. Y acá va la trampa, que es
+muy específica:
+
+**Todas las pendientes se calculan con los valores del PRINCIPIO del paso, antes de
+actualizar nada.** Si estás calculando la pendiente de la segunda ecuación y ahí aparece la
+primera variable, usás el valor **viejo**, no el que acabás de calcular.
+
+Esto es **al revés que Gauss-Seidel**, donde justamente usabas los valores recién
+calculados. Acá no: todas las pendientes se evalúan en el **mismo** punto. Con Runge-Kutta
+es igual: primero todas las primeras pendientes, después todas las segundas, y así.
+
+## 11. Paso adaptativo, en treinta segundos
+
+La idea es obvia: usar paso chico donde la solución cambia rápido, y paso grande donde es
+suave. Así no desperdiciás esfuerzo.
+
+¿Cómo sabe el programa cuándo achicar? Estima el error de cada paso. El método clásico es
+**Runge-Kutta-Fehlberg**, que combina un método de cuarto orden y uno de quinto que
+**comparten las mismas evaluaciones** de la función, y compara los dos resultados. La
+diferencia entre ellos es la estimación del error.
+
+Si el error quedó por debajo de la tolerancia, agranda el paso. Si quedó por encima, lo
+achica y repite.
+
+## 12. Respuestas armadas para el parcial
+
+Te doy la más importante, que es la que ya cayó. Las otras están en el archivo de teoría.
+
+### "Explique los métodos numéricos para resolver ecuaciones diferenciales"
+
+Resuelven una ecuación diferencial de primer orden con valor inicial, calculando la
+solución en puntos separados por un paso $h$. Todos avanzan con la misma forma: valor nuevo
+igual a valor viejo más pendiente por paso, donde la pendiente es una estimación en el
+intervalo. **Se diferencian en cómo la estiman.**
+
+**Euler** usa la pendiente al principio: es simple pero de primer orden.
+
+**Heun** promedia la del principio y la del final, prediciendo el final con Euler y
+corrigiendo con el promedio. Es predictor-corrector y de segundo orden.
+
+**Punto medio** usa la pendiente en el centro del intervalo. También de segundo orden.
+
+Los **Runge-Kutta** generalizan la idea combinando varias pendientes. El de cuarto orden
+clásico promedia cuatro con pesos uno, dos, dos, uno, y es el más usado.
+
+Todos esos son **de un paso**. Los **de pasos múltiples**, como Adams o Milne, aprovechan
+además puntos anteriores. Y para ecuaciones **rígidas** se usan métodos **implícitos**, que
+son estables con cualquier paso.
+
+Eso, dicho así, es media carilla y cubre la pregunta entera.
+
+## 13. Los errores que más se cobran
+
+- Confundir error local con global. **El orden se dice por el global.** Euler es de primer orden aunque su error local tenga un cuadrado.
+- En punto medio, dar el paso completo desde el punto del medio. Se da **desde el punto original**, con la pendiente del medio.
+- En Runge-Kutta de cuarto orden, ir al medio con el paso entero. La segunda y la tercera usan **medio** paso; solo la cuarta usa el paso completo.
+- Calcular la tercera pendiente con la primera. La tercera llega al medio **con la segunda**, y la cuarta llega al final **con la tercera**.
+- Olvidar el sexto de adelante, o los pesos dos de las pendientes del medio.
+- Creer que iterar el corrector de Heun te da el valor exacto. Converge a un valor que todavía tiene error, y alguna iteración puede empeorarlo.
+- Decir que Heun es multipaso porque es predictor-corrector. **Es de un paso.**
+- En sistemas, usar el valor recién calculado de una variable para la pendiente de la otra. Todas se evalúan en el punto viejo.
+- Pensar que achicar el paso solo mejora la exactitud. **También decide la estabilidad**: Euler con un paso grande diverge aunque la solución verdadera tienda a cero.
+
+## 14. Lo que hay que llevarse
+
+Primero, y es la idea madre: **todos los métodos son valor viejo más pendiente por paso. Lo
+único que cambia es cómo estiman la pendiente.**
+
+Segundo: **Euler usa una pendiente, Heun promedia dos, punto medio toma la del centro, y
+Runge-Kutta de cuarto orden promedia cuatro con pesos uno, dos, dos, uno.**
+
+Tercero: **el orden se mide por el error global**, y coincide con el número de evaluaciones
+por paso en toda la familia.
+
+Cuarto: **el paso no solo decide la exactitud, también decide la estabilidad.** Y la
+estabilidad de un método es la estabilidad de una ecuación en diferencias, que es el
+capítulo 5 de Señales disfrazado.
+
+Y quinto: **un paso es autoiniciable, multipaso no lo es.** Y Heun es predictor-corrector
+pero de un paso.
+
+Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación: son ocho
+ejercicios, y el cuarto te hace calcular un paso de Runge-Kutta de cuarto orden a mano, que
+conviene haber hecho al menos una vez en la vida.

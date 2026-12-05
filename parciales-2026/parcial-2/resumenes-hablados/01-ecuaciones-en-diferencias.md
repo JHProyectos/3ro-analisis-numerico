@@ -1,0 +1,385 @@
+# Punto 1 hablado — Ecuaciones en diferencias
+
+> Versión para escuchar del archivo equivalente en la carpeta de teoría. Mismo contenido, contado
+> como una clase. Las fórmulas están escritas en KaTeX porque el lector las pronuncia:
+> no hace falta leer la pantalla para seguirlo.
+
+## Antes de arrancar
+
+Esto cubre las secciones 5.1, 5.2 y 5.3 del libro de Mata Hernández, páginas 171 a 179.
+Es la base de notación de todo el capítulo 5. Si esto te queda firme, la convolución
+discreta y las respuestas de entrada cero y estado cero te van a costar la mitad. Si no,
+te van a costar el doble.
+
+Son cinco ideas y te las adelanto, así sabés hacia dónde vamos. Primero: el capítulo 5 es
+el capítulo 3 traducido. Segundo: qué es una ecuación en diferencias y qué es el orden.
+Tercero: el método recursivo, que resuelve con aritmética de primaria. Cuarto: las tres
+señales que tenés que saber de memoria. Y quinto: la propiedad de muestreo, que es la
+puerta de entrada a todo lo que viene después.
+
+Arranquemos.
+
+## 1. El capítulo 5 es el capítulo 3 traducido
+
+Esta es la idea más tranquilizadora de todas, así que empecemos por acá. Si ya rendiste el
+Parcial 1, no estás aprendiendo conceptos nuevos. Estás aprendiendo a escribir los mismos
+conceptos de otra forma.
+
+Pensalo así. El tiempo continuo es una película: el tiempo fluye, podés preguntar qué pasa
+en el segundo tres coma setenta y cuatro y hay una respuesta. El tiempo discreto es un
+álbum de fotos: tenés la foto cero, la foto uno, la foto dos. No existe la foto uno y
+medio. Esa es la diferencia de fondo, y de ahí sale todo lo demás.
+
+Escuchá el diccionario completo, que es corto.
+
+| En el capítulo 3, en tiempo continuo… | En el capítulo 5, en tiempo discreto… |
+|---|---|
+| la variable $t$ es real | la variable $n$ es entera y cuenta muestras |
+| se escribe $x(t)$ con paréntesis | se escribe $x[n]$ con corchetes |
+| hay una ecuación diferencial | hay una ecuación en diferencias |
+| el impulso es $\delta(t)$ | el impulso es $\delta[n]$ |
+| la convolución es una integral | la convolución es una sumatoria |
+| los modos naturales son $e^{st}$ | los modos naturales son $z^n$ |
+| es estable si la parte real de $s$ es negativa | es estable si el módulo de $z$ es menor que uno |
+
+De esa lista, las dos últimas filas son las que más se cobran.
+
+La variable de la ecuación característica en discreto es $z$, no $s$. Y el criterio de
+estabilidad cambia con ella: en continuo mirabas si los polos estaban en el semiplano
+izquierdo, en discreto mirás si las raíces están adentro del círculo unitario. De
+semiplano a círculo. Confundir esos dos criterios es el error clásico del capítulo 5.
+
+### Los corchetes no son decoración
+
+Un detalle chico que conviene fijar ahora. La señal $x[n]$ solo existe para $n$ entero.
+Preguntar cuánto vale $x[1.5]$ no tiene sentido: es pedirle al álbum la foto número uno y
+medio.
+
+Escribir $x(n)$ con paréntesis en vez de corchetes es el error más barato que podés
+cometer en el parcial, y el más fácil de evitar.
+
+## 2. Qué es una ecuación en diferencias
+
+Es una ecuación que relaciona la salida de hoy con la entrada de hoy y con sus propios
+valores anteriores.
+
+El ejemplo del libro, el 5.3, es una caja de ahorro, y es perfecto porque lo entiende
+cualquiera. El capital al final de este mes es el capital del mes pasado multiplicado por
+uno más la tasa de interés, más lo que depositaste este mes.
+
+$$y[n] = (1+i)\,y[n-1] + x[n]$$
+
+Fijate en lo esencial: la salida depende de ella misma. El saldo de hoy depende del saldo
+de ayer. Eso es lo que hace que el sistema sea dinámico, que es la palabra elegante para
+decir que tiene memoria. Un sistema sin memoria te daría lo mismo sin importar qué pasó
+antes. Este no.
+
+### Recursiva o no recursiva
+
+Acá hay una distinción que parece técnica y en realidad es muy intuitiva.
+
+El libro abre el capítulo con el modelo de la utilidad promedio de los últimos cien días.
+La forma obvia de calcularlo es sumar los cien valores y dividir por cien.
+
+$$y[n] = \frac{1}{100}\sum_{m=0}^{99} x[n-m]$$
+
+Esa es la ecuación 5.1, y es **no recursiva**: la salida depende solamente de la entrada.
+Funciona perfecto. El problema es que es ineficiente, porque cada día volvés a sumar cien
+números desde cero.
+
+Ahora pensá cómo lo haría un panadero que quiere el promedio de ventas de los últimos cien
+días. ¿Vuelve a sumar los cien días cada mañana? No. Agarra el promedio de ayer, le saca el
+día que se cayó de la ventana y le suma el día nuevo. Dos operaciones en vez de cien.
+
+$$y[n] = y[n-1] + \frac{1}{100}\left\{x[n] - x[n-100]\right\}$$
+
+Esa es la ecuación 5.2, la forma **recursiva**. Y acá está lo importante: las dos
+ecuaciones describen exactamente el mismo sistema. No son dos sistemas parecidos. Es el
+mismo, calculado de dos maneras.
+
+| Si la ecuación es… | entonces… |
+|---|---|
+| recursiva | la salida depende de la entrada y de salidas anteriores |
+| recursiva | necesita condiciones iniciales |
+| recursiva | se llama también de respuesta infinita, o I I R |
+| no recursiva | la salida depende solo de la entrada |
+| no recursiva | no necesita condiciones iniciales |
+| no recursiva | se llama también de respuesta finita, o F I R |
+
+Guardá esos dos nombres, I I R y F I R, porque el parcial los usa.
+
+### El orden
+
+El orden es la diferencia entre el índice más alto y el índice más bajo de la salida.
+
+En la caja de ahorro el más alto es $n$ y el más bajo es $n-1$. La resta da uno: es de
+primer orden. En cambio acá:
+
+$$v[n+2] - 3v[n+1] + v[n] = 0$$
+
+el más alto es $n+2$ y el más bajo es $n$. La resta da dos: segundo orden.
+
+Y acá va lo que el parcial pregunta de verdad: **el orden te dice cuántas condiciones
+iniciales hacen falta**. Una de primer orden necesita un dato de arranque, una de segundo
+orden necesita dos. Igual que en las diferenciales.
+
+Ojo con una trampa fácil. El orden no es la cantidad de términos de la salida. Si tenés
+$y[n] - y[n-2] = x[n]$ hay dos términos de $y$ nada más, pero el orden es dos, porque la
+distancia entre $n$ y $n-2$ es dos. Contá la distancia, no los términos.
+
+### Un detalle del Ejemplo 5.1
+
+Guardá esto por si cae un ejercicio raro. El Ejemplo 5.1 del libro es un circuito en
+escalera, y cuando aplicás Kirchhoff al nodo sale justo la ecuación de segundo orden que
+acabamos de ver.
+
+Lo llamativo es que ahí $n$ no es tiempo: es una posición, el número de nodo. Y los datos
+no son condiciones iniciales sino condiciones de frontera, una en cada extremo de la
+escalera. Si el parcial trae un ejercicio así, no te pongas a buscar el instante cero,
+porque no hay instante cero: hay un nodo cero y un nodo final.
+
+## 3. El método recursivo
+
+Esto es lo más importante de la sección 5.2 para el parcial, y es casi sorprendente de lo
+simple que es. Una ecuación en diferencias se puede resolver con aritmética de primaria.
+Despejás la salida de hoy y vas evaluando uno por uno. Nada de ecuación característica,
+nada de transformadas. Sumar y multiplicar.
+
+Hagamos uno completo. El enunciado pide resolver
+
+$$y[n] - 0.5\,y[n-1] = x[n]$$
+
+con la condición inicial $y[-1] = 4$ y con el escalón unitario como entrada.
+
+**Paso uno, despejar la salida de hoy.** Pasás el término atrasado al otro lado:
+
+$$y[n] = 0.5\,y[n-1] + x[n]$$
+
+**Paso dos, anotar los datos.** La condición inicial es $y[-1] = 4$. La entrada es el
+escalón, así que $x[n]$ vale uno para todo $n$ mayor o igual que cero.
+
+**Paso tres, iterar.** Cada valor nuevo usa el anterior. Escuchá el ritmo, porque es
+siempre el mismo.
+
+$$y[0] = 0.5\,y[-1] + x[0] = 0.5(4) + 1 = 3$$
+$$y[1] = 0.5\,y[0] + x[1] = 0.5(3) + 1 = 2.5$$
+$$y[2] = 0.5\,y[1] + x[2] = 0.5(2.5) + 1 = 2.25$$
+$$y[3] = 0.5(2.25) + 1 = 2.125$$
+$$y[4] = 0.5(2.125) + 1 = 2.0625$$
+
+¿Escuchaste lo que está pasando? Arrancó en cuatro y va bajando: tres, dos y medio, dos y
+cuarto, dos coma uno, dos coma cero seis. Se acerca a dos y cada vez se mueve menos. Está
+convergiendo. El gráfico lo muestra entero.
+
+```grafico
+tipo: lineas
+titulo: Respuesta recursiva, converge a 2
+
+n, Salida, Valor de régimen
+-1, 4, 2
+0, 3, 2
+1, 2.5, 2
+2, 2.25, 2
+3, 2.125, 2
+4, 2.0625, 2
+5, 2.03125, 2
+6, 2.015625, 2
+```
+
+**Paso cuatro, y este es el que te salva: el chequeo.** Si la salida se estabiliza,
+entonces en régimen permanente el valor de hoy y el de ayer son el mismo. Llamemos a ese
+valor $y_\infty$. La ecuación queda así:
+
+$$y_\infty = 0.5\,y_\infty + 1 \quad\Longrightarrow\quad 0.5\,y_\infty = 1 \quad\Longrightarrow\quad y_\infty = 2$$
+
+Y los valores que calculaste van cayendo hacia dos. Cierra.
+
+Este chequeo es gratis, te lleva diez segundos y detecta un error de cuenta al instante.
+Si iteraste y los números se van para cualquier lado mientras la cuenta de régimen te da
+dos, te equivocaste en alguna iteración. Hacelo siempre.
+
+### Lo que el método recursivo te da y lo que no
+
+Esto es para no perder puntos leyendo mal el enunciado.
+
+El método recursivo te da los primeros valores numéricos, rápido y sin margen de error. No
+te da la fórmula cerrada de $y[n]$ para todo $n$. Eso es otro tema, el de la ecuación
+característica, que es el punto 3.
+
+Entonces, leé qué te piden. Si dice "determine los primeros cuatro valores" o "bosqueje la
+salida", querés recursión. Si dice "determine $y[n]$", a secas, te está pidiendo la fórmula
+y la recursión no alcanza.
+
+## 4. Las tres señales de memoria
+
+Tres señales. Las tenés que poder escribir sin pensar.
+
+### El impulso unitario
+
+$$\delta[n] = \begin{cases} 1 & n = 0 \\ 0 & n \neq 0 \end{cases}$$
+
+Es la delta de Kronecker. Una sola muestra encendida, en el origen, y todo lo demás
+apagado. Un golpe seco y nada más.
+
+Y si la querés mover, $\delta[n-m]$ vale uno cuando $n$ es igual a $m$. O sea que
+$\delta[n-3]$ es esa misma muestra corrida a la posición tres. El número que le restás
+adentro es la posición a la que se va.
+
+### El impulso discreto no es el continuo
+
+Pará acá, porque esta es la pregunta conceptual más fácil de predecir de todo el capítulo.
+
+$\delta(t)$ y $\delta[n]$ no son la misma cosa. Y lo interesante es que la discreta es
+muchísimo más simple.
+
+| Si les preguntás… | la continua $\delta(t)$ contesta… | y la discreta $\delta[n]$ contesta… |
+|---|---|---|
+| ¿qué sos? | una distribución | una secuencia común |
+| ¿cuánto valés en el origen? | no tiene valor puntual | vale exactamente uno |
+| ¿cómo te definís? | por su integral, que vale uno | muestra a muestra |
+| ¿qué unidades tenés? | uno sobre tiempo | ninguna, es adimensional |
+
+La continua necesita teoría de distribuciones para existir. La discreta es un uno rodeado
+de ceros. Si en el parcial preguntan la diferencia, eso es la respuesta.
+
+Y cuidado con el error inverso, que es el que más se ve: decir que $\delta[n]$ vale
+infinito en el origen. No. Esa es la continua. La discreta vale uno.
+
+### El escalón unitario
+
+$$u[n] = \begin{cases} 1 & n \geq 0 \\ 0 & n < 0 \end{cases}$$
+
+Atención al mayor o igual: $u[0]$ vale uno. El escalón discreto ya está prendido en el
+origen, no se prende después. Es un detalle chiquito que arruina cuentas.
+
+### Las dos relaciones entre la delta y el escalón
+
+Son la versión discreta de lo que ya sabés: que la delta es la derivada del escalón y que
+el escalón es la integral de la delta.
+
+La primera, la ecuación 5.10, dice que el escalón es una suma de deltas:
+
+$$u[n] = \sum_{m=0}^{\infty} \delta[n-m]$$
+
+Tiene sentido si lo pensás: si vas apilando un uno en la posición cero, otro en la uno,
+otro en la dos, lo que queda prendido de ahí en adelante es un escalón.
+
+La segunda, la ecuación 5.11, es la más útil de las dos:
+
+$$\delta[n] = u[n] - u[n-1]$$
+
+El escalón menos el escalón corrido un lugar. En todos lados se cancelan porque valen lo
+mismo, y solo sobrevive el origen. Quedate con esta idea, que es linda: derivar en discreto
+es restarle el valor anterior.
+
+### La rampa
+
+$$r[n] = n\,u[n]$$
+
+Vale $n$ para $n$ mayor o igual que cero, y cero para $n$ negativo. Sube de a uno por
+muestra.
+
+## 5. La propiedad de muestreo
+
+Llegamos a lo más importante del punto 1. Si de todo esto te llevás una sola cosa, que sea
+esta. Es la ecuación 5.12.
+
+$$x[n] = \sum_{m=-\infty}^{\infty} x[m]\,\delta[n-m]$$
+
+En palabras: cualquier secuencia se puede escribir como una suma de impulsos desplazados,
+donde cada impulso está multiplicado por el valor que la señal tiene en ese lugar.
+
+Suena abstracto. Desarrollada se entiende sola:
+
+$$x[n] = \cdots + x[-1]\delta[n+1] + x[0]\delta[n] + x[1]\delta[n-1] + x[2]\delta[n-2] + \cdots$$
+
+Cada delta enciende un único instante y lo multiplica por el valor que la señal tiene ahí.
+Es descomponer la señal en sus muestras y volver a armarla.
+
+Si querés una analogía, es lo mismo que la notación posicional de los números. Trescientos
+cuarenta y siete es tres por cien, más cuatro por diez, más siete por uno. Cada cifra es un
+valor y la posición dice dónde va. Acá igual: cada delta marca una posición y el
+coeficiente dice cuánto vale ahí.
+
+### Por qué esto importa tanto
+
+Porque de esta sola ecuación sale, en tres renglones, toda la suma de convolución del
+punto 2.
+
+El libro lo hace así en la sección 5.4. Agarra la señal escrita como suma de deltas, la
+mete adentro del sistema, usa linealidad para sacar la sumatoria afuera, y lo que queda es
+la convolución:
+
+$$y_{zs}[n] = \sum_{m} x[m]\,h[n-m]$$
+
+Dicho de otro modo: si sabés cómo responde el sistema a un solo golpe, y sabés que tu señal
+es una suma de golpes, entonces ya sabés cómo responde a cualquier cosa. Eso es la
+convolución entera, y nace acá. Si entendés la propiedad de muestreo, el punto 2 lo tenés
+medio hecho.
+
+### Escribir una secuencia en deltas
+
+Es mecánico. Te dan la secuencia dos, menos uno, cero, tres, para $n$ desde cero hasta
+tres. La escribís así:
+
+$$x[n] = 2\delta[n] - \delta[n-1] + 3\delta[n-3]$$
+
+Lo único que hay que entender: el coeficiente es el valor y el desplazamiento es la
+posición. El término de la posición dos no se escribe, porque ahí la señal vale cero.
+
+### Escribir un pulso con escalones
+
+Y cerramos con el error clásico de toda la sección.
+
+Querés un pulso que valga uno desde la muestra cero hasta la muestra cuatro, las dos
+inclusive. La tentación es escribir $u[n] - u[n-4]$, y está mal: eso te da un pulso que
+termina en la muestra tres. Lo correcto es:
+
+$$p[n] = u[n] - u[n-5]$$
+
+¿Por qué cinco y no cuatro? Pensalo como la salida de un hotel. Si reservás hasta el día
+cuatro inclusive, no te vas el cuatro: te vas el cinco. El día cinco es el primer día que
+ya no estás. Con el escalón pasa igual: **el escalón que resta arranca en la primera
+muestra que ya no forma parte del pulso.**
+
+Y verificalo siempre evaluando los dos bordes, que son dos cuentas de cinco segundos. En
+la muestra cuatro, $u[4] - u[-1] = 1 - 0 = 1$, está adentro. En la muestra cinco,
+$u[5] - u[0] = 1 - 1 = 0$, está afuera.
+
+La regla general, por si la querés memorizada: $u[n] - u[n-N]$ dura $N$ muestras, que van
+desde cero hasta $N-1$.
+
+## 6. Los errores que más se cobran
+
+Repaso rápido de lo que conviene no hacer.
+
+- Escribir la señal con paréntesis en vez de corchetes. Gratis y evitable.
+- Equivocar el índice del pulso en escalones. Acordate del hotel.
+- Decir que $\delta[n]$ vale infinito en el origen. Eso es la continua: la discreta vale uno.
+- Olvidar que $u[0]$ vale uno. El escalón discreto ya está prendido en el origen.
+- Usar menos condiciones iniciales que el orden de la ecuación.
+- Dar valores numéricos cuando te piden la fórmula cerrada, o al revés.
+- Confundir el orden con la cantidad de términos. El orden es la distancia entre el índice más alto y el más bajo.
+- Usar el criterio de estabilidad del continuo. En discreto el sistema es estable cuando el módulo de $z$ es menor que uno.
+
+## 7. Lo que hay que llevarse
+
+Cinco cosas y terminamos.
+
+Primero: $n$ es entero y va entre corchetes. El álbum de fotos, no la película.
+
+Segundo: el orden es la distancia entre el índice más alto y el más bajo, y manda cuántas
+condiciones iniciales necesitás.
+
+Tercero: el método recursivo resuelve valores numéricos con aritmética simple, y siempre,
+siempre se chequea con el valor de régimen permanente.
+
+Cuarto: $\delta[n]$ vale uno en el origen. Esa es la diferencia con la continua, y es una
+pregunta conceptual muy probable.
+
+Y quinto, el más importante: la propiedad de muestreo descompone cualquier señal en deltas,
+y de ahí sale la convolución entera del punto 2.
+
+Cuando termines de escuchar esto, abrí el archivo equivalente en la carpeta de teoría y hacé la
+autoevaluación del final: son cinco ejercicios cortos con respuesta. Si los sacás, este
+punto está cerrado.

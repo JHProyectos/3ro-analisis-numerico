@@ -1,0 +1,376 @@
+# Punto 3 hablado — Entrada cero, estado cero y estabilidad en discreto
+
+> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están
+> en KaTeX porque el lector las pronuncia.
+
+## Antes de arrancar
+
+Secciones 5.5 y 5.6 de Mata Hernández, páginas 187 a 205. Cierra el capítulo 5. Es
+**práctica**, y la comparación entre tiempo continuo y tiempo discreto que vamos a hacer
+al final es, prácticamente, media respuesta conceptual de parcial servida.
+
+Si tuviera que resumirte el punto en una frase sería esta: **es el capítulo 3 otra vez,
+con dos cambios de símbolo.** Donde decías $s$ ahora decís $z$, y donde mirabas el
+semiplano izquierdo ahora mirás el círculo unitario. Todo lo demás es igual.
+
+Y ese segundo cambio, el de estabilidad, es el que más se cobra en el parcial. Lo voy a
+repetir varias veces a propósito.
+
+## 1. La ecuación general y una trampa de notación
+
+La ecuación en diferencias general del libro, la 5.25, iguala una combinación de la salida
+desplazada con una combinación de la entrada desplazada:
+
+$$\sum_{m=0}^{N} a_m\, y[n+m] = \sum_{m=0}^{M} b_m\, x[n+m] = x_f[n]$$
+
+Ese lado derecho, $x_f[n]$, es la **excitación** o función forzada. No es la entrada: es
+una combinación lineal de la entrada y sus diferencias. Guardá la distinción porque vuelve
+más adelante y confunde a todo el mundo.
+
+El sistema es **lineal** porque la salida no está elevada a ninguna potencia ni
+multiplicada por sí misma. Es de **orden $N$**, el desplazamiento más alto de la salida. Y
+como los coeficientes son constantes, es **invariante en el tiempo**.
+
+### La trampa de los dos índices
+
+Acá hay algo que no es un error del libro pero parece uno, y conviene escucharlo con
+atención porque arruina ejercicios.
+
+El libro usa **dos convenciones de coeficientes, numeradas al revés**. La ecuación 5.25
+escribe la suma con **adelantos**, con $y[n+m]$. La ecuación 5.44 la escribe con
+**atrasos**, con $y[n-k]$.
+
+Para el mismo sistema, el libro da coeficientes distintos en dos ejemplos. En uno le llama
+$a_0$ a lo que en el otro es $a_2$. Están dados vuelta.
+
+¿Por qué te importa? Porque hay una ecuación más adelante, la 5.35, que usa **el $a_N$ de
+la convención de adelantos**, o sea el coeficiente del desplazamiento más alto. Si agarrás
+el de la otra convención, te queda el uno sobre $a_N$ invertido y toda la respuesta al
+impulso sale mal escalada.
+
+**Regla operativa, y con esto te olvidás del problema:** antes de aplicar la 5.35, escribí
+siempre el sistema en la forma con adelantos, con $y[n+N]$ adelante. Ahí $a_N$ es el
+coeficiente del término de mayor índice, que normalmente vale uno.
+
+Y como el sistema es invariante, pasar de una forma a la otra es simplemente reemplazar $n$
+por $n$ menos $N$. Son el mismo sistema. La forma con atrasos es la que sirve para despejar
+y recursar; la forma con adelantos es la que sirve para la 5.35.
+
+## 2. La respuesta de entrada cero
+
+### El corte conceptual, que ya conocés
+
+$$y[n] = y_{zi}[n] + y_{zs}[n]$$
+
+Es la ecuación 5.26 y es idéntica al caso continuo. El corte es **por origen**: de un lado
+lo que producen las condiciones iniciales con la entrada apagada, del otro lo que produce
+la entrada con el sistema en reposo.
+
+La parte de estado cero ya la sabés hacer: es la convolución del punto 2. Así que lo nuevo
+acá es la otra mitad.
+
+### La ecuación característica
+
+Se supone que la respuesta de entrada cero tiene la forma $y_{zi}[n] = z^n$ y se reemplaza
+en la ecuación homogénea. Sale factor común $z^n$, que no puede ser cero porque no nos
+interesa la solución trivial, y queda la **ecuación característica**:
+
+$$\sum_{m=0}^{N} a_m z^{\,m} = 0$$
+
+Sus raíces son los **valores característicos**.
+
+Y acá está el cambio de símbolo. En tiempo continuo suponías $e^{st}$ y la variable era
+$s$, la misma de Laplace. Acá suponés $z^n$ y la variable es $z$, la misma de la
+transformada Z. El paralelismo es exacto, pero **el símbolo cambia y el criterio de
+estabilidad también**.
+
+Una forma de recordarlo: en continuo el tiempo fluye y el crecimiento es exponencial, por
+eso aparece $e$ elevado a algo. En discreto vas de muestra en muestra, y cada paso
+**multiplica** por el mismo número. Por eso es una potencia: $z$ a la $n$.
+
+### Las tres formas según las raíces
+
+Si las raíces son **simples**, la respuesta es una combinación de potencias:
+
+$$y_{zi}[n] = \sum_{m=1}^{N} C_m\,(z_m)^n$$
+
+El libro lo dice con una frase linda: el problema de calcular la respuesta de entrada cero
+se reduce a un problema de factorización. Factorizás el polinomio y ya está.
+
+Si hay una raíz **doble**, aparece un factor $n$ en uno de los términos:
+
+$$y_{zi}[n] = C_1\,n\,z^{\,n} + C_2\,z^{\,n}$$
+
+Es exactamente el mismo patrón que en continuo, donde una raíz doble te daba $t$ por
+$e^{st}$. **Se multiplica por potencias de la variable independiente**, que acá es $n$ y
+allá era $t$.
+
+Y si las raíces son un **par complejo conjugado**, escribiéndolas en forma polar con módulo
+$\rho$ y ángulo $\theta$, queda:
+
+$$y_{zi}[n] = \rho^{\,n}\big(A\cos(\theta n) + B\sin(\theta n)\big)$$
+
+Dos cosas para quedarse. El módulo $\rho$ es la **envolvente**: decide si crece o decae. Y
+el ángulo $\theta$ es la **frecuencia** de la oscilación, medida en radianes por muestra.
+
+Compará con el caso continuo, que era una exponencial por un coseno más un seno. Allá la
+envolvente la daba la parte real de $s$; acá la da el módulo de $z$. **Es el mismo cambio
+que en el criterio de estabilidad**, y no es casualidad: es el mismo fenómeno.
+
+## 3. La respuesta al impulso, por dos caminos
+
+### Camino A, recursividad
+
+Es el del punto 1 y ya lo sabés. Despejás, ponés $\delta[n]$ como entrada, condiciones
+iniciales nulas, y evaluás hasta reconocer el patrón.
+
+El libro lo hace con un sistema que da esta secuencia: uno, menos dos, cuatro, menos ocho,
+dieciséis, menos treinta y dos. ¿Reconocés el patrón? Cada valor es menos dos veces el
+anterior. Entonces $h[n] = (-2)^n u[n]$.
+
+Lo bueno de este camino es que siempre funciona, es sumar y multiplicar. Lo malo lo avisa
+el libro textualmente: no siempre es posible encontrar de forma sencilla una expresión
+cerrada. Si el patrón no se ve, te quedaste con una lista de números y nada más.
+
+### Camino B, el método propio de la sección
+
+Este da expresión cerrada siempre, y son cuatro pasos. Te los cuento con una imagen que
+ayuda: vas a construir un **andamio**, usarlo, y tirarlo.
+
+**Paso uno.** Escribís la forma de la respuesta de entrada cero con constantes nuevas, que
+el apunte llama $D_m$. Estas son el andamio. **No son las constantes de la respuesta
+real**, no salen de las condiciones iniciales del problema, y se tiran al final.
+
+**Paso dos.** Les imponés las condiciones artificiales de la ecuación 5.35, que son:
+
+$$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$$
+
+O sea: **todas nulas menos la última, que vale uno sobre $a_N$.** Para un sistema de
+segundo orden son dos condiciones nada más.
+
+**Paso tres.** Con eso armás la respuesta al impulso de la excitación, por la ecuación
+5.34:
+
+$$h_f[n] = y_{zi}[n-1]\,u[n-1]$$
+
+Es la respuesta de entrada cero **corrida una muestra y recortada**. Ojo que los dos
+índices van en $n$ menos uno: el de la función y el del escalón.
+
+**Paso cuatro.** Pasás de la respuesta a la excitación a la respuesta a la entrada, con la
+ecuación 5.41:
+
+$$h[n] = \sum_{m=0}^{M} b_m\, h_f[n+m]$$
+
+### Por qué hacen falta dos respuestas al impulso
+
+Esto confunde a todo el mundo, así que vamos despacio.
+
+$h_f[n]$ es la respuesta cuando la **excitación** es un impulso. $h[n]$ es la respuesta
+cuando **la entrada** es un impulso. Y la excitación no es la entrada: es una combinación
+lineal de la entrada y sus diferencias.
+
+Si el lado derecho del sistema fuera solamente $b_0$ por $x[n]$, las dos coincidirían salvo
+el factor y no habría ningún problema. Pero cuando el lado derecho tiene diferencias de la
+entrada, por ejemplo $x[n+2]$ más $x[n+1]$, entonces **no coinciden** y hace falta el cuarto
+paso para pasar de una a la otra.
+
+Y el chequeo del método: si hacés el mismo sistema por el camino A y por el camino B, tienen
+que dar lo mismo. El libro lo hace a propósito en los Ejemplos 5.9 a 5.11, y los dos dan
+$(-2)^n u[n]$.
+
+## 4. La respuesta completa y dónde van las condiciones iniciales
+
+La respuesta total es la suma de las dos partes:
+
+$$y[n] = \sum_{m=1}^{N} C_m (z_m)^n \;+\; \sum_{m} x[m]\,h[n-m]$$
+
+Y acá va un detalle de método que puede valer puntos si piden resolver "como el libro".
+
+Las condiciones iniciales se imponen sobre la **respuesta total**, no sobre la de entrada
+cero por separado. Igual que en el capítulo 3.
+
+En la práctica da lo mismo, porque para $n$ negativo la suma de convolución queda vacía y
+la parte de estado cero se anula sola. Así que evaluar la total en menos uno y menos dos
+equivale a evaluar solo la de entrada cero. Pero el orden del libro es: armar la total
+primero y recién ahí evaluar.
+
+Y repito la advertencia del andamio, porque es el error más silencioso del punto: **las
+constantes finales son las $C_m$, no las $D_m$.** Las $D_m$ eran auxiliares, servían
+únicamente para fabricar $h_f$, y se descartan. Si al final te quedaste con las $D$, está
+mal.
+
+## 5. Estabilidad
+
+### La definición
+
+Un sistema discreto es **estable** si y solo si toda entrada acotada produce una salida
+acotada. Es el criterio BIBO, igual que en continuo.
+
+### El criterio con la respuesta al impulso
+
+Partiendo de la convolución y acotando la entrada por un número $M$, sale que la salida
+está acotada siempre que la respuesta al impulso sea **absolutamente sumable**:
+
+$$\sum_{k=-\infty}^{\infty} \lvert h[k]\rvert < \infty$$
+
+El libro dice que esta condición es **necesaria y suficiente**, así que alcanza con ella.
+
+Y es el análogo exacto del caso continuo, donde pedías que la integral del valor absoluto
+de $h(t)$ fuera finita. Donde había integral ahora hay suma. Es el único cambio.
+
+### El criterio con las raíces, que es el que vas a usar
+
+**Un sistema discreto es estable si y solo si todas las raíces de la característica tienen
+módulo menor que uno**, o sea si están adentro del círculo unitario.
+
+El razonamiento es directo. El sistema es estable si vuelve al reposo cuando le sacás la
+entrada, o sea si $h[n]$ tiende a cero. Y como la respuesta es una suma de términos de la
+forma $z$ a la $n$, cada uno tiende a cero exactamente cuando el módulo de $z$ es menor que
+uno.
+
+Pensalo como un interés compuesto. Cada muestra multiplica por $z$. Si el módulo es menor
+que uno, cada paso achica y al final queda nada. Si es mayor que uno, cada paso agranda y
+explota. Y si es exactamente uno, se queda igual para siempre: ese es el caso marginal.
+
+| Si el módulo de la raíz es… | la potencia $z^n$… | y el sistema es… |
+|---|---|---|
+| menor que uno | decae a cero | **estable** |
+| igual a uno | ni crece ni decae | marginalmente estable |
+| mayor que uno | crece sin límite | **inestable** |
+
+### Dos advertencias que valen puntos
+
+**Primera, y es la grande: el signo de la raíz no dice nada.** Una raíz igual a menos cero
+coma cinco es **estable**, porque su módulo es cero coma cinco, que es menor que uno. La
+respuesta va a oscilar de signo, va a ir alternando positivo y negativo, pero va a decaer.
+
+Esto choca de frente con lo que aprendiste en continuo, donde la parte real negativa era
+buena y la positiva mala. Acá **el signo es irrelevante, solo importa la magnitud**.
+
+**Segunda: no escribas el criterio del continuo.** Si en el parcial aparece una ecuación en
+diferencias y vos escribís que la parte real de $z$ tiene que ser negativa, el ítem se
+pierde entero. Es el error más clásico del capítulo 5.
+
+### Por qué círculo y no semiplano
+
+Esto no está en esta sección —es del capítulo 6, que no entra— pero ayuda muchísimo a no
+mezclarlos, así que te lo doy.
+
+El puente entre las dos variables es $z = e^{sT}$, donde $T$ es el período de muestreo. Y
+el módulo de esa exponencial es $e$ elevado a la parte real de $s$ por $T$, que es menor
+que uno exactamente cuando la parte real de $s$ es negativa.
+
+O sea: **el semiplano izquierdo se mapea en el interior del círculo unitario.** No son dos
+criterios distintos. Es el mismo criterio escrito en dos monedas.
+
+### El Ejemplo 5.15, que es molde de pregunta conceptual
+
+El libro se pregunta si cierto sistema es estable, y lo contesta por cuatro caminos
+distintos.
+
+| Por el camino de… | la cuenta da… | y la conclusión es… |
+|---|---|---|
+| las raíces | una raíz de módulo exactamente uno | inestable, o marginal |
+| ver si $h[n]$ tiende a cero | $h[n] = u[n]$, que no tiende a cero | inestable |
+| la suma absoluta | uno más uno más uno, que diverge | inestable |
+| probar una entrada acotada | con el escalón, la salida crece como $n$ | inestable |
+
+Los cuatro cierran. Y esto es exactamente lo que te pueden pedir en una pregunta
+conceptual: justificar estabilidad. Cualquiera de los cuatro sirve, y el de las raíces es
+el más corto.
+
+Fijate además que ese $h[n] = u[n]$ es el **acumulador** del punto 2. Integrar
+indefinidamente es inestable, en discreto igual que en continuo: si vas sumando todo lo que
+entra y nunca olvidás nada, cualquier entrada constante te hace explotar.
+
+## 6. La comparación continuo contra discreto
+
+Esta es la parte que más rinde como respuesta conceptual. El libro mismo dice que el
+enfoque tiene una gran similitud con el de tiempo continuo. Acá está ese paralelismo, en
+dos tandas.
+
+Primero, cómo se plantea y se resuelve:
+
+| En el ítem de… | en tiempo continuo era… | y en tiempo discreto es… |
+|---|---|---|
+| el modelo | una ecuación diferencial | una ecuación en diferencias |
+| el orden | la derivada más alta | el desplazamiento más alto de la salida |
+| la forma supuesta | $e^{st}$ | $z^{\,n}$ |
+| la variable característica | $s$ | $z$ |
+| una raíz repetida | da un factor $t$ | da un factor $n$ |
+| un par complejo | exponencial por seno y coseno | módulo a la $n$ por seno y coseno |
+| la entrada de prueba | $\delta(t)$ | $\delta[n]$ |
+| la respuesta de estado cero | una **integral** de convolución | una **suma** de convolución |
+
+Y ahora las de estabilidad, que son las que hay que saber sí o sí:
+
+| En el ítem de… | en tiempo continuo era… | y en tiempo discreto es… |
+|---|---|---|
+| el criterio con $h$ | la integral del valor absoluto es finita | la suma del valor absoluto es finita |
+| la **estabilidad** | la parte real de $s$ es negativa, semiplano izquierdo | el módulo de $z$ es menor que uno, círculo unitario |
+| el caso marginal | parte real igual a cero | módulo igual a uno |
+| la transformada asociada | Laplace, que entró en el Parcial 1 | la Z, que **no** entra |
+| la marca de dominio | $u(t)$ | $u[n]$ |
+
+Si de toda esta charla te llevás una sola tabla, que sea esta segunda.
+
+## 7. Un ejemplo completo, el 5.13
+
+Este ejemplo tiene de todo: raíz doble, método B, convolución y condiciones iniciales. Te
+cuento el recorrido sin detenerme en cada cuenta, que está en el archivo original.
+
+El sistema tiene característica $z^2 + 4z + 4$, que factoriza como $(z+2)$ al cuadrado. O
+sea **raíz doble en menos dos**. Por lo tanto la respuesta de entrada cero lleva el factor
+$n$:
+
+$$y_{zi}[n] = C_1\,n(-2)^n + C_2(-2)^n$$
+
+Y de paso, estabilidad gratis: el módulo de la raíz es dos, mayor que uno, así que el
+sistema es **inestable**. Vas a ver que el resultado crece, y eso confirma la lectura.
+
+Después vienen las constantes auxiliares, la respuesta al impulso, y la convolución. Y acá
+hay algo que conviene saber porque tranquiliza: **el libro deja la respuesta de estado cero
+escrita como sumatoria, sin cerrarla.** A veces no hay forma cerrada simple y lo que se
+pide son los primeros términos. Si en el parcial te pasa eso, dejar la sumatoria planteada
+y evaluar los primeros valores es una respuesta válida.
+
+La respuesta total da la secuencia cero, menos tres, trece, menos treinta y nueve. Fijate
+dos cosas: **los signos alternan**, porque la raíz es negativa, y **los módulos crecen**,
+porque es mayor que uno en magnitud. Las dos lecturas que veníamos anunciando, juntas en un
+mismo resultado.
+
+Y el chequeo rápido de siempre: verificá que la respuesta de estado cero valga cero en el
+origen. Es la propiedad que define el estado cero, igual que en continuo.
+
+## 8. Los errores que más se cobran
+
+- Escribir que la parte real de $z$ tiene que ser negativa. Es **el** error del capítulo. Es el módulo menor que uno.
+- Descartar una raíz negativa como inestable. Una raíz de menos cero coma nueve es estable. Solo importa la magnitud.
+- Usar el $a_N$ de la convención equivocada. Pasá el sistema a la forma con adelantos primero.
+- Confundir las constantes auxiliares con las finales. Las auxiliares son andamio y se tiran.
+- Confundir la respuesta al impulso de la excitación con la de la entrada. Falta el último paso.
+- Olvidar el corrimiento de la ecuación 5.34: van los dos índices en $n$ menos uno.
+- Olvidar el factor $n$ cuando hay raíces repetidas.
+- Dar por cerrada una respuesta que no cierra. Dejar la sumatoria planteada es válido; el libro mismo lo hace.
+
+## 9. Lo que hay que llevarse
+
+Cinco cosas.
+
+Primero: la variable es $z$ y la forma supuesta es $z$ a la $n$. No es $s$ y no es lambda.
+
+Segundo: la respuesta total se parte en entrada cero más estado cero, igual que en continuo,
+y las condiciones iniciales van sobre la total.
+
+Tercero, y es el que más rinde: **estable quiere decir módulo menor que uno**, círculo
+unitario. El signo de la raíz no importa.
+
+Cuarto: raíz doble mete un factor $n$, y un par complejo da módulo a la $n$ por seno y
+coseno, donde el módulo es la envolvente y el ángulo es la frecuencia.
+
+Y quinto: hay cuatro formas de justificar estabilidad y todas valen. La de las raíces es la
+más corta.
+
+Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación:
+son seis ejercicios, y el cuarto y el sexto son preguntas conceptuales de las que pueden
+caer tal cual.

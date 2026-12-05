@@ -559,14 +559,18 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 
 ### Cómo está organizada `parciales-2026/parcial-2/`
 
-Tres subcarpetas, una por tipo de material, más el índice y la foto del alcance sueltos
-en la raíz porque hablan de las tres:
+Cuatro subcarpetas, una por tipo de material, más el índice y la foto del alcance sueltos
+en la raíz porque hablan de todas:
 
 - **`parcial-tomado/`** — el enunciado real, su resolución y el PDF para imprimir. Es el
   molde verdadero.
-- **`teoria/`** — los resúmenes `01-` a `05-`, el Ejemplo 7.6 explicado y el PDF para
-  imprimir.
-- **`simulacros/`** — los seis simulacros con sus `-resuelto.md` y el PDF para imprimir.
+- **`teoria/`** — los resúmenes `01-` a `07-`, el `RESUMEN-parcial-2.md`, el Ejemplo 7.6
+  explicado y el PDF para imprimir.
+- **`simulacros/`** — los simulacros con sus `-resuelto.md` y el PDF para imprimir.
+- **`resumenes-hablados/`** — un `.md` por cada archivo de `teoria/`, con el **mismo
+  nombre**, reescrito para **escuchar** con el TTS de mdreader (voz de profesor,
+  analogías, sin mermaid ni código). Las reglas de escritura para esa voz están abajo,
+  en "Escribir para que lo lea el TTS de mdreader".
 
 **Parcial 2 (tema activo, 25/11/2026):**
 
@@ -650,3 +654,39 @@ en la raíz porque hablan de las tres:
   del Parcial 1 → `parciales-2026/parcial-1/`.
 - Los `.md` que lee el alumno van escritos para **mdreader** (ver el CLAUDE.md global):
   `[TOC]`, KaTeX, bloques `mermaid` y `grafico`, sin HTML ni notas al pie.
+
+## Escribir para que lo lea el TTS de mdreader (`resumenes-hablados/`)
+
+El lector **lee en voz alta** encabezados, párrafos, listas, citas, tablas, fórmulas
+KaTeX (en línea y en bloque) y bloques `grafico` (los describe enteros: tipo, título,
+series, máximo, mínimo y tendencia). **No lee** `mermaid` ni bloques de código (solo
+anuncia "Diagrama." / "Código.") ni el texto `~~tachado~~`.
+
+Reglas verificadas contra el motor de voz del sitio desplegado:
+
+- **Tablas:** más de **15 filas** de cuerpo y la saltea entera. Si **todos** los
+  encabezados terminan en `…`, cada fila se lee como una sola oración corrida
+  ("El método Euler, cuesta por paso una evaluación, …"); si falta uno, se lee
+  "Encabezado: celda" y queda cortado. Poner `…` en todos o en ninguno.
+- **Decimales con punto** (`0.5`), nunca `0{,}5`: con la coma de KaTeX dice dos números.
+- **Nada de rutas ni barras en la prosa:** una `/` suelta se lee "barra". Los nombres de
+  archivo van descritos en palabras.
+- **`\lvert…\rvert` y `|…|`** se leen "valor absoluto de X, fin del valor absoluto", y
+  **dos pares en la misma fórmula se rompen** (el segundo se come la apertura). Un par
+  por fórmula como máximo, y en la prosa decir "la magnitud de".
+- **`\longleftrightarrow` no está soportado** (lo deletrea). Usar `\leftrightarrow`
+  ("equivale a"), `\Longleftrightarrow` ("si y solo si") o `\Longrightarrow` ("implica").
+- **Máximo 4 series por gráfico:** de la quinta en adelante dice "Y 1 serie más" sin
+  describirla.
+- Sí se leen bien: `\begin{cases}`, `\sum` con límites, `\frac`, `\angle`,
+  `\operatorname{Re}`, `\tfrac`, `\text{}`, `\cdots`.
+- `y` se pronuncia **"i griega"** a propósito, y hay un diccionario de apellidos
+  (Laplace → "Laplás", Fourier → "Furié", Euler → "Óiler", Gauss → "Gáus", Runge →
+  "Rungue"). No se puede cambiar desde el documento.
+- Guardar en **UTF-8 sin BOM**. Ojo: `Set-Content -Encoding utf8` de PowerShell 5.1
+  **agrega BOM** y rompe el primer encabezado.
+
+**Cómo verificar antes de dar por buena una tanda:** abrir el lector en el navegador y
+correr `vozDecirFormula(tex, 'es')` sobre todas las fórmulas del archivo, y
+`render(md).html` + `vozRecolectar(div, dest)` + `vozFinalizar(e, T)` sobre las tablas.
+Para los gráficos, `leerGrafico(src)` y después `vozDecirGrafico(g, 'es')`.
