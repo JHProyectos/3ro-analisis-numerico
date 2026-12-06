@@ -662,8 +662,41 @@ causales en el mismo ejercicio; la hoja original las ignoró a las dos.
 
 ### Paso tres, los seis productos
 
-Tres deltas por dos deltas son seis productos. Amplitudes se multiplican, posiciones se
-suman.
+**Primero, por qué son seis y por qué hay que hacerlos todos.**
+
+La entrada es una suma de tres deltas y la respuesta al impulso es una suma de dos. Y la
+convolución **se distribuye sobre la suma**, igual que la multiplicación común: así como
+multiplicar un paréntesis de tres términos por uno de dos te obliga a hacer las seis
+combinaciones, acá también. Tres por dos, seis productos. No se puede saltear ninguno,
+porque cada uno aporta a la salida.
+
+Es, otra vez, la misma estructura de la tabla de productos del método B. La diferencia es
+que ahora las muestras están escritas como deltas en vez de dibujadas.
+
+**Segundo, la regla de cada producto.** Todo se apoya en una sola identidad, la del atajo
+de las deltas que vimos recién:
+
+$$A\,\delta[n-k] \;*\; B\,\delta[n-l] \;=\; AB\,\delta[n-(k+l)]$$
+
+Que en castellano es: **las amplitudes se multiplican y las posiciones se suman.** Y las
+dos partes tienen su razón. Las amplitudes se multiplican porque son constantes y salen
+afuera de la suma, que es linealidad pura. Y las posiciones se suman porque convolucionar
+con una delta corrida $k$ lugares **es** correr la señal $k$ lugares: si la otra ya estaba
+parada en $l$, termina en $k + l$.
+
+**Tercero, el cuidado con los signos.** Sumar las posiciones quiere decir sumarlas **con
+su signo**, no sumarlas en valor absoluto. Hagamos dos filas despacio para que se vea.
+
+La delta de $x$ que está en menos dos con amplitud uno, contra la de $h$ que está en menos
+uno con amplitud dos. Posición: $(-2) + (-1) = -3$. Amplitud: uno por dos, dos. Resultado:
+amplitud dos en el índice menos tres.
+
+Y una donde el signo muerde: la delta de $x$ que está en más uno con amplitud **menos uno**,
+contra la de $h$ que está en menos uno con amplitud dos. Posición: $(+1) + (-1) = 0$, o sea
+**cae justo en el origen**. Amplitud: $(-1)\cdot 2 = -2$. Resultado: amplitud menos dos en
+el cero.
+
+Las seis, ordenadas para no perder ninguna:
 
 | Si tomo la delta de $x$ en… | y la de $h$ en… | el resultado cae en… con amplitud… |
 |---|---|---|
@@ -674,12 +707,51 @@ suman.
 | $+1$, amplitud $-1$ | $-1$, amplitud 2 | $0$, amplitud $-2$ |
 | $+1$, amplitud $-1$ | $+1$, amplitud 2 | $2$, amplitud $-2$ |
 
+El orden es el que ves: fijás la primera delta de $x$ y la pasás por las dos de $h$, después
+la segunda, después la tercera. Hecho así, llegás a seis filas sin pensar. **Si te quedan
+cinco, perdiste una.**
+
 ### Paso cuatro, agrupar
 
-El único índice que se repite es el cero, con cuatro y con menos dos. Cuatro menos dos es
-dos.
+**Por qué hay que agrupar.** Los seis productos son seis deltas sueltas, y varias pueden
+haber caído en el mismo índice. Dos deltas en el mismo índice **son la misma muestra**, así
+que sus amplitudes se suman. Dos deltas en índices distintos no se pueden juntar de ninguna
+manera: son muestras independientes, en instantes distintos.
+
+Así que lo único que hay que hacer es barrer los índices de la columna derecha y sumar lo
+que coincida:
+
+| En el índice… | caen ahí… | y el total es… |
+|---|---|---|
+| $-3$ | un producto solo, de amplitud 2 | $2$ |
+| $-2$ | un producto solo, de amplitud 4 | $4$ |
+| $-1$ | un producto solo, de amplitud 2 | $2$ |
+| $0$ | **dos** productos, de 4 y de $-2$ | $4 + (-2) = 2$ |
+| $1$ | cero productos | $0$ |
+| $2$ | un producto solo, de amplitud $-2$ | $-2$ |
+
+Dos cosas para mirar de esa tabla. El **único** índice que se repite es el cero, y ahí la
+suma es cuatro menos dos, igual a dos. Y en el índice uno **no cayó nada**: la salida tiene
+un agujero en el medio. Eso es perfectamente normal y no es un error; simplemente ningún
+par de deltas sumaba uno.
+
+**Y ahora, volver a escribirlo como deltas.** Acá reaparece el mismo cambio de signo del
+paso uno, así que no lo hagas de memoria. Una muestra de amplitud $A$ parada en el índice
+$k$ se escribe $A\,\delta[n-k]$: el índice entra **restando**. Entonces el de menos tres se
+escribe con un más tres adentro.
+
+| La muestra en el índice… | se escribe… |
+|---|---|
+| $-3$, amplitud 2 | $2\delta[n+3]$ |
+| $0$, amplitud 2 | $2\delta[n]$ |
+| $2$, amplitud $-2$ | $-2\delta[n-2]$ |
+
+Juntando las cinco que sobrevivieron, de izquierda a derecha:
 
 $$y[n] = 2\delta[n+3] + 4\delta[n+2] + 2\delta[n+1] + 2\delta[n] - 2\delta[n-2]$$
+
+Fijate que **no hay término con $\delta[n-1]$**, que sería el del índice uno: ese es el
+agujero del que hablábamos.
 
 ```grafico
 tipo: barras
