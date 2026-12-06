@@ -173,12 +173,23 @@ punto 3; acá, en el punto 2, la $h$ viene dada y lo que se practica es la suma.
 El libro las presenta en orden de hipótesis crecientes. Escuchá cuál agrega qué, porque el
 parcial puede preguntarlo directamente.
 
-| La ecuación… | tiene límites… | y supone que el sistema… |
+Las cuatro calculan lo mismo, $y_{zs}[n]$, así que en la tabla pongo nada más la sumatoria,
+que es lo único que cambia:
+
+| La ecuación… | se escribe… | y supone que el sistema… |
 |---|---|---|
-| 5.17 | de menos infinito a infinito | es lineal, nada más |
-| 5.18 | de menos infinito hasta $n$ | es lineal y **causal** |
-| 5.19 | de menos infinito a infinito | es lineal e **invariante** |
-| 5.22 | de cero hasta $n$ | es lineal, invariante, causal, y además la entrada arranca en cero |
+| 5.17 | $\sum_{m=-\infty}^{\infty} x[m]\,h[n,m]$ | es lineal, nada más |
+| 5.18 | $\sum_{m=-\infty}^{n} x[m]\,h[n,m]$ | es lineal y **causal** |
+| 5.19 | $\sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$ | es lineal e **invariante** |
+| 5.22 | $\sum_{m=0}^{n} x[m]\,h[n-m]$ | tiene las tres, y la entrada arranca en cero |
+
+Teniéndolas las cuatro juntas, mirá qué poquito cambia de una a otra: **solo los dos
+límites de la sumatoria, y si la hache lleva dos índices o uno.** Nada más.
+
+La **causalidad** baja el límite de arriba, de infinito a $n$. La **invariancia** colapsa
+$h[n,m]$ en $h[n-m]$, que es el salto conceptual de todo el capítulo. Y que **la entrada
+arranque en cero** sube el límite de abajo, de menos infinito a cero. La 5.22 es la que
+vas a usar en el parcial, y es simplemente las tres cosas aplicadas a la vez.
 
 Fijate en una distinción fina que vale puntos. El límite superior $m$ menor o igual que $n$
 sale de la **causalidad del sistema**: no puede responder antes de que lo golpees. El
@@ -217,21 +228,102 @@ El procedimiento es siempre el mismo, y son tres pasos:
 Pensalo como dos peines que se deslizan uno sobre otro. Cada peine tiene púas solo en
 cierta zona. Donde las dos zonas se superponen, hay producto. Donde no, no hay nada.
 
-### Un ejemplo concreto
+### Un ejemplo concreto, justificando cada paso
 
-Tomemos $x[n] = u[n]$ y $h[n] = a^n u[n]$.
+Tomemos $x[n] = u[n]$ y $h[n] = a^n u[n]$, las dos causales, que es el caso más frecuente.
+Lo voy a hacer lentísimo, porque acá es donde se gana o se pierde el ejercicio.
 
-De $x[m] = u[m]$ sale que $m$ es mayor o igual que cero.
+Arrancamos de la suma honesta, la que no supone nada:
 
-De $h[n-m]$, que lleva $u[n-m]$, sale que $n-m$ es mayor o igual que cero, o sea que $m$ es
-menor o igual que $n$.
+$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$$
 
-La intersección es $0 \le m \le n$. Y si $n$ es negativo, ese rango es **vacío**: no hay
-ningún entero que sea a la vez mayor o igual que cero y menor o igual que un número
-negativo. Entonces la salida vale cero para $n$ negativo.
+**Antes de tocar nada, una aclaración que ordena todo lo que viene.** En esta suma, $n$
+está **fijo** y $m$ es el que se mueve. Si te preguntan la salida en el instante dos,
+entonces $n$ vale dos y es un número, no una variable; el único que recorre valores es
+$m$, porque es el contador de la sumatoria. Por eso **todas las condiciones que vamos a
+sacar son condiciones sobre $m$**, y $n$ aparece adentro de ellas como si fuera una
+constante. Tenelo presente, porque es la razón de que en el paso dos haya que despejar.
 
-Y de ahí, y solo de ahí, sale el $u[n]$ del resultado final. **No se agrega al final porque
-sí: se deduce.** Si lo escribís sin justificarlo, estás regalando el punto que el ejercicio
+**Paso uno: qué condición impone la entrada.**
+
+En la suma, la entrada aparece evaluada en $m$, así que escribimos $x[m] = u[m]$. Y el
+escalón unitario vale cero cuando su argumento es negativo, y uno cuando es mayor o igual
+que cero.
+
+Entonces, para cualquier $m$ negativo, el término completo de la suma es:
+
+$$x[m]\,h[n-m] = 0 \cdot h[n-m] = 0$$
+
+Y acá está el punto fino, el que conviene decir con todas las letras en la hoja: **no
+estoy suponiendo que $m$ sea mayor o igual que cero. Estoy observando que los términos con
+$m$ negativo valen cero, y que sacar términos nulos de una suma no la cambia.** La
+condición no es una hipótesis: es una consecuencia de que el escalón se apaga.
+
+Primera condición, entonces: $m \ge 0$. **Esa es la que va a fijar el límite de abajo.**
+
+**Paso dos: qué condición impone la respuesta al impulso.**
+
+Acá hay un paso intermedio que mucha gente se saltea. La $h$ está definida como
+$h[n] = a^n u[n]$, pero lo que entra en la suma es $h[n-m]$: la misma fórmula, con el
+argumento cambiado. Hay que reemplazar **en todos lados**, también adentro del escalón:
+
+$$h[n-m] = a^{\,n-m}\,u[n-m]$$
+
+Fijate que el escalón quedó evaluado en $n-m$, no en $n$ y no en $m$. Y, por lo mismo de
+antes, vale cero cuando su argumento es negativo. Así que el término se salva únicamente
+si se cumple:
+
+$$n - m \ge 0$$
+
+**El despeje, que es exactamente donde se pierde el punto.** Queremos esto escrito como
+una condición sobre $m$, porque $m$ es el que recorre. Pasamos el $m$ sumando al otro lado
+y queda $n \ge m$. Y leer eso al derecho es decir $m \le n$: **"$n$ mayor o igual que $m$"
+y "$m$ menor o igual que $n$" son la misma frase dada vuelta.** El error clásico, el que
+aparece todos los años, es escribir $m \ge n$.
+
+Si preferís despejar restando $n$ de los dos lados, te queda $-m \ge -n$, y ahí **al
+multiplicar por menos uno tenés que invertir el símbolo**, que es la otra forma de llegar
+a lo mismo. Dos caminos, un solo resultado. Elegí uno y hacelo siempre igual.
+
+Segunda condición: $m \le n$. **Esa es la que va a fijar el límite de arriba.**
+
+**Paso tres: por qué va la intersección y no la unión.**
+
+Un término sobrevive solo si las **dos** condiciones se cumplen al mismo tiempo. La razón
+es puramente aritmética: el término es un **producto**, y basta con que uno solo de los dos
+factores sea cero para que el producto entero sea cero. No alcanza con que la entrada esté
+prendida si la respuesta al impulso está apagada, ni al revés.
+
+Por eso se intersecan:
+
+$$0 \le m \le n$$
+
+Y ahora lo importante, que es de dónde salió cada extremo: **el cero de abajo lo puso la
+entrada** (paso uno) y **el $n$ de arriba lo puso la respuesta al impulso** (paso dos). Son
+dos hechos distintos, con dos orígenes distintos, y el parcial puede pedirte justamente que
+digas cuál es cuál.
+
+Con eso la suma ya tiene límites, y como la entrada vale uno en todo ese rango, lo único
+que queda adentro es la $h$:
+
+$$y_{zs}[n] = \sum_{m=0}^{n} a^{\,n-m}$$
+
+**Paso cuatro: qué pasa cuando $n$ es negativo.**
+
+Probemos con $n = -3$. El rango pide, a la vez, que $m$ sea mayor o igual que cero y que
+$m$ sea menor o igual que menos tres. **No existe ningún entero que cumpla las dos.** El
+rango quedó **vacío**.
+
+Y una suma sin ningún término vale cero. No es que dé un número chico: es que no hay nada
+que sumar. Entonces la salida es cero para todo $n$ negativo.
+
+Contralo con el caso que sí funciona: con $n = 2$, el rango va de cero a dos, o sea tres
+términos. Con $n = 0$, un solo término. Con $n = -1$, ninguno.
+
+**Y de ahí, y solo de ahí, sale el $u[n]$ del resultado final.** Ese escalón no es un
+adorno que se pega al terminar: es la forma corta de escribir "esto vale cero para $n$
+negativo", que es lo que acabamos de demostrar. **No se agrega al final porque sí: se
+deduce.** Si lo escribís sin justificarlo, estás regalando el punto que el ejercicio
 evalúa.
 
 ### Las tres situaciones que pueden caer
@@ -299,14 +391,24 @@ Este es el más rápido cuando las dos señales son cortas, de tres a seis muest
 fórmula cerrada.
 
 Y acá está la revelación: **la convolución discreta es la multiplicación de polinomios de
-toda la vida.** Armás una tabla con una señal en las filas y la otra en las columnas,
-llenás los productos, y cada antidiagonal, o sea cada grupo de casillas cuyos índices suman
-lo mismo, es una muestra de la salida.
+toda la vida.** Es literalmente la cuenta que hacías en la secundaria para multiplicar
+números de varias cifras, pero sin llevarte nada.
 
-Es literalmente la cuenta que hacías en la secundaria para multiplicar números de varias
-cifras, pero sin llevarte nada.
+**Por qué funciona, en una sola idea.** Acordate de lo que vimos antes: en cada término de
+la convolución, **los dos índices suman $n$**. O sea que si agarrás la muestra de $x$ que
+está en el lugar $i$ y la multiplicás por la muestra de $h$ que está en el lugar $j$, ese
+producto le pertenece a la salida en el instante $i + j$. A ninguna otra.
+
+Entonces el problema se vuelve de contabilidad pura: **hacer todos los productos posibles,
+y después juntar los que tengan la misma suma de índices.** La tabla es nada más que una
+forma ordenada de no saltearse ningún par.
+
+**Paso uno, armar la tabla y llenarla.**
 
 Probemos con $x = 1, 2, 3$ arrancando en cero, y $h = 1, 1$ arrancando en cero.
+
+Las filas son las muestras de $x$ y las columnas las de $h$. En cada casilla va el producto
+de la fila por la columna, y nada más que eso: ninguna suma todavía.
 
 | En la fila de… | la columna de $h[0]=1$ da… | y la de $h[1]=1$ da… |
 |---|---|---|
@@ -314,11 +416,57 @@ Probemos con $x = 1, 2, 3$ arrancando en cero, y $h = 1, 1$ arrancando en cero.
 | $x[1]=2$ | 2 | 2 |
 | $x[2]=3$ | 3 | 3 |
 
-Ahora las antidiagonales. La salida en cero es uno. En uno es uno más dos, tres. En dos es
-dos más tres, cinco. En tres es tres.
+Seis casillas, porque son tres muestras por dos. Hasta acá no hay ninguna dificultad: es
+la tabla de multiplicar.
 
-Chequeo de rango: va de cero más cero hasta dos más uno, o sea de cero a tres. Cuatro
-muestras, y tres más dos menos uno da cuatro. Cierra.
+**Paso dos, anotarle a cada casilla a qué instante pertenece.**
+
+Y acá viene lo único que hay que entender. **Cada casilla pertenece al instante que sale de
+sumar su índice de fila con su índice de columna.**
+
+La casilla de arriba a la izquierda es $x[0]$ por $h[0]$: cero más cero, pertenece al
+instante cero. La de al lado es $x[0]$ por $h[1]$: cero más uno, instante uno. La de abajo
+a la izquierda es $x[1]$ por $h[0]$: uno más cero, **también instante uno**.
+
+¿Ves lo que pasa? Si bajás una fila, el índice de fila sube en uno; si te corrés una
+columna a la izquierda, el de columna baja en uno. **La suma no cambia.** Por eso las
+casillas de un mismo instante quedan alineadas en una **diagonal que baja hacia la
+izquierda**: esa es la famosa antidiagonal, y no es más que eso.
+
+**Paso tres, sumar cada grupo.**
+
+Ahora junto las casillas instante por instante, y cada grupo me da una muestra de la
+salida:
+
+| La salida en el instante… | junta las casillas… | y suma… |
+|---|---|---|
+| cero | la de $x[0]$ con $h[0]$ | uno, o sea **1** |
+| uno | la de $x[0]$ con $h[1]$, y la de $x[1]$ con $h[0]$ | uno más dos, **3** |
+| dos | la de $x[1]$ con $h[1]$, y la de $x[2]$ con $h[0]$ | dos más tres, **5** |
+| tres | la de $x[2]$ con $h[1]$ | tres, o sea **3** |
+
+La salida es, entonces, uno, tres, cinco, tres, arrancando en cero.
+
+Fijate que los grupos de los extremos tienen **una sola** casilla y los del medio tienen
+dos. Eso siempre pasa: al principio y al final las dos señales se superponen poco, y en el
+medio se superponen del todo. Es el mismo dibujo de los dos peines deslizándose.
+
+**Paso cuatro, los dos chequeos.**
+
+**El de rango.** La primera muestra cae en cero más cero, y la última en dos más uno, o
+sea de cero a tres. Cuatro muestras. Y la regla dice tres más dos menos uno, que también
+da cuatro. Cierra.
+
+**El de los polinomios.** Si escribís cada señal como un polinomio, usando las muestras
+como coeficientes, y los multiplicás, te tienen que dar los mismos números:
+
+$$(1 + 2z + 3z^2)(1 + z) = 1 + 3z + 5z^2 + 3z^3$$
+
+Uno, tres, cinco, tres. Los mismos. Y no es una coincidencia ni una analogía: cuando
+multiplicás polinomios, los coeficientes que terminan juntos son exactamente los que tienen
+exponentes que suman lo mismo, que es la regla de las antidiagonales con otro disfraz. Si
+en el parcial dudás de una convolución corta, multiplicá los polinomios en el borrador: son
+veinte segundos.
 
 ### Método C, el gráfico
 

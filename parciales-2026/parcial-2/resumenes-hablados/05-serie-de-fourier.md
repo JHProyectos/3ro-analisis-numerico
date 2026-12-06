@@ -166,8 +166,11 @@ signos opuestos, y una serie que lo resta y otra que lo suma.
 
 | Por este camino… | el coeficiente de seno sale… | y la serie lo… |
 |---|---|---|
-| vía la fase, Ecuaciones 7.12 y 7.13 | dos veces la parte imaginaria | **resta** |
-| vía las integrales, Ecuación 7.14 | dos sobre T por la integral con seno | **suma** |
+| vía la fase, Ecuaciones 7.12 y 7.13 | $c_k = 2\operatorname{Im}\{a_k\}$ | **resta** |
+| vía las integrales, Ecuación 7.14 | $c_k = \frac{2}{T}\int_0^T x\sin(k\omega_0 t)\,dt$ | **suma** |
+
+Con las dos escritas se ve de dónde viene el lío: la primera arrastra el menos que la parte
+imaginaria ya trae adentro, y la segunda no, porque integra el seno pelado.
 
 Las dos son correctas por separado, porque cada una compensa el signo donde corresponde.
 **Lo que no podés hacer es mezclarlas.**
