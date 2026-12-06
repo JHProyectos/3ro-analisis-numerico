@@ -471,15 +471,69 @@ veinte segundos.
 ### Método C, el gráfico
 
 Es el del Ejemplo 5.5, y son cuatro operaciones que el libro nombra textualmente:
-**reflejar, desplazar, multiplicar y sumar**. Reflejás una señal, la corrés $n$ lugares,
-multiplicás muestra a muestra contra la otra, sumás todos los productos, y eso es la salida
-en ese $n$. Después repetís para el $n$ siguiente.
+**reflejar, desplazar, multiplicar y sumar**.
+
+Antes de ir una por una, entendé **qué estamos dibujando**, porque es el punto donde más
+gente se marea. El eje horizontal de todos estos dibujos **no es $n$: es $m$**, el contador
+de la sumatoria. El instante $n$ no se dibuja, porque está fijo: es el que elegiste. **Un
+dibujo por cada $n$.** Si querés la salida en cuatro instantes, hacés cuatro dibujos.
+
+Vamos con el mismo ejemplo de antes: $x$ vale uno, dos, tres arrancando en cero, y $h$ vale
+uno, uno arrancando en cero.
+
+**Primero: reflejar.** En la suma, la $h$ aparece como $h[n-m]$. Fijate que el $m$ entra
+**con signo menos**, y eso es exactamente lo que significa espejarla: lo que estaba a la
+derecha del cero pasa a la izquierda. La $h$ original tiene muestras en cero y en uno; la
+reflejada las tiene en cero y en **menos uno**.
+
+**Segundo: desplazar.** Al $-m$ hay que sumarle el $n$. Eso corre la señal ya reflejada
+$n$ lugares **a la derecha** si $n$ es positivo. Con $n = 2$, las muestras que estaban en
+cero y menos uno pasan a estar en dos y en uno.
+
+Las dos operaciones, dibujadas:
+
+![Reflejar y desplazar la respuesta al impulso](https://raw.githubusercontent.com/JHProyectos/3ro-analisis-numerico/main/parciales-2026/parcial-2/resumenes-hablados/figuras/fig-reflejar-desplazar.svg)
+
+*Figura 1. De arriba hacia abajo: la entrada, la respuesta al impulso tal cual, la misma
+espejada en el cero, y la espejada corrida dos lugares. El eje es $m$ en los cuatro.*
+
+**Tercero: multiplicar.** Con los dos dibujos superpuestos sobre el mismo eje $m$, vas
+muestra por muestra: donde las dos tienen algo, multiplicás los dos valores; donde una de
+las dos es cero, el producto es cero y no aporta nada. Por eso **solo importa la zona
+donde se superponen**.
+
+**Cuarto: sumar.** Sumás todos esos productos, y ese número **es la salida en ese $n$**. Un
+solo número por dibujo.
+
+Y después repetís con el $n$ siguiente, que es lo mismo pero con la naranja corrida un
+lugar más:
+
+![Los cuatro instantes, con los productos y la suma](https://raw.githubusercontent.com/JHProyectos/3ro-analisis-numerico/main/parciales-2026/parcial-2/resumenes-hablados/figuras/fig-cuatro-instantes.svg)
+
+*Figura 2. Un panel por instante. En azul la entrada, que nunca se mueve; en naranja la
+respuesta al impulso reflejada y corrida, que avanza un lugar por panel. En verde, las
+posiciones donde las dos coinciden, con su producto abajo, y a la derecha la suma, que es
+la salida en ese instante.*
+
+Leé la figura dos de arriba hacia abajo y vas a ver el mecanismo entero: **el azul está
+quieto y el naranja desfila por encima.** Al principio apenas se tocan en una muestra, en
+el medio se tocan en dos, y al final vuelven a tocarse en una sola antes de separarse del
+todo. Esos cuatro números, uno, tres, cinco, tres, son los mismos que dio la tabla de
+productos. Tienen que serlo: es la misma cuenta, ordenada de otra manera.
+
+**Cuándo deja de haber salida.** Cuando las dos señales dejan de superponerse, todos los
+productos son cero y la salida es cero. Eso es exactamente lo mismo que el rango vacío que
+vimos al hablar de los límites, pero visto en el dibujo en lugar de en la desigualdad.
 
 Y acá hay una diferencia con el caso continuo que te va a aliviar. En tiempo continuo la
 convolución gráfica te obligaba a partir en regiones y resolver **una integral por región**.
 Acá no: cada $n$ es una cuenta cerrada de sumas y productos. Es más tedioso, sí, pero no
 podés errarle a un límite de integración porque no hay integrales. La estructura del dibujo
 es la misma que ya practicaste.
+
+**Un último recordatorio que ahorra trabajo:** como la convolución conmuta, podés reflejar
+la que te convenga. Reflejá siempre la más corta. En este ejemplo reflejé la $h$, que tiene
+dos muestras, y no la $x$, que tiene tres.
 
 ### Cuál usar
 
