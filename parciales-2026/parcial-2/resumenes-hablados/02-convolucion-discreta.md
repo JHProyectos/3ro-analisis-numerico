@@ -611,8 +611,46 @@ reemplazar $n$ por $n+2$ dentro de $\delta[n-3]$, queda $\delta[n+2-3]$, que es
 $\delta[n-1]$. Se corrió hacia la izquierda. La regla: **sumar adentro adelanta, restar
 adentro atrasa.** Es contraintuitivo, así que hacé la cuenta y no el reflejo.
 
-Entonces $x[n+2]$ vale uno en el índice menos dos, vale dos en el menos uno, y vale menos
-uno en el uno.
+**Ahora, cómo se lee dónde vive cada delta.** Esto es lo que hay que tener automatizado,
+porque es la traducción entre la fórmula y el dibujo.
+
+Una delta **vale cero en todos lados menos en un punto**: aquel donde lo que tiene adentro
+del corchete da cero. Nada más que eso. Así que, para saber dónde está parada, **igualás el
+corchete a cero y despejás $n$.**
+
+Hagámoslo con los tres términos, uno por uno.
+
+El primero es $\delta[n+2]$. Se apaga salvo que $n+2$ valga cero, o sea cuando $n = -2$.
+Y como no tiene ningún número adelante multiplicando, su amplitud es uno. Primera muestra:
+**amplitud uno en el índice menos dos.**
+
+El segundo es $2\delta[n+1]$. Se apaga salvo que $n+1$ valga cero, o sea cuando $n = -1$.
+El dos de adelante es la amplitud. Segunda muestra: **amplitud dos en el índice menos
+uno.**
+
+El tercero es $-\delta[n-1]$. Se apaga salvo que $n-1$ valga cero, o sea cuando $n = 1$.
+Y el signo menos **no mueve nada de lugar**: es parte de la amplitud, no de la posición.
+Tercera muestra: **amplitud menos uno en el índice uno.**
+
+Todo junto:
+
+| El término… | se apaga salvo que… | o sea que vive en… | con amplitud… |
+|---|---|---|---|
+| $\delta[n+2]$ | $n+2 = 0$ | $n = -2$ | $1$ |
+| $2\delta[n+1]$ | $n+1 = 0$ | $n = -1$ | $2$ |
+| $-\delta[n-1]$ | $n-1 = 0$ | $n = 1$ | $-1$ |
+
+**La regla corta, para no despejar cada vez:** el índice donde vive la delta es **el número
+de adentro con el signo cambiado**. Si adentro dice más dos, vive en menos dos. Si adentro
+dice menos uno, vive en más uno. Suena raro la primera vez, pero es la misma cuenta de
+recién hecha de memoria.
+
+**Y el chequeo que confirma que no te equivocaste.** La $x$ original vivía en cero, uno y
+tres. Adelantarla dos lugares tiene que correr **cada una de las tres** dos lugares hacia
+la izquierda: cero menos dos da menos dos, uno menos dos da menos uno, y tres menos dos da
+uno. Menos dos, menos uno y uno: **exactamente los tres índices que nos dieron.** Y las
+amplitudes no cambian, porque desplazar no toca la altura, solo el lugar. Si el corrimiento
+te diera distinto para alguna de las tres, ahí tenés el error.
 
 ### Paso dos, mirar bien a $h$
 
