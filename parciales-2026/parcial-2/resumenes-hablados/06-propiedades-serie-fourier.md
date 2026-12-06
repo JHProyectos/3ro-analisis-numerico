@@ -315,6 +315,82 @@ sobre $k$ si hay salto, uno sobre $k$ al cuadrado si no.
 Y cuarto: **Parseval es tu chequeo de potencia.** Si la suma de los cuadrados no te da la
 potencia media, algún coeficiente está mal.
 
-Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé los cinco ejercicios
-del final. El cuarto es justo el de dibujar espectros de magnitud y fase, que es lo que
-cayó en el parcial.
+Y ahora, la autoevaluación, que está acá abajo: son cinco ejercicios, y el cuarto es justo
+el de dibujar espectros de magnitud y fase, que es lo que cayó en el parcial.
+
+## Autoevaluación
+
+Primero van las cinco preguntas y después, en otra sección, las respuestas. Pausá después
+de cada pregunta y resolvela en papel antes de seguir.
+
+### Las preguntas
+
+1. Si $x(t)$ tiene coeficientes $a_k$, ¿qué coeficientes tienen: primero, $x(t-2)$;
+   segundo, $x(-t)$; tercero, $3x(t) + 1$; y cuarto, la derivada de $x$?
+2. Usando el Ejemplo 7.6, con período cuatro y $T_1$ igual a uno, hallá los coeficientes
+   del pulso que vale uno entre $t$ igual a uno y $t$ igual a tres.
+3. Verificá Parseval para la onda cuadrada impar que vale más uno y menos uno.
+4. Dibujá el espectro de magnitud y de fase, de $k$ igual a menos tres hasta tres, del pulso
+   con $a_0 = \frac{1}{4}$ y
+   $a_k = \frac{\sin(k\pi/4)}{k\pi}\,e^{-jk\pi/4}$.
+5. ¿Qué señal sale si derivás la triangular del Ejemplo 7.9? Comprobalo con la propiedad de
+   diferenciación.
+
+### Las respuestas
+
+**Respuesta uno.** El retardo de dos multiplica cada coeficiente por una exponencial de
+fase. Los coeficientes de $x(t-2)$ son:
+
+$$a_k\,e^{-jk\omega_0 \cdot 2}$$
+
+La inversión de tiempo da los coeficientes al revés: $a_{-k}$. La combinación lineal da
+$3a_k$ para todo $k$ distinto de cero, y $3a_0 + 1$ para $k$ igual a cero, porque la
+constante solo toca la componente de continua. Y la derivada da $jk\omega_0\,a_k$: la
+continua desaparece, porque se multiplica por cero.
+
+**Respuesta dos.** Ese pulso es la cuadrada centrada del Ejemplo 7.6 corrida dos unidades.
+Con $\omega_0 = \frac{\pi}{2}$, el corrimiento multiplica por $e^{-jk\pi}$, que es
+$(-1)^k$:
+
+$$a_k = (-1)^k\,\frac{\sin(k\pi/2)}{k\pi}, \qquad a_0 = \frac{1}{2}$$
+
+Como solo sobreviven los $k$ impares, y para ellos $(-1)^k$ vale menos uno, todos los
+coeficientes cambian de signo: $a_1$ y $a_{-1}$ valen menos uno sobre pi, y $a_3$ y
+$a_{-3}$ valen uno sobre tres pi. Tiene sentido: correr el pulso medio período es lo mismo
+que darlo vuelta y sumarle una constante.
+
+**Respuesta tres.** Del lado izquierdo, la señal al cuadrado vale uno siempre, así que la
+potencia media es uno. Del lado derecho, para los $k$ impares la magnitud de cada
+coeficiente es:
+
+$$\lvert a_k \rvert = \frac{2}{k\pi}$$
+
+Al cuadrado, cuatro sobre $k$ pi al cuadrado. Sumando $k$ y menos $k$, y usando que la suma de uno sobre los impares al cuadrado es pi
+cuadrado sobre ocho:
+
+$$2 \cdot \frac{4}{\pi^2} \cdot \frac{\pi^2}{8} = 1$$
+
+Da uno de los dos lados. Parseval se cumple.
+
+**Respuesta cuatro.** La magnitud es simétrica y la fase es antisimétrica, como corresponde
+a una señal real. Para los $k$ positivos, los negativos tienen la misma magnitud y la fase
+con el signo cambiado:
+
+| Armónica… | magnitud… | fase… |
+|---|---|---|
+| cero | 0.25 | cero |
+| uno | raíz de dos sobre dos pi, alrededor de 0.225 | menos pi cuartos |
+| dos | uno sobre dos pi, alrededor de 0.159 | menos pi medios |
+| tres | raíz de dos sobre seis pi, alrededor de 0.075 | menos tres pi cuartos |
+
+Para dibujarlo, un palito por armónica: en magnitud, todos hacia arriba y bajando hacia los
+costados; en fase, una escalera que baja hacia la derecha y sube hacia la izquierda.
+
+**Respuesta cinco.** La derivada de la triangular es la cuadrada sin su continua: la
+cuadrada del Ejemplo 7.6 menos un medio. Con la propiedad, se multiplica cada coeficiente
+de la triangular por $jk\omega_0$, con $\omega_0 = \frac{\pi}{2}$:
+
+$$jk\frac{\pi}{2} \cdot \frac{2\sin(k\pi/2)}{j(k\pi)^2} = \frac{\sin(k\pi/2)}{k\pi}$$
+
+Y eso es justo el coeficiente de la cuadrada. Es el camino del Ejemplo 7.9 recorrido al
+revés.

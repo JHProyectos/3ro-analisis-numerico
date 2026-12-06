@@ -371,6 +371,78 @@ coseno, donde el módulo es la envolvente y el ángulo es la frecuencia.
 Y quinto: hay cuatro formas de justificar estabilidad y todas valen. La de las raíces es la
 más corta.
 
-Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación:
-son seis ejercicios, y el cuarto y el sexto son preguntas conceptuales de las que pueden
-caer tal cual.
+Y ahora, la autoevaluación, que está acá abajo: son seis ejercicios, y el cuarto y el sexto
+son preguntas conceptuales que pueden caer tal cual.
+
+## Autoevaluación
+
+Primero van las seis preguntas y después, en otra sección, las respuestas. Pausá después de
+cada pregunta y resolvela en papel antes de seguir.
+
+### Las preguntas
+
+1. ¿Cuál es la variable de la ecuación característica en tiempo discreto, y qué forma se
+   supone para la respuesta de entrada cero?
+2. Para $y[n+2] - 0.7y[n+1] + 0.12y[n] = x[n]$, hallá las raíces, escribí la respuesta de
+   entrada cero y decí si el sistema es estable.
+3. Un sistema tiene $h[n] = 3(0.8)^n u[n]$. ¿Es estable? Justificalo por los dos caminos:
+   por las raíces y por la ecuación 5.57.
+4. ¿Por qué el criterio de estabilidad en discreto es que la magnitud de $z$ sea menor que
+   uno, y no que su parte real sea negativa? Nombrá los dos lugares geométricos.
+5. Para $y[n+2] + y[n] = x[n+1]$, ¿qué tipo de raíces tiene, qué forma toma la respuesta de
+   entrada cero, y es estable?
+6. En la ecuación 5.35, ¿por qué todas las condiciones valen cero menos la última, y por
+   qué la última vale uno sobre $a_N$?
+
+### Las respuestas
+
+**Respuesta uno.** La variable es $z$, y se supone que la respuesta de entrada cero es
+$z^n$. En continuo eran $s$ y la exponencial $e^{st}$. Las raíces de la ecuación
+característica son los valores característicos.
+
+**Respuesta dos.** La característica es:
+
+$$z^2 - 0.7z + 0.12 = 0$$
+
+El discriminante es 0.49 menos 0.48, o sea 0.01, y su raíz es 0.1:
+
+$$z = \frac{0.7 \pm 0.1}{2} \Longrightarrow z_1 = 0.4,\quad z_2 = 0.3$$
+
+$$y_{zi}[n] = C_1(0.4)^n + C_2(0.3)^n$$
+
+Es estable, porque las dos raíces tienen magnitud menor que uno. Y para chequear la
+factorización, $(z - 0.4)(z - 0.3)$ da de vuelta $z^2 - 0.7z + 0.12$.
+
+**Respuesta tres.** Por las raíces: esa respuesta al impulso corresponde a $z = 0.8$, cuya
+magnitud es menor que uno, así que es estable.
+
+Por la ecuación 5.57, la suma de los valores absolutos tiene que ser finita:
+
+$$\sum_{k=0}^{\infty} \lvert 3(0.8)^k \rvert = 3\sum_{k=0}^{\infty}(0.8)^k = \frac{3}{1-0.8} = 15$$
+
+Da quince, que es finito: absolutamente sumable, estable. Los dos caminos coinciden.
+
+**Respuesta cuatro.** Porque la forma que se supone es $z^n$, no $e^{st}$. Lo que hace que
+$z^n$ se apague es que la magnitud de $z$ sea menor que uno. Lo que hace que $e^{st}$ se
+apague es que la parte real de $s$ sea negativa. Los dos lugares: el semiplano izquierdo
+del plano $s$, y el interior del círculo unitario del plano $z$. El puente entre los dos es
+$z = e^{sT}$, que manda uno al otro.
+
+**Respuesta cinco.** La característica es $z^2 + 1 = 0$, así que $z = \pm j$. Es un par
+imaginario puro y conjugado, con magnitud uno y ángulo de noventa grados, o sea
+$\frac{\pi}{2}$:
+
+$$y_{zi}[n] = A\cos\left(\frac{\pi n}{2}\right) + B\sin\left(\frac{\pi n}{2}\right)$$
+
+No es estable: las raíces tienen magnitud exactamente uno, justo sobre el círculo unitario.
+Es el caso marginalmente estable que menciona el libro: oscila para siempre con amplitud
+constante, con período de cuatro muestras. El equivalente en continuo sería un par de polos
+sobre el eje imaginario.
+
+**Respuesta seis.** Esas condiciones no son las condiciones iniciales del problema. Son las
+que hacen que $h_f[n] = y_{zi}[n-1]\,u[n-1]$ cumpla la ecuación con un impulso del lado
+derecho. El libro lo muestra evaluando en $n$ igual a cero: los términos que llevan
+$u[-1]$ se anulan, los primeros se anulan porque sus condiciones valen cero, y solo
+sobrevive $a_N \cdot y_{zi}[N-1]$. Para que eso dé uno, que es lo que vale el impulso en el
+origen, hace falta que $y_{zi}[N-1]$ valga uno sobre $a_N$. Ese uno sobre $a_N$ está
+justamente para cancelar el $a_N$ que quedó suelto.

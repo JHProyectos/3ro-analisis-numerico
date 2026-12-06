@@ -302,5 +302,93 @@ Tercero, y es la receta: **magnitud multiplica, fase suma.**
 
 Y cuarto: con varias armónicas, un valor propio por armónica, y la constante también cuenta.
 
-Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación: son seis
-ejercicios, y el quinto es justo el de la constante que todo el mundo olvida.
+Y ahora, la autoevaluación, que está acá abajo: son seis ejercicios, y el quinto es justo el
+de la constante que todo el mundo olvida.
+
+## Autoevaluación
+
+Primero van las seis preguntas y después, en otra sección, las respuestas. Pausá después de
+cada pregunta y resolvela en papel antes de seguir.
+
+### Las preguntas
+
+1. ¿Qué quiere decir que $e^{j\omega_0 t}$ sea función propia de un sistema lineal e
+   invariante, y qué es el valor propio?
+2. La respuesta al impulso es $h(t) = 3e^{-4t}u(t)$ y la entrada es $x(t) = \cos(3t)$.
+   Hallá la salida.
+3. El sistema es $\frac{dy}{dt} + 5y = 10x$, con entrada
+   $x(t) = 4\cos\left(5t - \frac{\pi}{6}\right)$. Hallá la respuesta permanente.
+4. ¿Por qué el seno no es función propia y la exponencial compleja sí?
+5. Un sistema tiene $H(j\omega) = \frac{1}{1 + j\omega}$ y la entrada es
+   $x(t) = 2 + \cos(t)$. ¿Cuánto vale la salida permanente? Ojo con el término constante.
+6. ¿Qué hipótesis sobre el sistema hace falta para que exista la respuesta permanente, y en
+   qué parte de la deducción de la ecuación 7.1 se usa?
+
+### Las respuestas
+
+**Respuesta uno.** Que al aplicarla, la respuesta permanente es la misma exponencial
+multiplicada por una constante compleja: no cambia de forma ni de frecuencia, solo de
+amplitud y de fase. El valor propio es esa constante: la función de transferencia evaluada
+en $s = j\omega_0$, la frecuencia de la entrada. Son las ecuaciones 7.2 y 7.3.
+
+**Respuesta dos.** La transferencia es $H(s) = \frac{3}{s+4}$, así que en la frecuencia
+tres queda $H(j3) = \frac{3}{4 + j3}$.
+
+La magnitud es tres sobre la raíz de dieciséis más nueve, o sea tres quintos:
+
+$$\lvert H(j3) \rvert = \frac{3}{\sqrt{16+9}} = \frac{3}{5} = 0.6$$
+
+$$\angle H(j3) = -\arctan\left(\frac{3}{4}\right) \approx -0.6435\ \text{rad}$$
+
+$$y(t) = 0.6\cos\left(3t - 0.6435\right)$$
+
+Chequeo: en continua, $H(0)$ vale tres cuartos, y en la frecuencia tres bajó a 0.6. Un
+pasabajos atenúa más cuanto más alta es la frecuencia, así que tiene sentido. Y el tres,
+cuatro, cinco es el triángulo pitagórico: por eso da redondo.
+
+**Respuesta tres.** Reemplazando cada derivada por $s$, queda $H(s)(s + 5) = 10$, o sea
+$H(s) = \frac{10}{s+5}$. En la frecuencia cinco:
+
+$$H(j5) = \frac{10}{5 + j5}$$
+
+$$\lvert H(j5) \rvert = \frac{10}{\sqrt{50}} = \sqrt{2} \approx 1.414$$
+
+$$\angle H(j5) = -\arctan(1) = -\frac{\pi}{4}$$
+
+Magnitud multiplica, fase suma:
+
+$$y(t) = 4\sqrt{2}\cos\left(5t - \frac{\pi}{6} - \frac{\pi}{4}\right) = 4\sqrt{2}\cos\left(5t - \frac{5\pi}{12}\right)$$
+
+La suma de fases: menos pi sextos es menos dos pi doceavos, menos pi cuartos es menos tres
+pi doceavos, y juntos dan menos cinco pi doceavos. Y fijate que la amplitud cuatro de la
+entrada se multiplica por raíz de dos: queda alrededor de 5.66.
+
+**Respuesta cuatro.** Porque la derivada de la exponencial compleja devuelve la misma
+función por una constante:
+
+$$\frac{d}{dt}e^{j\omega_0 t} = j\omega_0\,e^{j\omega_0 t}$$
+
+En cambio la derivada del seno es un coseno, que es otra función. Como un sistema lineal e
+invariante es una combinación de derivadas, la exponencial sale escalada y el seno sale
+mezclado con el coseno.
+
+**Respuesta cinco.** Son dos armónicas, y cada una lleva su propio valor propio.
+
+El término constante es la frecuencia cero: $H(j0) = 1$, así que el dos pasa tal cual. Este
+es el que se suele olvidar: la constante también atraviesa el sistema, multiplicada por
+$H(0)$.
+
+El coseno tiene frecuencia uno: $H(j1) = \frac{1}{1 + j}$, con magnitud uno sobre raíz de
+dos y ángulo menos pi cuartos. Entonces:
+
+$$y(t) = 2 + \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$$
+
+**Respuesta seis.** Hace falta que el sistema sea estable, o sea que la respuesta al
+impulso sea absolutamente integrable. Se usa en dos lugares. Primero, para que la respuesta
+de entrada cero se apague y solo quede el estado cero. Segundo, para que el término que
+sobra en la descomposición de la respuesta de estado cero,
+
+$$\int_t^{\infty} h(\tau)\,e^{j\omega_0(t-\tau)}\,d\tau,$$
+
+tienda a cero cuando $t$ tiende a infinito. Ese es exactamente el paso que deja la ecuación
+7.1.

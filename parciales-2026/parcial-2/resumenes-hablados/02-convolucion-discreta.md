@@ -52,6 +52,122 @@ Y ahí aparece la suma de convolución, la ecuación 5.19, que es la fórmula de
 
 $$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$$
 
+### Qué dice esta fórmula, desde cero
+
+Paremos acá, porque esta fórmula asusta y en realidad dice algo muy simple. Vamos a
+armarla desde el principio, sin dar nada por sabido.
+
+**Primero, qué es un sistema.** Imaginá una caja. Por un lado le entran números, por el
+otro le salen números. No importa qué hay adentro: puede ser un filtro de audio, una
+cuenta bancaria con intereses, un termostato. Lo único que miramos es qué entra y qué
+sale.
+
+**Segundo, qué es $n$.** En tiempo discreto el tiempo no corre continuo, va de a saltos:
+muestra cero, muestra uno, muestra dos, y así. Pensalo como los cuadros de un video o los
+días de un calendario. $n$ es siempre un número entero y dice **en qué casillero del
+tiempo estamos**. Por eso se escribe con corchetes: $x[n]$ y no $x(t)$. Los corchetes
+avisan "esto solo existe en los enteros".
+
+**Tercero, qué es $x[n]$.** Es **la entrada**: el número que le metés a la caja en el
+instante $n$. Es la misma letra que en el Parcial 1, donde $x(t)$ también era la entrada;
+la única diferencia es que ahora el tiempo va de a saltos. Por ejemplo, si te dicen que
+$x[0] = 2$ y $x[1] = 3$, y todo lo demás es cero, quiere decir que en la muestra cero
+entró un dos, en la muestra uno entró un tres, y nunca más entró nada.
+
+**Cuarto, qué es $y[n]$.** Es **la salida**: el número que sale de la caja en el instante
+$n$. Es lo que te piden calcular.
+
+**Quinto, qué es $\delta[n]$.** Es la entrada más simple que existe: un uno en la muestra
+cero, y cero en todas las demás. Un solo golpe, de tamaño uno, y silencio. Es el aplauso
+de la iglesia.
+
+**Sexto, y el más importante, qué es $h[n]$.** Es **lo que sale de la caja cuando le
+metés ese golpe**, $\delta[n]$, estando la caja en reposo. Es el eco. No es una entrada
+ni una salida cualquiera: es la **huella digital del sistema**. Cada sistema tiene la
+suya, y no depende de qué le vayas a meter después.
+
+Un ejemplo con números. Supongamos una caja cuyo eco es este: $h[0] = 1$ y $h[1] = 0.5$, y
+después cero. En palabras: cuando le das un golpe de tamaño uno, en ese mismo instante
+sale un uno, en el instante siguiente sale la mitad, cero coma cinco, y después se apaga.
+Es un eco que se repite una vez a mitad de volumen.
+
+**Ahora la pregunta del millón.** Si a esa caja le metés la entrada de antes, un dos en la
+muestra cero y un tres en la muestra uno, ¿qué sale?
+
+La idea es mirar esa entrada como **dos golpes separados**. Un golpe de tamaño dos en el
+instante cero, y un golpe de tamaño tres en el instante uno. Y cada golpe produce su
+propio eco, con dos reglas.
+
+**Regla uno: el eco es proporcional al golpe.** Un golpe del doble de fuerte da un eco del
+doble de fuerte. Eso es la **linealidad**. Entonces el golpe de tamaño dos da un eco que
+es dos veces $h$: un dos, y después un uno.
+
+**Regla dos: el eco arranca cuando arranca el golpe.** Si golpeás un instante más tarde,
+el eco sale un instante más tarde, igualito. Eso es la **invariancia en el tiempo**.
+Entonces el golpe de tamaño tres, que llega en el instante uno, da un eco que es tres
+veces $h$ corrido un lugar: un tres en el instante uno, y un uno coma cinco en el
+instante dos.
+
+Y la salida es **la suma de los dos ecos**, instante por instante. Escuchá la tabla:
+
+| En el instante… | el eco del primer golpe vale… | el eco del segundo golpe vale… | y la salida es… |
+|---|---|---|---|
+| cero | 2 | 0, porque todavía no llegó | 2 |
+| uno | 1 | 3 | 4 |
+| dos | 0, ya se apagó | 1.5 | 1.5 |
+| tres en adelante | 0 | 0 | 0 |
+
+Eso es una convolución. Nada más que eso: **partir la entrada en golpes, poner el eco de
+cada uno en su lugar y con su tamaño, y sumar.**
+
+**Ahora sí, leamos la fórmula pieza por pieza**, y vas a ver que dice exactamente lo que
+acabamos de hacer a mano.
+
+- $n$ es **el instante en que estás escuchando la salida**. Queda fijo mientras hacés la
+  suma: si te preguntan $y[1]$, $n$ vale uno y no se mueve.
+- $m$ es **el instante en que ocurrió cada golpe**. Es el contador de la sumatoria: va
+  recorriendo todos los golpes, uno por uno.
+- $x[m]$ es **el tamaño del golpe** que hubo en el instante $m$. Es la regla uno, la que
+  escala el eco.
+- $n - m$ es **cuánto tiempo pasó desde ese golpe** hasta el instante en que escuchás.
+- $h[n-m]$ es **cuánto vale el eco de ese golpe, a esa distancia**. Es la regla dos: el
+  eco no depende de cuándo fue el golpe, sino de cuánto hace que fue.
+- El producto $x[m]\,h[n-m]$ es **lo que aporta el golpe $m$ a la salida en el instante
+  $n$**.
+- Y la sumatoria **suma los aportes de todos los golpes**.
+
+Probemos con el instante uno, que es el más interesante porque ahí se superponen los dos
+ecos. Con $n$ igual a uno, la sumatoria tiene dos términos que no son cero, el golpe de la
+muestra cero y el de la muestra uno:
+
+$$y[1] = x[0]\,h[1] + x[1]\,h[0]$$
+
+El primer término es el golpe de tamaño dos, escuchado un instante después, cuando su eco
+ya bajó a la mitad. El segundo es el golpe de tamaño tres, escuchado en el mismo instante
+en que llegó. Con los números:
+
+$$y[1] = 2 \cdot 0.5 + 3 \cdot 1 = 4$$
+
+Cuatro, igual que en la tabla.
+
+Fijate en algo que te va a servir siempre: en cada término, **los dos índices suman $n$**.
+Cero más uno da uno, uno más cero da uno. Eso pasa porque $m$ más $n - m$ da $n$. Es un
+chequeo rapidísimo para ver si escribiste bien un término.
+
+**Y por qué la $y$ lleva el subíndice $zs$.** Porque todo esto supone que la caja estaba
+en reposo antes del primer golpe, sin ningún eco viejo sonando. Esa es la respuesta de
+estado cero, en inglés *zero state*. Si la caja ya venía con algo adentro, las
+condiciones iniciales, eso se suma aparte, y es el punto 3.
+
+**Resumen en una frase**, para que te quede: $x$ es lo que entra, $h$ es cómo responde la
+caja a un solo golpe, y la convolución arma la salida sumando un eco por cada golpe de la
+entrada.
+
+**En el parcial, de dónde sale cada una.** La $x[n]$ siempre te la dan, es el dato. La
+$h[n]$ a veces te la dan y a veces te la piden: en el ejercicio 1 del Parcial 2 te pedían
+justamente sacar $h[n]$ de tres sistemas. Cómo se saca de la ecuación en diferencias es el
+punto 3; acá, en el punto 2, la $h$ viene dada y lo que se practica es la suma.
+
 ### Las cuatro versiones y qué supone cada una
 
 El libro las presenta en orden de hipótesis crecientes. Escuchá cuál agrega qué, porque el
@@ -384,6 +500,88 @@ producto de los totales.
 Y quinto: si hay condiciones iniciales, la convolución sola no alcanza. Falta la respuesta
 de entrada cero, que es el punto 3.
 
-Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación: son
-cinco ejercicios con respuesta, y el tercero y el quinto son los más parecidos a lo que
-puede caer.
+Y ahora, la autoevaluación, que está acá abajo: son cinco ejercicios, y el tercero y el
+quinto son los más parecidos a lo que puede caer.
+
+## Autoevaluación
+
+Primero van las cinco preguntas y después, en otra sección, las respuestas. Pausá después
+de cada pregunta y resolvela en papel antes de seguir.
+
+### Las preguntas
+
+1. ¿Por qué, en un sistema invariante en el tiempo, la respuesta $h[n, m]$ se reduce a
+   $h[n-m]$?
+2. La entrada es $x[n] = u[n] - u[n-3]$ y la respuesta al impulso es
+   $h[n] = \delta[n] + \delta[n-1]$. Hallá la salida por tabla de productos y verificá el
+   rango.
+3. La respuesta al impulso es $h[n] = (0.5)^n u[n]$ y la entrada es $x[n] = u[n]$.
+   Planteá la suma, justificá los límites y hallá la expresión cerrada.
+4. ¿Qué hipótesis hace falta para que la suma de convolución vaya desde menos infinito
+   hasta $n$? ¿Y cuál para que vaya desde cero hasta $n$? ¿Son la misma?
+5. La entrada es $x[n] = 3\delta[n+1] - \delta[n-2]$ y la respuesta al impulso es
+   $h[n] = \delta[n-1] + 2\delta[n-2]$. Hallá la convolución y controlala con la suma de
+   amplitudes.
+
+### Las respuestas
+
+**Respuesta uno.** Porque la respuesta no depende de cuándo se aplicó el impulso, sino de
+cuánto tiempo pasó desde entonces. Si el impulso entró en la muestra $m$ y mirás la salida
+en la muestra $n$, lo único que importa es la diferencia $n - m$. Los dos índices se juntan
+en uno.
+
+**Respuesta dos.** Primero, ojo con la entrada: $u[n] - u[n-3]$ vale uno en las muestras
+cero, uno y dos, y nada más. No llega a la tres. La respuesta al impulso vale uno en las
+muestras cero y uno.
+
+La tabla tiene tres filas, una por muestra de la entrada, y dos columnas, una por muestra
+de la respuesta al impulso. Como todo vale uno, los seis productos valen uno. Sumando por
+antidiagonales queda:
+
+$$y[n] = \delta[n] + 2\delta[n-1] + 2\delta[n-2] + \delta[n-3]$$
+
+Dos chequeos. El rango va de cero a tres, que son cuatro muestras, y tres más dos menos uno
+da cuatro. Y la suma: la entrada suma tres, la respuesta al impulso suma dos, y tres por dos
+es seis, igual que uno más dos más dos más uno.
+
+**Respuesta tres.** Los límites salen de los dos escalones. De $u[m]$ sale que $m$ es mayor
+o igual que cero; de $u[n-m]$ sale que $m$ es menor o igual que $n$. Entonces la suma va de
+cero a $n$:
+
+$$y_{zs}[n] = \sum_{m=0}^{n} (0.5)^{n-m} = (0.5)^n \sum_{m=0}^{n} 2^{m}$$
+
+La segunda suma es geométrica de razón dos:
+
+$$\sum_{m=0}^{n} 2^{m} = 2^{n+1} - 1$$
+
+Multiplicando por $(0.5)^n$, el $2^{n+1}$ se convierte en dos y el menos uno en
+$(0.5)^n$:
+
+$$y_{zs}[n] = \left(2 - (0.5)^n\right) u[n]$$
+
+Chequeos: en la muestra cero da dos menos uno, uno, que es el único término de la suma. En
+la muestra uno da dos menos 0.5, o sea 1.5. Y cuando $n$ crece tiende a dos, que es uno
+sobre uno menos 0.5: la ganancia de continua.
+
+**Respuesta cuatro.** Que la suma termine en $n$ sale de la causalidad del sistema: no
+responde antes de que llegue la entrada. Que además arranque en cero agrega otra cosa: que
+la entrada empiece en la muestra cero. No son la misma hipótesis. La primera es del sistema
+y la segunda es de la señal, y pueden pasar por separado.
+
+**Respuesta cinco.** La entrada tiene un tres en la posición menos uno y un menos uno en la
+posición dos. La respuesta al impulso tiene un uno en la posición uno y un dos en la
+posición dos. Con el atajo de las deltas, todos contra todos, las posiciones se suman y las
+amplitudes se multiplican:
+
+| Posición… | amplitud… |
+|---|---|
+| menos uno más uno, o sea cero | tres por uno, tres |
+| menos uno más dos, o sea uno | tres por dos, seis |
+| dos más uno, o sea tres | menos uno por uno, menos uno |
+| dos más dos, o sea cuatro | menos uno por dos, menos dos |
+
+$$y[n] = 3\delta[n] + 6\delta[n-1] - \delta[n-3] - 2\delta[n-4]$$
+
+El control: la entrada suma dos, la respuesta al impulso suma tres, y el producto es seis.
+La salida suma tres más seis menos uno menos dos, que también da seis. Y el rango esperado
+va de cero a cuatro, que es lo que dio.

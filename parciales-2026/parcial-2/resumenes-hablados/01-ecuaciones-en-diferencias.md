@@ -445,6 +445,64 @@ pregunta conceptual muy probable.
 Y quinto, el más importante: la propiedad de muestreo descompone cualquier señal en deltas,
 y de ahí sale la convolución entera del punto 2.
 
-Cuando termines de escuchar esto, abrí el archivo equivalente en la carpeta de teoría y hacé la
-autoevaluación del final: son cinco ejercicios cortos con respuesta. Si los sacás, este
-punto está cerrado.
+Y ahora, la autoevaluación: son cinco ejercicios cortos y están acá abajo. Si los sacás,
+este punto está cerrado.
+
+## Autoevaluación
+
+Primero van las cinco preguntas y después, en otra sección, las respuestas. Pausá después
+de cada pregunta y resolvela en papel antes de seguir.
+
+### Las preguntas
+
+1. ¿De qué orden es $y[n+1] - 2y[n] + y[n-2] = x[n]$? ¿Cuántas condiciones iniciales
+   necesita?
+2. Una secuencia vale uno en la muestra menos uno, cero en la muestra cero, menos dos en
+   la muestra uno y cuatro en la muestra dos. Escribila como suma de deltas.
+3. Escribí con escalones un pulso que valga uno desde la muestra dos hasta la muestra seis,
+   las dos inclusive.
+4. Resolvé recursivamente $y[n] = 0.8\,y[n-1] + x[n]$, con $y[-1] = 0$ y entrada
+   $x[n] = \delta[n]$, para $n$ igual a cero, uno, dos y tres. ¿Hacia dónde tiende?
+5. En una frase: ¿por qué la delta discreta es más simple que la continua?
+
+### Las respuestas
+
+**Respuesta uno.** Es de orden tres. El índice más alto es $n+1$ y el más bajo es $n-2$, y
+la distancia entre los dos es $(n+1) - (n-2) = 3$. Entonces necesita tres condiciones
+iniciales.
+
+**Respuesta dos.**
+
+$$x[n] = \delta[n+1] - 2\delta[n-1] + 4\delta[n-2]$$
+
+El coeficiente es el valor y el corrimiento es la posición. La muestra uno negativa va con
+$\delta[n+1]$, porque la delta se prende donde lo de adentro vale cero. Y la muestra cero no
+aparece, porque ahí la señal vale cero.
+
+**Respuesta tres.**
+
+$$p[n] = u[n-2] - u[n-7]$$
+
+El primer escalón arranca donde empieza el pulso, en la dos. El que resta arranca en la
+primera muestra que ya no está, que es la siete, no la seis. Verificalo en los bordes, como
+en la sección 5: en la muestra seis queda $u[4] - u[-1] = 1 - 0 = 1$, adentro. En la siete,
+$u[5] - u[0] = 1 - 1 = 0$, afuera.
+
+**Respuesta cuatro.** Con entrada impulso, la entrada vale uno en la muestra cero y cero en
+todas las demás. Entonces:
+
+$$y[0] = 0.8 \cdot 0 + 1 = 1$$
+
+$$y[1] = 0.8 \cdot 1 + 0 = 0.8$$
+
+$$y[2] = 0.8 \cdot 0.8 = 0.64$$
+
+$$y[3] = 0.8 \cdot 0.64 = 0.512$$
+
+Tiende a cero, porque después del golpe no entra nada más y cada paso multiplica por 0.8,
+que es menor que uno. Y fijate que lo que acabás de calcular es la respuesta al impulso:
+$h[n] = (0.8)^n u[n]$. Ese es justamente el tema del punto 2.
+
+**Respuesta cinco.** Porque la delta discreta es una secuencia común que vale uno en el
+origen, mientras que la continua no tiene valor en ningún punto y solo se define por su
+integral.

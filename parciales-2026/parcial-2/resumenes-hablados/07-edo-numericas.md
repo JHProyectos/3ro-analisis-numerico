@@ -612,6 +612,98 @@ capítulo 5 de Señales disfrazado.
 Y quinto: **un paso es autoiniciable, multipaso no lo es.** Y Heun es predictor-corrector
 pero de un paso.
 
-Cuando termines, abrí el archivo equivalente en la carpeta de teoría y hacé la autoevaluación: son ocho
-ejercicios, y el cuarto te hace calcular un paso de Runge-Kutta de cuarto orden a mano, que
-conviene haber hecho al menos una vez en la vida.
+Y ahora, la autoevaluación, que está acá abajo: son ocho ejercicios, y el cuarto te hace
+calcular un paso de Runge-Kutta de cuarto orden a mano, que conviene haber hecho al menos
+una vez en la vida.
+
+## Autoevaluación
+
+Primero van las ocho preguntas y después, en otra sección, las respuestas. Pausá después de
+cada pregunta y resolvela en papel antes de seguir. Las cuatro primeras usan el mismo
+problema: $y' = -2y$, con $y(0) = 1$ y paso $h = 0.1$.
+
+### Las preguntas
+
+1. Calculá $y(0.1)$ con Euler.
+2. Calculá $y(0.1)$ con Heun, sin iterar el corrector.
+3. Calculá $y(0.1)$ con el método del punto medio.
+4. Calculá $y(0.1)$ con Runge-Kutta de cuarto orden, y comparalo con el valor exacto,
+   $e^{-0.2} = 0.818731$.
+5. ¿Para qué valores de $h$ es estable el método de Euler aplicado a $y' = -2y$? ¿Y para
+   cuáles es estable sin oscilar?
+6. Si con Runge-Kutta de cuarto orden y paso 0.2 el error global es de una diezmilésima,
+   ¿cuánto esperás con paso 0.1? ¿Y con Euler, si con paso 0.2 el error fuera de una
+   centésima?
+7. Escribí $y'' + 3y' + 2y = 0$, con $y(0) = 1$ y $y'(0) = 0$, como un sistema, y da un
+   paso de Euler con $h = 0.1$.
+8. ¿Por qué un método de pasos múltiples no puede arrancar solo?
+
+### Las respuestas
+
+**Respuesta uno.** La pendiente al principio es menos dos por uno, menos dos:
+
+$$y_1 = 1 + (-2)(0.1) = 0.8$$
+
+El error es de 2.3 por ciento.
+
+**Respuesta dos.** El predictor es el mismo Euler: 0.8. La pendiente al final, con ese
+valor, es menos dos por 0.8, o sea menos 1.6. El promedio de las dos pendientes es menos
+1.8:
+
+$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$$
+
+El error baja a 0.16 por ciento.
+
+**Respuesta tres.** Medio paso con Euler: $y(0.05) = 1 - 2 \cdot 0.05 = 0.9$. La pendiente
+ahí es menos 1.8, y con ella se da el paso completo desde el principio:
+
+$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$$
+
+Para esta ecuación lineal coincide con Heun.
+
+**Respuesta cuatro.** Las cuatro pendientes:
+
+$$k_1 = -2$$
+
+$$k_2 = -2\,(1 - 0.1) = -1.8$$
+
+$$k_3 = -2\,(1 - 0.09) = -1.82$$
+
+$$k_4 = -2\,(1 - 0.182) = -1.636$$
+
+El promedio ponderado, uno, dos, dos, uno, sobre seis:
+
+$$\phi = \frac{-2 - 3.6 - 3.64 - 1.636}{6} = -1.812667$$
+
+$$y_1 = 1 - 0.181267 = 0.818733$$
+
+Contra el exacto 0.818731, la diferencia es de dos millonésimas. Mirá la escalera: Euler se
+equivocó en el segundo decimal, Heun en el tercero, y Runge-Kutta recién en el sexto.
+
+**Respuesta cinco.** Euler sobre esta ecuación da $y_{i+1} = (1 - 2h)\,y_i$, así que el
+valor característico es $z = 1 - 2h$. Es estable si su magnitud es menor que uno:
+
+$$\lvert 1 - 2h \rvert < 1 \Longleftrightarrow 0 < h < 1$$
+
+Para que además no oscile, $z$ no puede ser negativo, así que hace falta $h$ menor o igual
+que 0.5.
+
+**Respuesta seis.** Runge-Kutta de cuarto orden divide el error por dos a la cuarta, o sea
+por dieciséis, cuando el paso se divide por dos: una diezmilésima sobre dieciséis da
+alrededor de seis millonésimas. Euler es de primer orden y solo lo divide por dos: una
+centésima pasa a cinco milésimas.
+
+**Respuesta siete.** Llamando $y_1$ a la $y$ y $y_2$ a su derivada:
+
+$$y_1' = y_2, \qquad y_2' = -2y_1 - 3y_2$$
+
+con $y_1(0) = 1$ y $y_2(0) = 0$. Un paso de Euler, con las dos pendientes calculadas en el
+punto inicial:
+
+$$y_1(0.1) = 1 + 0 \cdot 0.1 = 1$$
+
+$$y_2(0.1) = 0 + (-2 - 0) \cdot 0.1 = -0.2$$
+
+**Respuesta ocho.** Porque su fórmula necesita valores anteriores al actual, y al principio
+solo se conoce el valor inicial. Los primeros puntos se calculan con un método de un paso,
+por ejemplo Runge-Kutta de cuarto orden, y recién ahí arranca el de pasos múltiples.
