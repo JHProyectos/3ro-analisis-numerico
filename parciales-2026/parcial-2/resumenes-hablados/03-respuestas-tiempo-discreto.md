@@ -134,32 +134,102 @@ cerrada. Si el patrón no se ve, te quedaste con una lista de números y nada m�
 
 ### Camino B, el método propio de la sección
 
-Este da expresión cerrada siempre, y son cuatro pasos. Te los cuento con una imagen que
-ayuda: vas a construir un **andamio**, usarlo, y tirarlo.
+Este da expresión cerrada siempre, y son cuatro pasos. Pero antes de los pasos quiero que
+entiendas **de dónde sale el método**, porque si no es una receta que no se pega.
 
-**Paso uno.** Escribís la forma de la respuesta de entrada cero con constantes nuevas, que
-el apunte llama $D_m$. Estas son el andamio. **No son las constantes de la respuesta
-real**, no salen de las condiciones iniciales del problema, y se tiran al final.
+**La idea de fondo: la respuesta al impulso es una entrada cero disfrazada.**
 
-**Paso dos.** Les imponés las condiciones artificiales de la ecuación 5.35, que son:
+Pensá qué le hace un impulso a un sistema. El impulso **existe en un solo instante**: en el
+cero vale uno, y después vale cero para siempre. O sea que, a partir del instante
+siguiente, **el sistema se quedó sin entrada**.
+
+¿Y qué hace un sistema sin entrada? **Evoluciona libremente con sus modos naturales**, que
+es exactamente la respuesta de entrada cero que acabamos de estudiar.
+
+Entonces la respuesta al impulso, de ahí en adelante, **es una respuesta de entrada cero**.
+Lo único que hizo el impulso fue, en el instante del golpe, dejar al sistema en cierto
+estado. Después se fue y el sistema siguió solo.
+
+Y acá está el método en una frase: **si la respuesta al impulso es una entrada cero, la
+puedo calcular con la fórmula de la entrada cero, siempre que acierte el estado en el que
+la quedó el golpe.** Ese estado es lo que fijan las condiciones artificiales del paso dos.
+No son inventadas: son "cómo quedó el sistema justo después del golpe".
+
+La imagen que ayuda para las constantes: vas a construir un **andamio**, usarlo, y tirarlo.
+
+**Paso uno, escribir la forma con constantes nuevas.**
+
+Escribís la forma de la respuesta de entrada cero, la que ya sabés armar con las raíces de
+la característica, pero con constantes nuevas, que el apunte llama $D_m$.
+
+Estas son el andamio. **No son las constantes de la respuesta real**, no salen de las
+condiciones iniciales del problema, y se tiran al final. Las de verdad, las $C_m$, aparecen
+mucho después, cuando armes la respuesta total.
+
+**Paso dos, imponerles las condiciones artificiales.**
+
+Son las de la ecuación 5.35:
 
 $$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$$
 
 O sea: **todas nulas menos la última, que vale uno sobre $a_N$.** Para un sistema de
-segundo orden son dos condiciones nada más.
+segundo orden son dos condiciones nada más: la primera cero y la segunda uno sobre $a_N$.
 
-**Paso tres.** Con eso armás la respuesta al impulso de la excitación, por la ecuación
-5.34:
+**Y ahora por qué son esas y no otras**, que es lo que nadie explica.
+
+Lo que querés es que la $h_f$ que vas a fabricar cumpla, efectivamente, la ecuación del
+sistema con un impulso del lado derecho:
+
+$$\sum_{m=0}^{N} a_m\,h_f[n+m] = \delta[n]$$
+
+Esa igualdad pide tres cosas distintas, una por cada zona de $n$.
+
+Para $n$ **mayor que cero** tiene que dar cero, y da cero solo, porque ahí $h_f$ es la
+respuesta de entrada cero y esa respuesta satisface la ecuación homogénea. Gratis.
+
+Para $n$ **negativo** también tiene que dar cero, y también sale solo: los términos que
+aparecen son los primeros valores de $y_{zi}$, y **esos son justamente los que pusimos en
+cero**. Ahí se gana la primera parte de la condición.
+
+Y para $n$ **igual a cero** tiene que dar **uno**, que es el valor del impulso. Si escribís
+esa suma, sobrevive un solo término, el del coeficiente más alto, multiplicado por el
+último valor:
+
+$$a_1 y_{zi}[0] + a_2 y_{zi}[1] + \cdots + a_N y_{zi}[N-1] = 1$$
+
+Todos los de la izquierda son cero por lo de recién, así que queda $a_N$ por $y_{zi}[N-1]$
+igual a uno. Despejás y te da **uno sobre $a_N$**. Ahí está el misterioso uno sobre $a_N$:
+**es lo que hace falta para que el golpe mida exactamente uno.**
+
+Dicho de otro modo: las condiciones no son un capricho del libro, son **la única elección
+que hace que el impulso salga de tamaño uno** y no de otro tamaño.
+
+**Paso tres, fabricar la respuesta al impulso de la excitación.**
+
+Con eso armás $h_f[n]$ por la ecuación 5.34:
 
 $$h_f[n] = y_{zi}[n-1]\,u[n-1]$$
 
 Es la respuesta de entrada cero **corrida una muestra y recortada**. Ojo que los dos
 índices van en $n$ menos uno: el de la función y el del escalón.
 
-**Paso cuatro.** Pasás de la respuesta a la excitación a la respuesta a la entrada, con la
-ecuación 5.41:
+**Y por qué corrida una muestra.** El escalón $u[n-1]$ es el que impone la causalidad: la
+respuesta no puede existir antes del golpe. Y el corrimiento acomoda las cuentas para que
+las condiciones del paso dos, que escribimos en los índices cero a $N-1$, caigan donde
+tienen que caer en la suma de recién. Las dos piezas van juntas: si te olvidás el escalón,
+la respuesta arranca antes de tiempo; si te olvidás el corrimiento, queda desfasada una
+muestra.
+
+**Paso cuatro, pasar de la excitación a la entrada.**
+
+Con la ecuación 5.41:
 
 $$h[n] = \sum_{m=0}^{M} b_m\, h_f[n+m]$$
+
+Este paso es el que **mucha gente se saltea**, y es el que distingue las dos respuestas al
+impulso de las que hablamos enseguida. Si el lado derecho del sistema es solo $b_0 x[n]$,
+este paso es multiplicar por una constante y no se nota. Si el lado derecho tiene
+desplazamientos de la entrada, acá es donde entran.
 
 ### Por qué hacen falta dos respuestas al impulso
 
@@ -177,6 +247,76 @@ paso para pasar de una a la otra.
 Y el chequeo del método: si hacés el mismo sistema por el camino A y por el camino B, tienen
 que dar lo mismo. El libro lo hace a propósito en los Ejemplos 5.9 a 5.11, y los dos dan
 $(-2)^n u[n]$.
+
+### El camino B entero sobre ese sistema
+
+Vale la pena escucharlo completo, porque ver los cuatro pasos corriendo seguidos es lo que
+termina de ordenar el método. El sistema del libro es:
+
+$$y[n+2] + 3y[n+1] + 2y[n] = x[n+2] + x[n+1]$$
+
+Lo primero, leer los coeficientes, que es puro trámite pero hay que hacerlo bien. Del lado
+izquierdo: el orden es dos, y los coeficientes son dos, tres y uno, de menor a mayor
+desplazamiento. O sea $a_N$, que es $a_2$, **vale uno**. Del lado derecho: hay $x[n+2]$ y
+$x[n+1]$, los dos con coeficiente uno, y **no hay** término en $x[n]$. Entonces $b_0$ vale
+cero, y $b_1$ y $b_2$ valen uno.
+
+Fijate que el sistema ya viene escrito con adelantos, que es como tiene que estar para que
+$a_N$ sea el correcto. Esa es la trampa de la que hablamos al principio.
+
+**Paso uno.** La ecuación característica sale de los coeficientes de la izquierda:
+
+$$z^2 + 3z + 2 = (z+1)(z+2) = 0$$
+
+Las raíces son menos uno y menos dos, reales y distintas, así que la forma es una
+combinación de las dos potencias, con las constantes del andamio:
+
+$$y_{zi}[n] = D_1(-1)^n + D_2(-2)^n$$
+
+**Paso dos.** Como el orden es dos, son dos condiciones: la primera nula y la segunda uno
+sobre $a_N$, que acá es uno sobre uno, o sea uno. Evaluando la forma de arriba en cero y en
+uno:
+
+$$y_{zi}[0] = D_1 + D_2 = 0$$
+$$y_{zi}[1] = -D_1 - 2D_2 = 1$$
+
+De la primera, $D_1$ es menos $D_2$. Reemplazando en la segunda queda $D_2$ menos dos
+$D_2$, o sea menos $D_2$, igual a uno. Entonces $D_2$ vale menos uno, y $D_1$ vale uno.
+
+**Paso tres.** Corremos una muestra y recortamos con el escalón:
+
+$$h_f[n] = \big[(-1)^{n-1} - (-2)^{n-1}\big]u[n-1]$$
+
+**Paso cuatro.** Acá se ve para qué servía. Como $b_1$ y $b_2$ valen uno y $b_0$ vale cero,
+la suma tiene dos términos:
+
+$$h[n] = h_f[n+2] + h_f[n+1]$$
+
+Y ahora el desarrollo, que el libro pasa por arriba y conviene hacer a mano. Para $n$ mayor
+o igual que cero los dos escalones valen uno, así que los dos términos aportan entero.
+Agrupemos por potencia.
+
+Las potencias de menos uno **se cancelan entre sí**:
+
+$$(-1)^{n+1} + (-1)^n = (-1)^n(-1+1) = 0$$
+
+Y las de menos dos **se combinan en una sola**:
+
+$$-(-2)^{n+1} - (-2)^n = -(-2)^n(-2+1) = (-2)^n$$
+
+Falta mirar el borde, que es donde se esconden los errores. En $n$ igual a menos uno, el
+escalón de $h_f[n+2]$ todavía vale uno, pero el de $h_f[n+1]$ ya vale cero, así que
+sobrevive un solo término. Y da cero igual:
+
+$$h[-1] = (-1)^0 - (-2)^0 = 1 - 1 = 0$$
+
+Para $n$ menor o igual que menos dos los dos escalones son cero. Así que la respuesta vale
+cero para todo $n$ negativo, que es lo que esperábamos de un sistema causal, y queda:
+
+$$h[n] = (-2)^n u[n]$$
+
+**Idéntico al camino A**, que había dado la secuencia uno, menos dos, cuatro, menos ocho.
+Ese es el chequeo, y es el que te dice que no te equivocaste en ningún paso.
 
 ## 4. La respuesta completa y dónde van las condiciones iniciales
 
