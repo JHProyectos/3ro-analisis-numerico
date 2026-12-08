@@ -570,7 +570,9 @@ en la raíz porque hablan de todas:
 - **`resumenes-hablados/`** — un `.md` por cada archivo de `teoria/`, con el **mismo
   nombre**, reescrito para **escuchar** con el TTS de mdreader (voz de profesor,
   analogías, sin mermaid ni código). Las reglas de escritura para esa voz están abajo,
-  en "Escribir para que lo lea el TTS de mdreader".
+  en "Escribir para que lo lea el TTS de mdreader". **Excepción: `08-eliminacion-de-gauss.md`
+  no tiene par en `teoria/`** — cubre el cap. 9 de Chapra entero y su fuente son los
+  apuntes de `chapra-parte3/`.
 
 **Parcial 2 (tema activo, 25/11/2026):**
 
@@ -589,6 +591,7 @@ en la raíz porque hablan de todas:
 | `parciales-2026/parcial-2/simulacros/simulacro-1.md` a `simulacro-3.md` + sus `-resuelto.md` | **Punto 10**: tres simulacros completos de 5 ejercicios (ecuación en diferencias · convolución discreta · serie de Fourier · valor propio · teoría de Chapra), con resolución paso a paso y verificación. Entre los tres cubren raíz simple, doble y compleja; convolución por deltas, por tabla y con `h[n]` no causal; diente de sierra, pulso par y señal impar; y entrada coseno, multiarmónica y seno. **Los `-resuelto` traen además la teoría de Chapra 9.3, 9.4, 9.6 y 9.7 desarrollada**, que no tiene archivo propio | Máxima |
 | `parciales-2026/parcial-2/teoria/05-serie-de-fourier.md` | **Punto 5**: las tres formas de la serie (exponencial, 7.11 y 7.16), los puentes entre ellas, simetrías, Dirichlet y la onda cuadrada impar resuelta. **Resuelve el problema de signo de la Ec. (7.16)** | Máxima |
 | `parciales-2026/parcial-2/teoria/07-edo-numericas.md` | **EDO numéricas (Chapra caps. 25–26)**, que cayeron fuera del alcance escrito: Euler, Heun, punto medio, RK2/RK4, orden y error, estabilidad (puente $z = 1 - ah$ con el cap. 5), rigidez, un paso vs pasos múltiples, sistemas, respuestas modelo para las preguntas del P2 y los simulacros 4–6, y autoevaluación | Máxima |
+| `parciales-2026/parcial-2/resumenes-hablados/08-eliminacion-de-gauss.md` | **El cap. 9 de Chapra entero, hablado**: las dos fases, el Ejemplo 9.5 contado, el determinante, el costo `2n³/3`, 9.3 y 9.4 (división entre cero, redondeo, mal condicionamiento, singular, pivoteo, escalamiento), Gauss-Jordan, 9.6 con el Jacobiano, respuestas modelo y autoevaluación. **Sin par en `teoria/`**: su fuente es `chapra-parte3/` | Máxima |
 | `parciales-2026/parcial-2/teoria/RESUMEN-parcial-2.md` | **Resumen único para la víspera**: TD, Fourier, definiciones de Chapra 9, EDO, errores típicos, diagrama de decisión y checklist de la mañana | Máxima |
 
 **Mitad 2 — Chapra:**

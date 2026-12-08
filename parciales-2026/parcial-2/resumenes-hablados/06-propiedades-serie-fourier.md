@@ -16,9 +16,9 @@ coeficientes ya calculados para sacar los de **otras** señales sin integrar nad
 **Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
 llaman **fórmula**: fórmula 6.1, fórmula 6.2, y así, donde el seis es el número de este
 apunte. Las del libro se citan siempre con la palabra **ecuación** adelante, y los ejemplos
-con la palabra **ejemplo**. Entonces podés pedirme "explicame la fórmula 6.4" sin
-ambigüedad. Son nueve, de la 6.1 a la 6.9, y una sola está fuera de orden: la 6.9, la de
-inversión en el tiempo, aparece en el medio porque la agregamos después.
+con la palabra **ejemplo**. Entonces podés pedirme "explicame la fórmula 6.5" sin
+ambigüedad. Son nueve, de la 6.1 a la 6.9, y están numeradas en el mismo orden en que
+aparecen en el apunte.
 
 ## 1. La idea: dejá de integrar
 
@@ -226,8 +226,7 @@ exponencial así vive sobre el círculo de radio uno. Por eso no puede agrandar 
 nada, y lo único que le puede hacer al coeficiente es girarlo. Girar un complejo es cambiar
 su fase. Ahí tenés, demostrado y no memorizado, por qué el módulo no se mueve.
 
-**Inversión en el tiempo.** Es la **fórmula 6.9** —le tocó ese número porque la agregamos
-después, así que es la única cuyo número no sigue el orden en que aparece.
+**Inversión en el tiempo.** Es la **fórmula 6.4**:
 
 $$x(-t) \ \leftrightarrow \ a_{-k}$$
 
@@ -237,7 +236,7 @@ renombrás el contador llamando $k$ a lo que era menos $k$. Como el contador rec
 menos infinito a infinito, renombrarlo así no cambia la suma: recorre los mismos términos
 en otro orden.
 
-**Diferenciación.** Derivar multiplica por $jk\omega_0$. Es la **fórmula 6.4**:
+**Diferenciación.** Derivar multiplica por $jk\omega_0$. Es la **fórmula 6.5**:
 
 $$\frac{dx}{dt} \ \leftrightarrow \ jk\omega_0\,a_k$$
 
@@ -262,7 +261,7 @@ una potencia de $s$. Es la misma regla con otro traje: allá la variable era $s$
 $jk\omega_0$, que es esa misma $s$ parada sobre el eje imaginario, en la frecuencia de la
 armónica $k$.
 
-**Integración.** Es la inversa: divide por $jk\omega_0$. Es la **fórmula 6.5**:
+**Integración.** Es la inversa: divide por $jk\omega_0$. Es la **fórmula 6.6**:
 
 $$\int x(t)\,dt \ \leftrightarrow \ \frac{a_k}{jk\omega_0}$$
 
@@ -276,7 +275,7 @@ Así que **las armónicas altas se achican**. Integrar suaviza.
 Pero ojo con la condición: **hace falta que el valor medio sea cero.** Hay dos maneras de
 ver por qué, y conviene tener las dos.
 
-La razón **formal** la tenés a la vista en la fórmula 6.5: poné $k$ igual a cero y mirá el
+La razón **formal** la tenés a la vista en la fórmula 6.6: poné $k$ igual a cero y mirá el
 denominador. Queda un cero abajo. La fórmula no es que dé un resultado feo, es que
 literalmente **no existe** para la armónica cero. Por eso esa armónica tiene que valer cero
 antes de empezar.
@@ -288,7 +287,7 @@ hay que sacarle la continua, que es exactamente el paso uno del Ejemplo 7.9 que 
 adelante.
 
 **Parseval.** Dice que la potencia media de la señal es igual a la suma de las potencias de
-sus armónicas. Es la **fórmula 6.6**, y es la única de todas que **sí es un igual** y no
+sus armónicas. Es la **fórmula 6.7**, y es la única de todas que **sí es un igual** y no
 una flecha, porque los dos lados son el mismo número:
 
 $$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$$
@@ -357,11 +356,11 @@ Esto es literalmente lo que te van a pedir, así que vamos despacio.
 
 Partís de un $a_k$, que es **un número complejo**, y tenés que producir **dos números
 reales por cada $k$**: uno para el gráfico de arriba y otro para el de abajo. Esa es toda
-la operación. Es la **fórmula 6.7**, la magnitud:
+la operación. Es la **fórmula 6.8**, la magnitud:
 
 $$\lvert a_k \rvert = \sqrt{(\operatorname{Re} a_k)^2 + (\operatorname{Im} a_k)^2}$$
 
-Y la fase, que se suele llamar $\theta_k$. Es la **fórmula 6.8**:
+Y la fase, que se suele llamar $\theta_k$. Es la **fórmula 6.9**:
 
 $$\theta_k = \angle a_k = \arctan\frac{\operatorname{Im} a_k}{\operatorname{Re} a_k}$$
 
@@ -577,13 +576,13 @@ medio y más un medio.
 cuadrada vale positivo, la triangular sube con pendiente constante; cuando la cuadrada se
 da vuelta, la triangular baja. Es la misma relación que hay entre velocidad y posición.
 
-**Paso uno: sacarle la continua a la cuadrada.** La fórmula 6.5 exige valor medio cero, y
+**Paso uno: sacarle la continua a la cuadrada.** La fórmula 6.6 exige valor medio cero, y
 la cuadrada del 7.6 tiene valor medio un medio. Así que le resto un medio. Por la fórmula
 6.2, la de linealidad, el valor medio pasa a cero y **todos los demás coeficientes quedan
 exactamente iguales**: restarle una constante a la señal es sumarle una señal que solo
 tiene coeficiente cero, así que no puede tocar a ningún otro.
 
-**Paso dos: aplicar la fórmula 6.5**, o sea dividir por $jk\omega_0$. Llamo $\tilde{a}_k$ a
+**Paso dos: aplicar la fórmula 6.6**, o sea dividir por $jk\omega_0$. Llamo $\tilde{a}_k$ a
 los coeficientes de la cuadrada sin continua, que son los mismos de siempre salvo el cero.
 
 $$b_k = \frac{\tilde{a}_k}{jk\omega_0}$$
