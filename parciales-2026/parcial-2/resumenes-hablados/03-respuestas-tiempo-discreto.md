@@ -40,7 +40,7 @@ los dos extremos del sistema, no el mismo objeto. La ecuación no tiene ningún 
 el $h$ aparece recién cuando vos resolvés la ecuación para una entrada que es el impulso.
 
 El sistema es **lineal** porque la salida no está elevada a ninguna potencia ni
-multiplicada por sí misma. Es de **orden $N$**, el desplazamiento más alto de la salida. Y
+multiplicada por sí misma. Es de **orden $N${voz: ene mayúscula}**, el desplazamiento más alto de la salida. Y
 como los coeficientes son constantes, es **invariante en el tiempo**.
 
 ### La trampa de los dos índices
@@ -55,17 +55,17 @@ escribe la suma con **adelantos**, con $y[n+m]$. La ecuación 5.44 la escribe co
 Para el mismo sistema, el libro da coeficientes distintos en dos ejemplos. En uno le llama
 $a_0$ a lo que en el otro es $a_2$. Están dados vuelta.
 
-¿Por qué te importa? Porque hay una ecuación más adelante, la 5.35, que usa **el $a_N$ de
+¿Por qué te importa? Porque hay una ecuación más adelante, la 5.35, que usa **el $a_N${voz: a sub ene mayúscula} de
 la convención de adelantos**, o sea el coeficiente del desplazamiento más alto. Si agarrás
-el de la otra convención, te queda el uno sobre $a_N$ invertido y toda la respuesta al
+el de la otra convención, te queda el uno sobre $a_N${voz: a sub ene mayúscula} invertido y toda la respuesta al
 impulso sale mal escalada.
 
 **Regla operativa, y con esto te olvidás del problema:** antes de aplicar la 5.35, escribí
-siempre el sistema en la forma con adelantos, con $y[n+N]$ adelante. Ahí $a_N$ es el
+siempre el sistema en la forma con adelantos, con $y[n+N]${voz: i griega de ene más ene mayúscula} adelante. Ahí $a_N${voz: a sub ene mayúscula} es el
 coeficiente del término de mayor índice, que normalmente vale uno.
 
 Y como el sistema es invariante, pasar de una forma a la otra es simplemente reemplazar $n$
-por $n$ menos $N$. Son el mismo sistema. La forma con atrasos es la que sirve para despejar
+por $n$ menos $N${voz: ene mayúscula}. Son el mismo sistema. La forma con atrasos es la que sirve para despejar
 y recursar; la forma con adelantos es la que sirve para la 5.35.
 
 ## 2. La respuesta de entrada cero
@@ -133,7 +133,7 @@ El libro lo dice con una frase linda: el problema de calcular la respuesta de en
 se reduce a un problema de factorización. Factorizás el polinomio y ya está.
 
 **Cómo se desarrolla la fórmula 3.4 en la hoja.** La sumatoria asusta, pero para orden dos
-son dos términos y nada más. Ponés $N$ igual a dos, abrís la suma, y en cada término metés
+son dos términos y nada más. Ponés $N${voz: ene mayúscula} igual a dos, abrís la suma, y en cada término metés
 la raíz que te dio la factorización:
 
 $$y_{zi}[n] = C_1\,(z_1)^n + C_2\,(z_2)^n$${voz: i griega sub zeta i de ene, igual a ce sub uno por zeta sub uno a la ene, más ce sub dos por zeta sub dos a la ene}
@@ -157,7 +157,7 @@ raíces distintas, hay una sola contada dos veces.
 
 Y el motivo de fondo es de conteo. Un sistema de orden dos necesita **dos constantes
 libres**, porque le vas a imponer dos condiciones. Si quisieras usar la fórmula 3.4 con una
-raíz repetida, te quedaría $C_1 z^n + C_2 z^n$, y esos dos términos son el mismo: se
+raíz repetida, te quedaría $C_1 z^n + C_2 z^n${voz: ce mayúscula sub uno por zeta a la ene, más ce mayúscula sub dos por zeta a la ene}, y esos dos términos son el mismo: se
 juntan en una sola constante y te quedás con una sola. **Te falta una pieza.** La pieza que
 falta es $n$ por $z^n$, que también satisface la ecuación homogénea y no es un múltiplo de
 la otra. Por eso entra la $n$: **no es un adorno, es la segunda solución independiente que
@@ -223,10 +223,10 @@ La imagen que ayuda para las constantes: vas a construir un **andamio**, usarlo,
 **Paso uno, escribir la forma con constantes nuevas.**
 
 Escribís la forma de la respuesta de entrada cero, la que ya sabés armar con las raíces de
-la característica, pero con constantes nuevas, que el apunte llama $D_m$.
+la característica, pero con constantes nuevas, que el apunte llama $D_m${voz: de mayúscula sub eme}.
 
 Estas son el andamio. **No son las constantes de la respuesta real**, no salen de las
-condiciones iniciales del problema, y se tiran al final. Las de verdad, las $C_m$, aparecen
+condiciones iniciales del problema, y se tiran al final. Las de verdad, las $C_m${voz: ce mayúscula sub eme}, aparecen
 mucho después, cuando armes la respuesta total.
 
 **Paso dos, imponerles las condiciones artificiales.**
@@ -235,8 +235,8 @@ Son las de la ecuación 5.35, que acá es la **fórmula 3.7**:
 
 $$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$${voz: i griega sub zeta i de cero igual a cero, i griega sub zeta i de uno igual a cero, puntos suspensivos, i griega sub zeta i de ene mayúscula menos uno, igual a uno sobre a sub ene mayúscula}
 
-O sea: **todas nulas menos la última, que vale uno sobre $a_N$.** Para un sistema de
-segundo orden son dos condiciones nada más: la primera cero y la segunda uno sobre $a_N$.
+O sea: **todas nulas menos la última, que vale uno sobre $a_N${voz: a sub ene mayúscula}.** Para un sistema de
+segundo orden son dos condiciones nada más: la primera cero y la segunda uno sobre $a_N${voz: a sub ene mayúscula}.
 
 **Y ahora por qué son esas y no otras**, que es lo que nadie explica.
 
@@ -260,8 +260,8 @@ esa suma, sobrevive un solo término, el del coeficiente más alto, multiplicado
 
 $$a_1 y_{zi}[0] + a_2 y_{zi}[1] + \cdots + a_N y_{zi}[N-1] = 1$${voz: a sub uno por i griega sub zeta i de cero, más a sub dos por i griega sub zeta i de uno, más puntos suspensivos, más a sub ene mayúscula por i griega sub zeta i de ene mayúscula menos uno, igual a uno}
 
-Todos los de la izquierda son cero por lo de recién, así que queda $a_N$ por $y_{zi}[N-1]$
-igual a uno. Despejás y te da **uno sobre $a_N$**. Ahí está el misterioso uno sobre $a_N$:
+Todos los de la izquierda son cero por lo de recién, así que queda $a_N${voz: a sub ene mayúscula} por $y_{zi}[N-1]${voz: i griega sub zeta i de ene mayúscula menos uno}
+igual a uno. Despejás y te da **uno sobre $a_N${voz: a sub ene mayúscula}**. Ahí está el misterioso uno sobre $a_N${voz: a sub ene mayúscula}:
 **es lo que hace falta para que el golpe mida exactamente uno.**
 
 Dicho de otro modo: las condiciones no son un capricho del libro, son **la única elección
@@ -278,7 +278,7 @@ Es la respuesta de entrada cero **corrida una muestra y recortada**. Ojo que los
 
 **Y por qué corrida una muestra.** El escalón $u[n-1]$ es el que impone la causalidad: la
 respuesta no puede existir antes del golpe. Y el corrimiento acomoda las cuentas para que
-las condiciones del paso dos, que escribimos en los índices cero a $N-1$, caigan donde
+las condiciones del paso dos, que escribimos en los índices cero a $N-1${voz: ene mayúscula menos uno}, caigan donde
 tienen que caer en la suma de recién. Las dos piezas van juntas: si te olvidás el escalón,
 la respuesta arranca antes de tiempo; si te olvidás el corrimiento, queda desfasada una
 muestra.
@@ -347,14 +347,14 @@ escritos en el renglón; la lista dos, tres, uno es el orden en que se llaman. *
 mismos tres números leídos al revés**, y las dos lecturas son correctas: lo que hay que
 tener claro es cuál te están pidiendo.
 
-La que importa para esto es la de los nombres, porque la fórmula 3.7 pide $a_N$, o sea el
+La que importa para esto es la de los nombres, porque la fórmula 3.7 pide $a_N${voz: a sub ene mayúscula}, o sea el
 de subíndice más alto, que es $a_2$. Y **$a_2$ vale uno**, no dos.
 
 Del lado derecho, la misma regla: hay $x[n+2]$ y $x[n+1]$, los dos con coeficiente uno, y
 **no hay** término en $x[n]$. Entonces $b_0$ vale cero, $b_1$ vale uno y $b_2$ vale uno.
 
 Fijate que el sistema ya viene escrito con adelantos, que es como tiene que estar para que
-$a_N$ sea el correcto. Esa es la trampa de la que hablamos al principio.
+$a_N${voz: a sub ene mayúscula} sea el correcto. Esa es la trampa de la que hablamos al principio.
 
 **Paso uno.** La ecuación característica sale de los coeficientes de la izquierda. Arranco
 de la fórmula 3.3 escrita en largo para orden dos, que es el molde vacío:
@@ -373,8 +373,8 @@ mayor a menor con él. Es el mismo ida y vuelta de recién: lo que cambia es el 
 los escribís, nunca cuál es cuál.
 
 Las raíces son menos uno y menos dos, reales y distintas. Como son distintas, la forma que
-corresponde es la **fórmula 3.4**, la de raíces simples, desarrollada para $N$ igual a dos
-y con las constantes del andamio en lugar de las $C$:
+corresponde es la **fórmula 3.4**, la de raíces simples, desarrollada para $N${voz: ene mayúscula} igual a dos
+y con las constantes del andamio en lugar de las $C${voz: ce mayúscula}:
 
 $$y_{zi}[n] = D_1(-1)^n + D_2(-2)^n$${voz: i griega sub zeta i de ene, igual a de sub uno por menos uno a la ene, más de sub dos por menos dos a la ene}
 
@@ -384,14 +384,14 @@ Si el sistema hubiera tenido característica $z^2 + 4z + 4$, que es $(z+2)$ al c
 entonces sí.
 
 **Paso dos.** Como el orden es dos, son dos condiciones: la primera nula y la segunda uno
-sobre $a_N$, que acá es uno sobre uno, o sea uno. Evaluando la forma de arriba en cero y en
+sobre $a_N${voz: a sub ene mayúscula}, que acá es uno sobre uno, o sea uno. Evaluando la forma de arriba en cero y en
 uno:
 
 $$y_{zi}[0] = D_1 + D_2 = 0$${voz: i griega sub zeta i de cero, igual a de sub uno más de sub dos, igual a cero}
 $$y_{zi}[1] = -D_1 - 2D_2 = 1$${voz: i griega sub zeta i de uno, igual a menos de sub uno, menos dos por de sub dos, igual a uno}
 
-De la primera, $D_1$ es menos $D_2$. Reemplazando en la segunda queda $D_2$ menos dos
-$D_2$, o sea menos $D_2$, igual a uno. Entonces $D_2$ vale menos uno, y $D_1$ vale uno.
+De la primera, $D_1${voz: de mayúscula sub uno} es menos $D_2${voz: de mayúscula sub dos}. Reemplazando en la segunda queda $D_2${voz: de mayúscula sub dos} menos dos
+$D_2${voz: de mayúscula sub dos}, o sea menos $D_2${voz: de mayúscula sub dos}, igual a uno. Entonces $D_2${voz: de mayúscula sub dos} vale menos uno, y $D_1${voz: de mayúscula sub uno} vale uno.
 
 **Paso tres.** Corremos una muestra y recortamos con el escalón:
 
@@ -533,8 +533,8 @@ equivale a evaluar solo la de entrada cero. Pero el orden del libro es: armar la
 primero y recién ahí evaluar.
 
 Y repito la advertencia del andamio, porque es el error más silencioso del punto: **las
-constantes finales son las $C_m$, no las $D_m$.** Las $D_m$ eran auxiliares, servían
-únicamente para fabricar $h_f$, y se descartan. Si al final te quedaste con las $D$, está
+constantes finales son las $C_m${voz: ce mayúscula sub eme}, no las $D_m${voz: de mayúscula sub eme}.** Las $D_m${voz: de mayúscula sub eme} eran auxiliares, servían
+únicamente para fabricar $h_f$, y se descartan. Si al final te quedaste con las $D${voz: de mayúscula}, está
 mal.
 
 ## 5. Estabilidad
@@ -546,7 +546,7 @@ acotada. Es el criterio BIBO, igual que en continuo.
 
 ### El criterio con la respuesta al impulso
 
-Partiendo de la convolución y acotando la entrada por un número $M$, sale que la salida
+Partiendo de la convolución y acotando la entrada por un número $M${voz: eme mayúscula}, sale que la salida
 está acotada siempre que la respuesta al impulso sea **absolutamente sumable**. Es la
 **fórmula 3.10**:
 
@@ -595,8 +595,8 @@ pierde entero. Es el error más clásico del capítulo 5.
 Esto no está en esta sección —es del capítulo 6, que no entra— pero ayuda muchísimo a no
 mezclarlos, así que te lo doy.
 
-El puente entre las dos variables es $z = e^{sT}$, donde $T$ es el período de muestreo. Y
-el módulo de esa exponencial es $e$ elevado a la parte real de $s$ por $T$, que es menor
+El puente entre las dos variables es $z = e^{sT}${voz: zeta igual a e elevado a ese te mayúscula}, donde $T${voz: te mayúscula} es el período de muestreo. Y
+el módulo de esa exponencial es $e$ elevado a la parte real de $s$ por $T${voz: te mayúscula}, que es menor
 que uno exactamente cuando la parte real de $s$ es negativa.
 
 O sea: **el semiplano izquierdo se mapea en el interior del círculo unitario.** No son dos
@@ -682,7 +682,7 @@ sistema es **inestable**. Vas a ver que el resultado crece, y eso confirma la le
 **Paso dos, las constantes auxiliares.**
 
 Acá arranca el método que vimos antes. Reescribís la misma forma pero con constantes
-nuevas, $D_1$ y $D_2$, que son el andamio, y les imponés las condiciones de la fórmula 3.7.
+nuevas, $D_1${voz: de mayúscula sub uno} y $D_2${voz: de mayúscula sub dos}, que son el andamio, y les imponés las condiciones de la fórmula 3.7.
 El orden es dos y el coeficiente $a_2$ vale uno, así que las dos condiciones son: el valor
 en cero es cero, y el valor en uno es uno.
 
@@ -690,13 +690,13 @@ Evaluando en cero, el término que lleva $n$ se anula solo y queda:
 
 $$y_{zi}[0] = 0 = D_2 \Longrightarrow D_2 = 0$${voz: i griega sub zeta i de cero, igual a cero, igual a de sub dos, implica de sub dos igual a cero}
 
-Evaluando en uno, y ya sabiendo que $D_2$ es cero:
+Evaluando en uno, y ya sabiendo que $D_2${voz: de mayúscula sub dos} es cero:
 
 $$y_{zi}[1] = 1 = D_1(-2) \Longrightarrow D_1 = -\tfrac{1}{2}$${voz: i griega sub zeta i de uno, igual a uno, igual a de sub uno por menos dos, implica de sub uno igual a menos uno sobre dos}
 
 **Acá es donde más gente se pierde**, así que lo digo con todas las letras: ese menos un
 medio **no** es una constante de la respuesta real. Es andamio. Las constantes de verdad,
-$C_1$ y $C_2$, todavía no aparecieron y van a salir recién en el paso seis, de las
+$C_1${voz: ce mayúscula sub uno} y $C_2${voz: ce mayúscula sub dos}, todavía no aparecieron y van a salir recién en el paso seis, de las
 condiciones iniciales del enunciado.
 
 **Paso tres, la respuesta al impulso de la excitación.**
@@ -760,20 +760,20 @@ $$y[n] = C_1\,n(-2)^n + C_2(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
 Y ahora el truco que hace que esto funcione: las condiciones están en índices **negativos**,
 menos uno y menos dos. Para esos índices **la sumatoria está vacía**, porque arranca en
 cero y terminaría en un número menor que cero. O sea que vale cero y la parte de estado
-cero desaparece. Te quedan dos ecuaciones con solo $C_1$ y $C_2$.
+cero desaparece. Te quedan dos ecuaciones con solo $C_1${voz: ce mayúscula sub uno} y $C_2${voz: ce mayúscula sub dos}.
 
 En menos uno, $(-2)^{-1}$ vale menos un medio:
 
 $$y[-1] = 1 = C_1(-1)\left(-\tfrac{1}{2}\right) + C_2\left(-\tfrac{1}{2}\right) = \tfrac{C_1}{2} - \tfrac{C_2}{2}$${voz: i griega de menos uno, igual a uno, igual a ce sub uno por menos uno por menos uno sobre dos, más ce sub dos por menos uno sobre dos, igual a ce sub uno sobre dos, menos ce sub dos sobre dos}
 
-que es lo mismo que decir $C_1 - C_2 = 2$.
+que es lo mismo que decir $C_1 - C_2 = 2${voz: ce mayúscula sub uno, menos ce mayúscula sub dos, igual a dos}.
 
 En menos dos, $(-2)^{-2}$ vale un cuarto:
 
 $$y[-2] = -1 = C_1(-2)\left(\tfrac{1}{4}\right) + C_2\left(\tfrac{1}{4}\right) = -\tfrac{C_1}{2} + \tfrac{C_2}{4}$${voz: i griega de menos dos, igual a menos uno, igual a ce sub uno por menos dos por uno sobre cuatro, más ce sub dos por uno sobre cuatro, igual a menos ce sub uno sobre dos, más ce sub dos sobre cuatro}
 
-Sustituís $C_2 = C_1 - 2$ en la segunda, multiplicás todo por cuatro y te queda
-$-C_1 - 2 = -4$, o sea:
+Sustituís $C_2 = C_1 - 2${voz: ce mayúscula sub dos, igual a ce mayúscula sub uno menos dos} en la segunda, multiplicás todo por cuatro y te queda
+$-C_1 - 2 = -4${voz: menos ce mayúscula sub uno, menos dos, igual a menos cuatro}, o sea:
 
 $$C_1 = 2,\qquad C_2 = 0$${voz: ce sub uno igual a dos, ce sub dos igual a cero}
 
@@ -806,7 +806,7 @@ origen. Es la propiedad que define el estado cero, igual que en continuo.
 
 - Escribir que la parte real de $z$ tiene que ser negativa. Es **el** error del capítulo. Es el módulo menor que uno.
 - Descartar una raíz negativa como inestable. Una raíz de menos cero coma nueve es estable. Solo importa la magnitud.
-- Usar el $a_N$ de la convención equivocada. Pasá el sistema a la forma con adelantos primero.
+- Usar el $a_N${voz: a sub ene mayúscula} de la convención equivocada. Pasá el sistema a la forma con adelantos primero.
 - Confundir las constantes auxiliares con las finales. Las auxiliares son andamio y se tiran.
 - Confundir la respuesta al impulso de la excitación con la de la entrada. Falta el último paso.
 - Olvidar el corrimiento de la ecuación 5.34: van los dos índices en $n$ menos uno.
@@ -852,7 +852,7 @@ cada pregunta y resolvela en papel antes de seguir.
 5. Para $y[n+2] + y[n] = x[n+1]$, ¿qué tipo de raíces tiene, qué forma toma la respuesta de
    entrada cero, y es estable?
 6. En la ecuación 5.35, ¿por qué todas las condiciones valen cero menos la última, y por
-   qué la última vale uno sobre $a_N$?
+   qué la última vale uno sobre $a_N${voz: a sub ene mayúscula}?
 
 ### Las respuestas
 
@@ -886,7 +886,7 @@ Da quince, que es finito: absolutamente sumable, estable. Los dos caminos coinci
 $z^n$ se apague es que la magnitud de $z$ sea menor que uno. Lo que hace que $e^{st}$ se
 apague es que la parte real de $s$ sea negativa. Los dos lugares: el semiplano izquierdo
 del plano $s$, y el interior del círculo unitario del plano $z$. El puente entre los dos es
-$z = e^{sT}$, que manda uno al otro.
+$z = e^{sT}${voz: zeta igual a e elevado a ese te mayúscula}, que manda uno al otro.
 
 **Respuesta cinco.** La característica es $z^2 + 1 = 0$, así que $z = \pm j$. Es un par
 imaginario puro y conjugado, con magnitud uno y ángulo de noventa grados, o sea
@@ -903,6 +903,6 @@ sobre el eje imaginario.
 que hacen que $h_f[n] = y_{zi}[n-1]\,u[n-1]$ cumpla la ecuación con un impulso del lado
 derecho. El libro lo muestra evaluando en $n$ igual a cero: los términos que llevan
 $u[-1]$ se anulan, los primeros se anulan porque sus condiciones valen cero, y solo
-sobrevive $a_N \cdot y_{zi}[N-1]$. Para que eso dé uno, que es lo que vale el impulso en el
-origen, hace falta que $y_{zi}[N-1]$ valga uno sobre $a_N$. Ese uno sobre $a_N$ está
-justamente para cancelar el $a_N$ que quedó suelto.
+sobrevive $a_N \cdot y_{zi}[N-1]${voz: a sub ene mayúscula, por i griega sub zeta i de ene mayúscula menos uno}. Para que eso dé uno, que es lo que vale el impulso en el
+origen, hace falta que $y_{zi}[N-1]${voz: i griega sub zeta i de ene mayúscula menos uno} valga uno sobre $a_N${voz: a sub ene mayúscula}. Ese uno sobre $a_N${voz: a sub ene mayúscula} está
+justamente para cancelar el $a_N${voz: a sub ene mayúscula} que quedó suelto.

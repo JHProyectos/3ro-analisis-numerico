@@ -189,7 +189,7 @@ multiplicada por la transferencia evaluada en **su** frecuencia.
 
 ### Resultados de memoria
 
-La **cuadrada centrada**, la del ejemplo explicado aparte: el valor medio es dos $T_1$ sobre $T$, y los
+La **cuadrada centrada**, la del ejemplo explicado aparte: el valor medio es dos $T_1${voz: te mayúscula sub uno} sobre $T${voz: te mayúscula}, y los
 coeficientes van con un seno dividido el índice. Con período cuatro y semiancho uno, queda
 seno de $k\pi$ sobre dos, dividido $k\pi$.
 

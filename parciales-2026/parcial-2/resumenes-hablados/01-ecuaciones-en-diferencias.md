@@ -32,7 +32,7 @@ el tiempo.
 |---|---|
 | $n$ | el número de muestra, siempre entero |
 | $m$ | un índice auxiliar, que corre adentro de una sumatoria |
-| $N$ | el orden de la ecuación, o el largo de un pulso |
+| $N${voz: ene mayúscula} | el orden de la ecuación, o el largo de un pulso |
 | $x[n]$ | la entrada |
 | $y[n]$ | la salida |
 | $\delta[n]$ | el impulso unitario |
@@ -168,7 +168,7 @@ Comparala término por término con la forma general y leé los coeficientes.
 | $y[n-1]$ | $-(1+i)$ | $a_1$ |
 | $x[n]$ | $1$ | $b_0$ |
 
-O sea que la caja de ahorro es la fórmula 1.1 con $N$ igual a uno, $M$ igual a cero, y esos
+O sea que la caja de ahorro es la fórmula 1.1 con $N${voz: ene mayúscula} igual a uno, $M${voz: eme mayúscula} igual a cero, y esos
 tres números adentro. **La forma general no se usa: se copia con los números adentro.** Eso
 va a pasar todo el tiempo de acá en adelante, así que acostumbrate ahora.
 
@@ -473,11 +473,11 @@ Y verificalo siempre evaluando los dos bordes, que son dos cuentas de cinco segu
 la muestra cuatro, $u[4] - u[-1] = 1 - 0 = 1$, está adentro. En la muestra cinco,
 $u[5] - u[0] = 1 - 1 = 0$, está afuera.
 
-**Fórmula 1.11, el pulso de $N$ muestras.**
+**Fórmula 1.11, el pulso de $N${voz: ene mayúscula} muestras.**
 
 $$p[n] = u[n] - u[n-N]$${voz: pe de ene, igual a u de ene, menos u de ene menos ene mayúscula}
 
-Dura $N$ muestras, que van desde la cero hasta la $N-1$. Acá vuelve la advertencia del
+Dura $N${voz: ene mayúscula} muestras, que van desde la cero hasta la $N-1${voz: ene mayúscula menos uno}. Acá vuelve la advertencia del
 principio: la ene minúscula es la muestra que estás mirando y la ene mayúscula es el largo
 del pulso, y las dos suenan igual. En esta fórmula la mayúscula aparece una sola vez,
 adentro del segundo escalón, y es el número que tenés que elegir bien.
@@ -542,10 +542,10 @@ $$u[4] - u[0] = 1 - 1 = 0$${voz: u de cuatro, menos u de cero, igual a uno menos
 Da cero. La muestra cuatro quedó afuera, así que ese pulso termina en la tres. Dos cuentas
 de cinco segundos y te diste cuenta antes de entregar.
 
-Y de ahí sale la regla, ahora entendida y no memorizada: en $u[n] - u[n-N]$, el segundo
-escalón se prende recién cuando $n - N$ vale cero, o sea en la muestra $N$. Esa es la
-primera muestra que se cancela. Así que el pulso va de cero a $N-1$, que son $N$ muestras.
-Con $N$ igual a cinco: cero, uno, dos, tres y cuatro.
+Y de ahí sale la regla, ahora entendida y no memorizada: en $u[n] - u[n-N]${voz: u de ene, menos u de ene menos ene mayúscula}, el segundo
+escalón se prende recién cuando $n - N${voz: ene menos ene mayúscula} vale cero, o sea en la muestra $N${voz: ene mayúscula}. Esa es la
+primera muestra que se cancela. Así que el pulso va de cero a $N-1${voz: ene mayúscula menos uno}, que son $N${voz: ene mayúscula} muestras.
+Con $N${voz: ene mayúscula} igual a cinco: cero, uno, dos, tres y cuatro.
 
 ## 6. Los errores que más se cobran
 

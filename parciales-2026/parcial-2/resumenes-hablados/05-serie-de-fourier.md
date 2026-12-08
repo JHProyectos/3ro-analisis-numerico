@@ -57,7 +57,7 @@ La **cosenoidal**, que es la ecuación 7.11 del libro, la que marcó el profesor
 
 $$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \phi_k)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a mayúscula sub ka por coseno de ka omega sub cero te más fi sub ka»}
 
-con el puente que la conecta con la exponencial, que es de dónde salen esos $A_k$ y $\phi_k$:
+con el puente que la conecta con la exponencial, que es de dónde salen esos $A_k${voz: a mayúscula sub ka} y $\phi_k$:
 
 $$a_k = A_k\,e^{j\phi_k}$${voz: a sub ka, igual a a mayúscula sub ka por e elevado a jota fi sub ka}
 
@@ -83,7 +83,7 @@ el error número uno del tema. Van todas juntas de una vez:
 | El símbolo… | es… | y vive en… |
 |---|---|---|
 | $a_k$ | el coeficiente complejo, con parte real e imaginaria | la forma exponencial |
-| $A_k$ | su **magnitud**, o sea la amplitud de esa armónica | la 7.11 |
+| $A_k${voz: a mayúscula sub ka} | su **magnitud**, o sea la amplitud de esa armónica | la 7.11 |
 | $\phi_k$ | su **ángulo**, o sea la fase de esa armónica | la 7.11 |
 | $b_k$ | el coeficiente que multiplica al **coseno**, real | la 7.16 |
 | $c_k$ | el coeficiente que multiplica al **seno**, real | la 7.16 |
@@ -91,10 +91,10 @@ el error número uno del tema. Van todas juntas de una vez:
 
 Dos observaciones que valen por todo el apunte. Primero: $a_k$ es **uno solo y es
 complejo**, mientras que $b_k$ y $c_k$ son **dos y son reales**. Es la misma información
-contada de dos maneras: un complejo o dos reales. Segundo: $A_k$ y $\phi_k$ **no son
+contada de dos maneras: un complejo o dos reales. Segundo: $A_k${voz: a mayúscula sub ka} y $\phi_k$ **no son
 coeficientes nuevos**, son el mismo $a_k$ escrito en polar en lugar de en binómica.
 
-**Y una advertencia sobre esta grabación.** El $a_k$ minúscula y el $A_k$ mayúscula se
+**Y una advertencia sobre esta grabación.** El $a_k$ minúscula y el $A_k${voz: a mayúscula sub ka} mayúscula se
 pronuncian exactamente igual, "a sub ka", así que escuchando no los vas a poder distinguir.
 Guiate por el contexto: si estoy hablando de la forma exponencial o de un número complejo,
 es la minúscula; si estoy hablando de amplitudes de la 7.11, es la mayúscula. Y cuando
@@ -180,7 +180,7 @@ el par se junta en un coseno y queda:
 
 $$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a mayúscula sub ka por coseno de ka omega sub cero te más fi sub ka»}
 
-Donde $A_k$ es la magnitud del coeficiente, o sea la **amplitud** de esa armónica, y
+Donde $A_k${voz: a mayúscula sub ka} es la magnitud del coeficiente, o sea la **amplitud** de esa armónica, y
 $\phi_k$ es su ángulo, o sea la **fase**.
 
 ### Cómo se escribe "hasta el quinto armónico"
@@ -198,7 +198,7 @@ $$x(t) \approx a_0 + 2A_1\cos(\omega_0 t + \phi_1) + 2A_2\cos(2\omega_0 t + \phi
 
 Mirá qué cambia de un término al otro, porque es lo único que hay que entender: **cambia el
 subíndice y cambia el número que multiplica a $\omega_0$, y son el mismo número.** El
-término de la tercera armónica lleva $A_3$, lleva $\phi_3$ y lleva un tres adentro del
+término de la tercera armónica lleva $A_3${voz: a mayúscula sub tres}, lleva $\phi_3$ y lleva un tres adentro del
 coseno. Nada más.
 
 Tres detalles que se pierden puntos por no cuidar:
@@ -213,7 +213,7 @@ Tres detalles que se pierden puntos por no cuidar:
 
 O sea que la fórmula 5.3 tampoco se "usa": se **abre y se copia tantas veces como armónicas
 te pidan**, poniéndole a cada copia su número. Toda la cuenta real está en conseguir los
-$A_k$ y los $\phi_k$, que salen del $a_k$ por el puente de la 5.3.
+$A_k${voz: a mayúscula sub ka} y los $\phi_k$, que salen del $a_k$ por el puente de la 5.3.
 
 ### El atajo que vale oro en el parcial
 
@@ -263,8 +263,8 @@ signos opuestos, y una serie que lo resta y otra que lo suma.
 
 | Por este camino… | el coeficiente de seno sale… | y la serie lo… |
 |---|---|---|
-| vía la fase, Ecuaciones 7.12 y 7.13 | $c_k = 2\operatorname{Im}\{a_k\}$ | **resta** |
-| vía las integrales, Ecuación 7.14 | $c_k = \frac{2}{T}\int_0^T x\sin(k\omega_0 t)\,dt$ | **suma** |
+| vía la fase, Ecuaciones 7.12 y 7.13 | $c_k = 2\operatorname{Im}\{a_k\}${voz: ce sub ka, igual a dos por la parte imaginaria de a sub ka} | **resta** |
+| vía las integrales, Ecuación 7.14 | $c_k = \frac{2}{T}\int_0^T x\sin(k\omega_0 t)\,dt${voz: ce sub ka, igual a dos sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis por seno de ka omega sub cero te, de te»} | **suma** |
 
 Con las dos escritas se ve de dónde viene el lío: la primera arrastra el menos que la parte
 imaginaria ya trae adentro, y la segunda no, porque integra el seno pelado.

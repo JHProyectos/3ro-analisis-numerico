@@ -20,19 +20,19 @@ Ah, y tiene una errata. Así que conviene **rehacerlo a mano** en vez de copiarl
 
 ## El enunciado
 
-Una señal cuadrada de período $T$. Vale uno en una ventana centrada en el origen, de ancho
-$2T_1$, y vale cero en el resto del período.
+Una señal cuadrada de período $T${voz: te mayúscula}. Vale uno en una ventana centrada en el origen, de ancho
+$2T_1${voz: dos te mayúscula sub uno}, y vale cero en el resto del período.
 
 Te piden tres cosas: los coeficientes en general, los coeficientes con período cuatro y
 semiancho uno, y la expresión de la señal escrita en cosenos.
 
 ### El truco de arranque, que vale el ejercicio entero
 
-El período lo podés tomar de cero a $T$, o de menos $T$ sobre dos a más $T$ sobre dos. Las
+El período lo podés tomar de cero a $T${voz: te mayúscula}, o de menos $T${voz: te mayúscula} sobre dos a más $T${voz: te mayúscula} sobre dos. Las
 dos opciones son válidas.
 
 **Tomalo centrado.** Así el pulso queda simétrico respecto del origen, y los límites de
-integración salen de menos $T_1$ a más $T_1$.
+integración salen de menos $T_1${voz: te mayúscula sub uno} a más $T_1${voz: te mayúscula sub uno}.
 
 ¿Por qué importa tanto? Porque **eso es lo que hace que los coeficientes salgan reales**.
 Si tomás el período empezando en cero, el pulso te queda descentrado, y te van a aparecer
@@ -71,10 +71,10 @@ $$\int e^{-jk\omega_0 t}\,dt = \frac{e^{-jk\omega_0 t}}{-jk\omega_0}$${voz: inte
 
 Escuchá esto porque si estudiás copiando el renglón del libro vas a arrastrar el error.
 
-En ese paso intermedio, el libro imprime en el denominador $k\omega_0 T$. Y tiene **dos
-errores en un solo renglón**: le **falta la $j$** y le **sobra una $T$**.
+En ese paso intermedio, el libro imprime en el denominador $k\omega_0 T${voz: ka omega sub cero te mayúscula}. Y tiene **dos
+errores en un solo renglón**: le **falta la $j$** y le **sobra una $T${voz: te mayúscula}**.
 
-La $T$ sobra porque ya está afuera, en el uno sobre $T$. Si estuviera también adentro
+La $T${voz: te mayúscula} sobra porque ya está afuera, en el uno sobre $T${voz: te mayúscula}. Si estuviera también adentro
 aparecería dos veces.
 
 Lo tranquilizador es que **el renglón siguiente ya lo escribe bien**. O sea que es un error
@@ -83,8 +83,8 @@ que alguien copió el denominador del resultado final hacia el paso intermedio s
 
 ### Paso tres, evaluar los límites
 
-Arriba menos abajo. Al evaluar en más $T_1$ queda la exponencial con exponente negativo. Al
-evaluar en menos $T_1$, los dos signos menos se cancelan y queda con exponente positivo.
+Arriba menos abajo. Al evaluar en más $T_1${voz: te mayúscula sub uno} queda la exponencial con exponente negativo. Al
+evaluar en menos $T_1${voz: te mayúscula sub uno}, los dos signos menos se cancelan y queda con exponente positivo.
 
 $$a_k = -\frac{1}{T}\left(\frac{e^{-jk\omega_0 T_1} - e^{jk\omega_0 T_1}}{jk\omega_0}\right)$${voz: a sub ka, igual a menos uno sobre te mayúscula, por «e elevado a menos jota ka omega sub cero te sub uno, menos e elevado a jota ka omega sub cero te sub uno, todo sobre jota ka omega sub cero»}
 
@@ -126,7 +126,7 @@ Dicho al revés, que es como se usa: **si en un ejercicio de este tipo te queda 
 suelta en el resultado, tenés un error de cuenta.** Volvé sobre los pasos. Es el control
 más barato que existe.
 
-Y fijate de dónde salió la $T$ del denominador final: **del uno sobre $T$ de afuera**, no
+Y fijate de dónde salió la $T${voz: te mayúscula} del denominador final: **del uno sobre $T${voz: te mayúscula} de afuera**, no
 de la integración. Esa es justo la pista que delata la errata del paso dos.
 
 ### La forma elegante, con la sinc
@@ -134,7 +134,7 @@ de la integración. Esa es justo la pista que delata la errata del paso dos.
 La fórmula que sacamos **no sirve para $k$ igual a cero**: te da cero sobre cero. Por eso
 hubo que calcular ese caso aparte.
 
-Pero si multiplicás y dividís por $T_1$, pasa algo lindo:
+Pero si multiplicás y dividís por $T_1${voz: te mayúscula sub uno}, pasa algo lindo:
 
 $$a_k = \frac{2T_1}{T}\cdot\frac{\sin(k\omega_0 T_1)}{k\omega_0 T_1}$${voz: a sub ka, igual a dos te sub uno sobre te mayúscula, por seno de ka omega sub cero te sub uno, sobre ka omega sub cero te sub uno}
 
@@ -258,7 +258,7 @@ cuesta nada.
 
 **El caso cero va aparte**, o usás la forma con sinc, que cubre los dos de una.
 
-**El renglón de la primitiva del libro está mal**: le falta la $j$ y le sobra una $T$. Todo
+**El renglón de la primitiva del libro está mal**: le falta la $j$ y le sobra una $T${voz: te mayúscula}. Todo
 el resto está bien.
 
 Y **verificá siempre** evaluando la serie en un punto donde conozcas el valor de la señal.

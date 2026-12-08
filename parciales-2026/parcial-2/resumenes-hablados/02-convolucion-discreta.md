@@ -198,7 +198,7 @@ Fijate en algo que te va a servir siempre: en cada término, **los dos índices 
 Cero más uno da uno, uno más cero da uno. Eso pasa porque $m$ más $n - m$ da $n$. Es un
 chequeo rapidísimo para ver si escribiste bien un término.
 
-**Y por qué la $y$ lleva el subíndice $zs$.** Porque todo esto supone que la caja estaba
+**Y por qué la $y$ lleva el subíndice $zs${voz: zeta ese}.** Porque todo esto supone que la caja estaba
 en reposo antes del primer golpe, sin ningún eco viejo sonando. Esa es la respuesta de
 estado cero, en inglés *zero state*. Si la caja ya venía con algo adentro, las
 condiciones iniciales, eso se suma aparte, y es el punto 3.
@@ -753,7 +753,7 @@ fórmula 2.6 con una amplitud de cada lado.
 
 $$A\,\delta[n-k] \;*\; B\,\delta[n-l] \;=\; AB\,\delta[n-(k+l)]$${voz: a mayúscula por delta de ene menos ka, convolucionado con be mayúscula por delta de ene menos ele, igual a a mayúscula por be mayúscula, por delta de ene menos «ka más ele»}
 
-Acá entran dos letras nuevas: $A$ y $B$ son las amplitudes, los números que multiplican a
+Acá entran dos letras nuevas: $A${voz: a mayúscula} y $B${voz: be mayúscula} son las amplitudes, los números que multiplican a
 cada delta, y $l$ es el corrimiento de la segunda, igual que $k$ era el de la primera.
 
 Que en castellano es: **las amplitudes se multiplican y las posiciones se suman.** Y las
@@ -814,8 +814,8 @@ un agujero en el medio. Eso es perfectamente normal y no es un error; simplement
 par de deltas sumaba uno.
 
 **Y ahora, volver a escribirlo como deltas.** Acá reaparece el mismo cambio de signo del
-paso uno, así que no lo hagas de memoria. Una muestra de amplitud $A$ parada en el índice
-$k$ se escribe $A\,\delta[n-k]$: el índice entra **restando**. Entonces el de menos tres se
+paso uno, así que no lo hagas de memoria. Una muestra de amplitud $A${voz: a mayúscula} parada en el índice
+$k$ se escribe $A\,\delta[n-k]${voz: a mayúscula por delta de ene menos ka}: el índice entra **restando**. Entonces el de menos tres se
 escribe con un más tres adentro.
 
 | La muestra en el índice… | se escribe… |

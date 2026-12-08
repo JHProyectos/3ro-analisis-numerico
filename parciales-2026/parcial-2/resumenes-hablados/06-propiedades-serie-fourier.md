@@ -50,13 +50,13 @@ lo que sigue:
 
 | La letra… | es… | y en el Ejemplo 7.6 vale… |
 |---|---|---|
-| $T$ | el **período** de la señal | cuatro |
-| $T_1$ | el **semiancho** del pulso, del centro a un borde | uno |
-| $\omega_0$ | la frecuencia fundamental, dos pi sobre $T$ | pi sobre dos |
+| $T${voz: te mayúscula} | el **período** de la señal | cuatro |
+| $T_1${voz: te mayúscula sub uno} | el **semiancho** del pulso, del centro a un borde | uno |
+| $\omega_0$ | la frecuencia fundamental, dos pi sobre $T${voz: te mayúscula} | pi sobre dos |
 | $k$ | el número de armónica | el que te pidan |
 
-Ojo con $T_1$, que es el que más se confunde: **no es el ancho del pulso, es la mitad.** El
-pulso del Ejemplo 7.6 mide dos de ancho, y $T_1$ vale uno. Si metés el ancho entero, todo
+Ojo con $T_1${voz: te mayúscula sub uno}, que es el que más se confunde: **no es el ancho del pulso, es la mitad.** El
+pulso del Ejemplo 7.6 mide dos de ancho, y $T_1${voz: te mayúscula sub uno} vale uno. Si metés el ancho entero, todo
 el ejercicio sale mal desde el primer renglón.
 
 ### La fórmula 6.1 copiada con los números adentro
@@ -76,7 +76,7 @@ Primero el denominador de afuera:
 
 $$k\omega_0 T = k\cdot\frac{\pi}{2}\cdot 4 = 2k\pi$${voz: ka omega sub cero te mayúscula, igual a ka por pi sobre dos por cuatro, igual a dos ka pi}
 
-Y ahora el argumento del seno, que lleva $T_1$ y **no** lleva $T$:
+Y ahora el argumento del seno, que lleva $T_1${voz: te mayúscula sub uno} y **no** lleva $T${voz: te mayúscula}:
 
 $$k\omega_0 T_1 = k\cdot\frac{\pi}{2}\cdot 1 = \frac{k\pi}{2}$${voz: ka omega sub cero te sub uno, igual a ka por pi sobre dos por uno, igual a ka pi sobre dos}
 
@@ -128,7 +128,7 @@ cualquier ejercicio razonable.
 
 | La propiedad… | se aplica a la señal… | y a los coeficientes… |
 |---|---|---|
-| **linealidad** | una combinación $A$ por $x$ más $B$ por $y$ | los combina igual, $A$ por $a_k$ más $B$ por $b_k$ |
+| **linealidad** | una combinación $A${voz: a mayúscula} por $x$ más $B${voz: be mayúscula} por $y$ | los combina igual, $A${voz: a mayúscula} por $a_k$ más $B${voz: be mayúscula} por $b_k$ |
 | **desplazamiento en el tiempo** | $x(t-t_0)$ | los multiplica por una exponencial de fase |
 | **inversión en el tiempo** | $x(-t)$ | les da vuelta el índice, espeja el espectro |
 | **diferenciación** | la derivada de $x$ | los multiplica por $jk\omega_0$ |
@@ -292,10 +292,10 @@ una flecha, porque los dos lados son el mismo número:
 
 $$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$${voz: uno sobre te mayúscula, por integral sobre un período de «equis al cuadrado de te, de te», igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a mayúscula sub ka al cuadrado»}
 
-donde $A_k$ es la magnitud del coeficiente $k$, y la señal se toma real.
+donde $A_k${voz: a mayúscula sub ka} es la magnitud del coeficiente $k$, y la señal se toma real.
 
 **Una advertencia para el que escucha**, la misma del apunte 5: la $a$ minúscula con
-subíndice y la $A$ mayúscula con subíndice **se pronuncian exactamente igual**, las dos
+subíndice y la $A${voz: a mayúscula} mayúscula con subíndice **se pronuncian exactamente igual**, las dos
 "a sub ka". De oído no las vas a poder separar. Distinguilas por lo que se está haciendo:
 la minúscula es el coeficiente completo, que puede ser **complejo**; la mayúscula es
 **su magnitud**, que siempre es un número real y nunca negativo. En esta fórmula, todo lo
@@ -875,7 +875,7 @@ de cada pregunta y resolvela en papel antes de seguir.
 
 1. Si $x(t)$ tiene coeficientes $a_k$, ¿qué coeficientes tienen: primero, $x(t-2)$;
    segundo, $x(-t)$; tercero, $3x(t) + 1$; y cuarto, la derivada de $x$?
-2. Usando el Ejemplo 7.6, con período cuatro y $T_1$ igual a uno, hallá los coeficientes
+2. Usando el Ejemplo 7.6, con período cuatro y $T_1${voz: te mayúscula sub uno} igual a uno, hallá los coeficientes
    del pulso que vale uno entre $t$ igual a uno y $t$ igual a tres.
 3. Verificá Parseval para la onda cuadrada impar que vale más uno y menos uno.
 4. Dibujá el espectro de magnitud y de fase, de $k$ igual a menos tres hasta tres, del pulso

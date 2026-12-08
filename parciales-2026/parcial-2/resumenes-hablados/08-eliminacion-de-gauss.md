@@ -35,7 +35,7 @@ están numeradas en el mismo orden en que aparecen.
 ## 1. El problema, y la única idea que hay que entender
 
 Tenés un sistema de ecuaciones lineales. Tres ecuaciones, tres incógnitas, por decir algo.
-El libro lo escribe como **A por equis igual a be**, donde la $A$ grande es la matriz con
+El libro lo escribe como **A por equis igual a be**, donde la $A${voz: a mayúscula} grande es la matriz con
 todos los coeficientes, la equis es el vector de incógnitas y la be es el vector de
 términos independientes.
 

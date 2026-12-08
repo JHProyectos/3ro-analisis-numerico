@@ -50,9 +50,9 @@ $$\text{valor propio} = H(j\omega_0)$${voz: valor propio, igual a hache de jota 
 
 | El símbolo… | es… | y depende de… |
 |---|---|---|
-| $H(s)$ | la función de transferencia, la de siempre | la variable $s$, que es libre |
-| $H(j\omega_0)$ | el **valor propio**: la misma $H$ evaluada en la frecuencia de la entrada | un número fijo, el de la entrada |
-| $\lvert H \rvert$ y $\angle H$ | la magnitud y el ángulo de ese número | nada más, ya son dos números reales |
+| $H(s)${voz: hache mayúscula de ese} | la función de transferencia, la de siempre | la variable $s$, que es libre |
+| $H(j\omega_0)${voz: hache mayúscula de jota omega sub cero} | el **valor propio**: la misma $H${voz: hache mayúscula} evaluada en la frecuencia de la entrada | un número fijo, el de la entrada |
+| $\lvert H \rvert${voz: la magnitud de hache mayúscula} y $\angle H${voz: el ángulo de hache mayúscula} | la magnitud y el ángulo de ese número | nada más, ya son dos números reales |
 
 O sea que no son tres objetos distintos: son **el mismo objeto en tres grados de
 concreción**. Primero una función, después un número complejo, después ese número partido
@@ -61,7 +61,7 @@ en dos reales. Todo el ejercicio es bajar por esa escalera.
 ### El vocabulario, que viene del álgebra lineal
 
 Si cursaste álgebra, esto ya lo viste con otro nombre. Un autovector de una matriz es el
-vector que la matriz no rota, solo estira o encoge: $A\mathbf{v} = \lambda\mathbf{v}$.
+vector que la matriz no rota, solo estira o encoge: $A\mathbf{v} = \lambda\mathbf{v}${voz: a mayúscula por uve, igual a lambda por uve}.
 
 Acá es exactamente lo mismo. El sistema hace de matriz, la exponencial compleja hace de
 autovector, y el valor propio hace de autovalor. Por eso la ecuación tiene esa forma.
@@ -69,9 +69,9 @@ autovector, y el valor propio hace de autovalor. Por eso la ecuación tiene esa 
 | El término… | significa… | y lo viste en… |
 |---|---|---|
 | función propia | la señal que atraviesa el sistema sin cambiar de forma | álgebra, como autovector |
-| valor propio | el número complejo que la multiplica | es la $H(s)$ del Parcial 1 |
-| función de transferencia | $H(s)$, la transformada de la respuesta al impulso | el capítulo 4 |
-| respuesta en frecuencia | la misma $H$, mirada como función de la frecuencia | lo mismo, sobre el eje imaginario |
+| valor propio | el número complejo que la multiplica | es la $H(s)${voz: hache mayúscula de ese} del Parcial 1 |
+| función de transferencia | $H(s)${voz: hache mayúscula de ese}, la transformada de la respuesta al impulso | el capítulo 4 |
+| respuesta en frecuencia | la misma $H${voz: hache mayúscula}, mirada como función de la frecuencia | lo mismo, sobre el eje imaginario |
 
 ### Por qué la exponencial compleja y no el seno
 
@@ -139,7 +139,7 @@ piden esto, algo está mal en el enunciado.
 ### Camino A, desde la respuesta al impulso
 
 Si te dan $h(t)$, podés integrar directamente. Pero el libro recomienda otra cosa, y
-hacele caso: **transformá primero con Laplace y evaluá después**. O sea, sacás $H(s)$ y
+hacele caso: **transformá primero con Laplace y evaluá después**. O sea, sacás $H(s)${voz: hache mayúscula de ese} y
 recién ahí ponés $s = j\omega_0$.
 
 Es más corto que arrastrar la frecuencia adentro de la integral. En el Ejemplo 7.1 el libro
@@ -149,7 +149,7 @@ hace los dos y el segundo le sale en tres renglones menos.
 
 Este es el más rápido cuando te dan la ecuación, y es el del Ejemplo 7.5.
 
-Suponés que la salida es $H(s)$ por $e^{st}$, derivás, y notás que cada derivada agrega una
+Suponés que la salida es $H(s)${voz: hache mayúscula de ese} por $e^{st}$, derivás, y notás que cada derivada agrega una
 potencia de $s$. Es la **fórmula 4.3**:
 
 $$y(t) = H(s)e^{st}, \qquad \frac{dy}{dt} = H(s)\,s\,e^{st}, \qquad \frac{d^2y}{dt^2} = H(s)\,s^2 e^{st}$${voz: i griega de te, igual a hache de ese por e elevado a ese te, la derivada de i griega respecto de te, igual a hache de ese por ese por e elevado a ese te, y la derivada segunda de i griega respecto de te, igual a hache de ese por ese al cuadrado por e elevado a ese te}
@@ -213,7 +213,7 @@ suma, y la frecuencia no se toca.**
 
 | Esta pieza del resultado… | sale de… | y se arma… |
 |---|---|---|
-| la amplitud $A$ por la magnitud | la entrada y el valor propio | **multiplicando** |
+| la amplitud $A${voz: a mayúscula} por la magnitud | la entrada y el valor propio | **multiplicando** |
 | la frecuencia $\omega_0$ | la entrada sola | **copiándola igual** |
 | la fase $\varphi$ más el ángulo | la entrada y el valor propio | **sumando** |
 
@@ -277,7 +277,7 @@ Y la respuesta permanente se calcula armónica por armónica. Es la **fórmula 4
 $$y(t) = \sum_{k=-\infty}^{\infty} a_k\,H(jk\omega_0)\,e^{jk\omega_0 t}$${voz: i griega de te, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por hache de jota ka omega sub cero, por e elevado a jota ka omega sub cero te»}
 
 **Comparalas renglón contra renglón**, porque la diferencia es una sola cosa. La 4.7 y la
-4.8 son idénticas salvo que en la salida apareció un factor $H$ metido adentro de la suma.
+4.8 son idénticas salvo que en la salida apareció un factor $H${voz: hache mayúscula} metido adentro de la suma.
 No cambió el coeficiente $a_k$, no cambió la exponencial, no cambió la frecuencia: **se
 agregó un multiplicador, y uno distinto por cada $k$.** Eso es aplicar la fórmula 4.1
 término a término, que se puede hacer porque el sistema es lineal.
@@ -292,7 +292,7 @@ valores propios.
 
 Un detalle que se olvida siempre: **el término constante de la señal también atraviesa el
 sistema.** Una constante es la armónica de frecuencia cero, así que queda multiplicada por
-$H(0)$. No pasa gratis a menos que $H(0)$ valga uno.
+$H(0)${voz: hache mayúscula de cero}. No pasa gratis a menos que $H(0)${voz: hache mayúscula de cero} valga uno.
 
 ### Leer los coeficientes a ojo
 
@@ -441,7 +441,7 @@ cada pregunta y resolvela en papel antes de seguir.
 3. El sistema es $\frac{dy}{dt} + 5y = 10x$, con entrada
    $x(t) = 4\cos\left(5t - \frac{\pi}{6}\right)$. Hallá la respuesta permanente.
 4. ¿Por qué el seno no es función propia y la exponencial compleja sí?
-5. Un sistema tiene $H(j\omega) = \frac{1}{1 + j\omega}$ y la entrada es
+5. Un sistema tiene $H(j\omega) = \frac{1}{1 + j\omega}${voz: hache mayúscula de jota omega, igual a uno sobre uno más jota omega} y la entrada es
    $x(t) = 2 + \cos(t)$. ¿Cuánto vale la salida permanente? Ojo con el término constante.
 6. ¿Qué hipótesis sobre el sistema hace falta para que exista la respuesta permanente, y en
    qué parte de la deducción de la ecuación 7.1 se usa?
@@ -453,8 +453,8 @@ multiplicada por una constante compleja: no cambia de forma ni de frecuencia, so
 amplitud y de fase. El valor propio es esa constante: la función de transferencia evaluada
 en $s = j\omega_0$, la frecuencia de la entrada. Son las ecuaciones 7.2 y 7.3.
 
-**Respuesta dos.** La transferencia es $H(s) = \frac{3}{s+4}$, así que en la frecuencia
-tres queda $H(j3) = \frac{3}{4 + j3}$.
+**Respuesta dos.** La transferencia es $H(s) = \frac{3}{s+4}${voz: hache mayúscula de ese, igual a tres sobre ese más cuatro}, así que en la frecuencia
+tres queda $H(j3) = \frac{3}{4 + j3}${voz: hache mayúscula de jota tres, igual a tres sobre cuatro más jota tres}.
 
 La magnitud es tres sobre la raíz de dieciséis más nueve, o sea tres quintos:
 
@@ -464,12 +464,12 @@ $$\angle H(j3) = -\arctan\left(\frac{3}{4}\right) \approx -0.6435\ \text{rad}$${
 
 $$y(t) = 0.6\cos\left(3t - 0.6435\right)$${voz: i griega de te, igual a cero coma seis por coseno de «tres te menos cero coma seis cuatro tres cinco»}
 
-Chequeo: en continua, $H(0)$ vale tres cuartos, y en la frecuencia tres bajó a 0.6. Un
+Chequeo: en continua, $H(0)${voz: hache mayúscula de cero} vale tres cuartos, y en la frecuencia tres bajó a 0.6. Un
 pasabajos atenúa más cuanto más alta es la frecuencia, así que tiene sentido. Y el tres,
 cuatro, cinco es el triángulo pitagórico: por eso da redondo.
 
-**Respuesta tres.** Reemplazando cada derivada por $s$, queda $H(s)(s + 5) = 10$, o sea
-$H(s) = \frac{10}{s+5}$. En la frecuencia cinco:
+**Respuesta tres.** Reemplazando cada derivada por $s$, queda $H(s)(s + 5) = 10${voz: hache mayúscula de ese, por ese más cinco, igual a diez}, o sea
+$H(s) = \frac{10}{s+5}${voz: hache mayúscula de ese, igual a diez sobre ese más cinco}. En la frecuencia cinco:
 
 $$H(j5) = \frac{10}{5 + j5}$${voz: hache de jota cinco, igual a diez sobre «cinco más jota cinco»}
 
@@ -496,11 +496,11 @@ mezclado con el coseno.
 
 **Respuesta cinco.** Son dos armónicas, y cada una lleva su propio valor propio.
 
-El término constante es la frecuencia cero: $H(j0) = 1$, así que el dos pasa tal cual. Este
+El término constante es la frecuencia cero: $H(j0) = 1${voz: hache mayúscula de jota cero, igual a uno}, así que el dos pasa tal cual. Este
 es el que se suele olvidar: la constante también atraviesa el sistema, multiplicada por
-$H(0)$.
+$H(0)${voz: hache mayúscula de cero}.
 
-El coseno tiene frecuencia uno: $H(j1) = \frac{1}{1 + j}$, con magnitud uno sobre raíz de
+El coseno tiene frecuencia uno: $H(j1) = \frac{1}{1 + j}${voz: hache mayúscula de jota uno, igual a uno sobre uno más jota}, con magnitud uno sobre raíz de
 dos y ángulo menos pi cuartos. Entonces:
 
 $$y(t) = 2 + \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$${voz: i griega de te, igual a dos, más uno sobre raíz de dos, por coseno de «te menos pi sobre cuatro»}
