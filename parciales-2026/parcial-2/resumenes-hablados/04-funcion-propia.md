@@ -13,6 +13,12 @@ transferencia es la misma. Lo único nuevo es dónde la evaluás y cómo leés e
 
 Son cuatro ideas y la última es una receta de un renglón.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 4.1, fórmula 4.2, y así, donde el cuatro es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante: la ecuación
+7.1, la ecuación 7.3. Entonces alcanza con la palabra para saber de cuál se habla, y vos
+podés pedirme "explicame la fórmula 4.5" sin ambigüedad.
+
 ## 1. La idea central
 
 Empecemos con una imagen.
@@ -28,6 +34,29 @@ frecuencia no cambia. Nunca. Eso es ser **función propia**.
 Y ese número por el que queda multiplicada es el **valor propio**. Es un número complejo, o
 sea que tiene magnitud y fase, y eso es todo lo que el sistema le puede hacer a la señal:
 cambiarle el tamaño y correrla en el tiempo.
+
+**Fórmula 4.1, la relación de función propia.** Es lo que dicen las ecuaciones 7.2 y 7.3
+del libro, y conviene tenerla escrita porque todo el apunte vive de ella:
+
+$$x(t) = e^{j\omega_0 t} \ \Longrightarrow\ y(t) = H(j\omega_0)\,e^{j\omega_0 t}$$
+
+Leela despacio, porque es rara la primera vez. A la izquierda y a la derecha está **la
+misma exponencial**, con la misma $\omega_0$ adentro. Lo único que se agregó es un factor
+adelante. Ese factor es el valor propio:
+
+$$\text{valor propio} = H(j\omega_0)$$
+
+**Tres símbolos que se confunden entre sí**, y vale la pena separarlos ahora:
+
+| El símbolo… | es… | y depende de… |
+|---|---|---|
+| $H(s)$ | la función de transferencia, la de siempre | la variable $s$, que es libre |
+| $H(j\omega_0)$ | el **valor propio**: la misma $H$ evaluada en la frecuencia de la entrada | un número fijo, el de la entrada |
+| $\lvert H \rvert$ y $\angle H$ | la magnitud y el ángulo de ese número | nada más, ya son dos números reales |
+
+O sea que no son tres objetos distintos: son **el mismo objeto en tres grados de
+concreción**. Primero una función, después un número complejo, después ese número partido
+en dos reales. Todo el ejercicio es bajar por esa escalera.
 
 ### El vocabulario, que viene del álgebra lineal
 
@@ -70,13 +99,25 @@ sea que a la larga solo queda el estado cero.
 
 Y de ese estado cero, planteado como convolución, el libro separa dos pedazos: uno que se
 queda y otro que se desvanece porque la respuesta al impulso es absolutamente integrable.
-Lo que sobrevive es la **respuesta permanente**:
+Lo que sobrevive es la **respuesta permanente**, que es la **fórmula 4.2** y es la ecuación
+7.1 del libro:
 
 $$y_p(t) = e^{j\omega_0 t}\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau$$
 
 Mirá bien la forma de esa expresión, porque ahí está todo el punto. **Esa integral no
 depende de $t$.** Es un número complejo que depende solamente de la frecuencia. Así que la
 salida es, literalmente, la entrada multiplicada por una constante.
+
+**Y esa integral ya la conocés.** Comparala con la transformada de Laplace de la respuesta
+al impulso, que es la integral de $h(\tau)$ por $e^{-s\tau}$. Es **la misma integral** con
+$s$ reemplazado por $j\omega_0$. O sea:
+
+$$\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau = H(s)\ \text{evaluada en}\ s = j\omega_0$$
+
+Ahí está el puente entero del capítulo, en un renglón: **el valor propio no es un objeto
+nuevo, es tu transferencia del Parcial 1 con $s$ reemplazado por $j$ por la frecuencia de
+la entrada.** Y de paso se ve por qué la fórmula 4.1 tiene la pinta que tiene: metés la 4.2
+adentro de la 4.1 y es la misma cosa escrita de dos maneras.
 
 ### Dos consecuencias de notación que confunden
 
@@ -109,13 +150,50 @@ hace los dos y el segundo le sale en tres renglones menos.
 Este es el más rápido cuando te dan la ecuación, y es el del Ejemplo 7.5.
 
 Suponés que la salida es $H(s)$ por $e^{st}$, derivás, y notás que cada derivada agrega una
-potencia de $s$:
+potencia de $s$. Es la **fórmula 4.3**:
 
 $$y(t) = H(s)e^{st}, \qquad \frac{dy}{dt} = H(s)\,s\,e^{st}, \qquad \frac{d^2y}{dt^2} = H(s)\,s^2 e^{st}$$
 
 Reemplazás en la ecuación, sacás $e^{st}$ de factor común, y despejás.
 
-En la práctica la regla es de una línea: **reemplazá cada derivada por una potencia de $s$,
+**Hagamos eso en general, que es lo que te deja la cuenta hecha para cualquier ejercicio.**
+La ecuación diferencial de un sistema lineal e invariante, escrita en largo, es:
+
+$$a_N\,y^{(N)} + \cdots + a_1\,y^{(1)} + a_0\,y = b_M\,x^{(M)} + \cdots + b_1\,x^{(1)} + b_0\,x$$
+
+donde el superíndice entre paréntesis es **el orden de la derivada**: $y^{(2)}$ es la
+derivada segunda, $y^{(1)}$ es la primera, y la $y$ sola es la función sin derivar. Lo
+escribo así nada más para que entren todas en un renglón; en la hoja escribís las derivadas
+como siempre.
+
+Para segundo orden, que es el caso que te va a tocar, eso mismo escrito a la manera de
+siempre es:
+
+$$a_2\frac{d^2y}{dt^2} + a_1\frac{dy}{dt} + a_0\,y = b_0\,x$$
+
+Y la regla que ordena todo esto es de una línea, la misma forma de regla que en tiempo
+discreto: **el subíndice de cada coeficiente es el orden de la derivada a la que acompaña,
+y ese mismo número es el exponente de la $s$.** El $a_2$ acompaña a la derivada segunda y
+va con $s$ al cuadrado; el $a_0$ acompaña a la salida sin derivar y va solo.
+
+Es literalmente la misma regla del apunte 3, con una palabra cambiada: allá el subíndice
+era **el desplazamiento** y acá es **el orden de la derivada**. En los dos casos, ese
+número es el exponente de la variable.
+
+Aplicando la fórmula 4.3 a cada término y cancelando $e^{st}$, queda la **fórmula 4.4**, la
+transferencia como cociente de dos polinomios:
+
+$$H(s) = \frac{b_M s^M + \cdots + b_1 s + b_0}{a_N s^N + \cdots + a_1 s + a_0}$$
+
+Mirala bien, porque es puro trámite de lectura: **arriba van los coeficientes del lado de
+la entrada, abajo los del lado de la salida**, cada uno con la potencia de $s$ que le da su
+subíndice. No hay que resolver nada, hay que copiar.
+
+Y fijate el parentesco con el apunte 3: allá el denominador igualado a cero era la ecuación
+característica, y sus raíces eran los valores característicos. Acá ese mismo denominador
+igualado a cero te da **los polos**. Son la misma cosa mirada desde dos lados.
+
+En la práctica, entonces, la regla es: **reemplazá cada derivada por una potencia de $s$,
 en los dos lados, y despejá.** Si en el Parcial 1 sacabas la transferencia como la salida
 sobre la entrada con condiciones iniciales nulas, esto es exactamente lo mismo, pero sin
 transformar nada.
@@ -123,12 +201,25 @@ transformar nada.
 ## 4. La receta, que es lo que vas a usar
 
 Escribís el valor propio en forma polar: una magnitud y un ángulo. Y entonces, para una
-entrada sinusoidal real, la salida sale de un renglón:
+entrada sinusoidal real, la salida sale de un renglón. Esta es la **fórmula 4.5**, y si te
+tenés que acordar de una sola de todo el apunte, es esta:
 
 $$x(t) = A\cos(\omega_0 t + \varphi) \ \Longrightarrow\ y(t) = A\,\lvert H\rvert\,\cos\!\big(\omega_0 t + \varphi + \angle H\big)$$
 
 Dicho en voz alta, que es como conviene memorizarlo: **la magnitud multiplica, la fase se
 suma, y la frecuencia no se toca.**
+
+**De dónde sale cada pedazo de la fórmula 4.5**, que es lo que la vuelve mecánica:
+
+| Esta pieza del resultado… | sale de… | y se arma… |
+|---|---|---|
+| la amplitud $A$ por la magnitud | la entrada y el valor propio | **multiplicando** |
+| la frecuencia $\omega_0$ | la entrada sola | **copiándola igual** |
+| la fase $\varphi$ más el ángulo | la entrada y el valor propio | **sumando** |
+
+O sea que la fórmula 4.5 tampoco se "usa": se **copia con los cuatro números adentro**. Los
+cuatro son la amplitud y la fase de la entrada, que te las da el enunciado, y la magnitud y
+el ángulo del valor propio, que son la única cuenta real del ejercicio.
 
 | El sistema puede… | y eso lo decide… |
 |---|---|
@@ -142,7 +233,23 @@ podría cambiar la frecuencia; uno lineal e invariante, jamás.
 ### Cómo sacar magnitud y ángulo sin equivocarte
 
 Si el valor propio es un cociente de complejos, la magnitud es el cociente de magnitudes y
-el ángulo es la **resta** de ángulos: el del numerador menos el del denominador.
+el ángulo es la **resta** de ángulos: el del numerador menos el del denominador. Esa es la
+**fórmula 4.6**, y la escribo en dos renglones aparte para que se escuchen bien. El de los
+ángulos:
+
+$$\angle\frac{Z_1}{Z_2} = \angle Z_1 - \angle Z_2$$
+
+Y el de las magnitudes, que dicho en palabras es: la magnitud del cociente es el cociente
+de las magnitudes.
+
+Para bajar de un complejo escrito como parte real más parte imaginaria a sus dos números,
+la magnitud:
+
+$$\lvert a + jb \rvert = \sqrt{a^2 + b^2}$$
+
+Y el ángulo:
+
+$$\angle(a+jb) = \arctan\frac{b}{a}$$
 
 Y acá va el atajo que cubre casi todos los ejercicios: **el numerador suele ser un número
 real positivo**, así que su ángulo es cero, y entonces el ángulo del valor propio es
@@ -161,13 +268,19 @@ Hasta acá una sola exponencial. Ahora el salto que conecta con el punto 5.
 
 Como la exponencial compleja es función propia, una señal periódica se puede escribir como
 una **superposición de exponenciales armónicamente relacionadas**. Esa es la serie
-exponencial de Fourier:
+exponencial de Fourier, la **fórmula 4.7**:
 
 $$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$$
 
-Y la respuesta permanente se calcula armónica por armónica:
+Y la respuesta permanente se calcula armónica por armónica. Es la **fórmula 4.8**:
 
 $$y(t) = \sum_{k=-\infty}^{\infty} a_k\,H(jk\omega_0)\,e^{jk\omega_0 t}$$
+
+**Comparalas renglón contra renglón**, porque la diferencia es una sola cosa. La 4.7 y la
+4.8 son idénticas salvo que en la salida apareció un factor $H$ metido adentro de la suma.
+No cambió el coeficiente $a_k$, no cambió la exponencial, no cambió la frecuencia: **se
+agregó un multiplicador, y uno distinto por cada $k$.** Eso es aplicar la fórmula 4.1
+término a término, que se puede hacer porque el sistema es lineal.
 
 **Lo importante es esto: el valor propio se evalúa en cada armónica por separado.** Uno
 para la fundamental, otro para la segunda armónica, otro para la tercera. **No es un solo
@@ -184,7 +297,7 @@ $H(0)$. No pasa gratis a menos que $H(0)$ valga uno.
 ### Leer los coeficientes a ojo
 
 Por ahora los coeficientes se leen a ojo, pasando senos y cosenos a exponenciales. Las dos
-identidades de Euler son todo lo que hace falta:
+identidades de Euler son todo lo que hace falta. Son la **fórmula 4.9**:
 
 $$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
 
@@ -211,9 +324,16 @@ El sistema es de segundo orden: la segunda derivada de la salida, más dos veces
 más cinco veces la salida, igual a cinco veces la entrada. Y la entrada es un coseno de
 frecuencia raíz de tres, con una fase de $\pi$ sobre ocho.
 
-**Paso uno, la transferencia.** Reemplazo cada derivada por su potencia de $s$ y despejo:
+**Paso uno, la transferencia.** Leo los coeficientes como en la fórmula 4.4. Del lado de la
+salida: $a_2$ vale uno, $a_1$ vale dos y $a_0$ vale cinco. Del lado de la entrada: $b_0$
+vale cinco y no hay derivadas de la entrada, así que arriba va un número solo. Copio cada
+coeficiente con la potencia de $s$ que le da su subíndice y queda:
 
 $$H(s) = \frac{5}{s^2+2s+5}$$
+
+Fijate que **el cinco de arriba y el cinco de abajo no tienen nada que ver entre sí**: el
+de arriba es el $b_0$, el que multiplica a la entrada; el de abajo es el $a_0$, el que
+multiplica a la salida sin derivar. Que coincidan es casualidad del enunciado.
 
 **Paso dos, paso a $j\omega$.** Y acá el detalle que más se cobra: **$(j\omega)$ al cuadrado
 es menos $\omega$ al cuadrado.** La $j$ al cuadrado es menos uno. Entonces:
@@ -234,8 +354,10 @@ arcotangente de raíz de tres, que es **$\pi$ sobre tres**.
 
 Entonces el valor propio tiene magnitud cinco cuartos y ángulo menos $\pi$ sobre tres.
 
-**Paso cuatro, la receta.** La amplitud de entrada es uno, así que la de salida es cinco
-cuartos. Y la fase de entrada era $\pi$ sobre ocho, a la que le sumo menos $\pi$ sobre tres:
+**Paso cuatro, la receta**, que es copiar la fórmula 4.5 con los cuatro números adentro.
+La amplitud de entrada es uno, así que la de salida es uno por cinco cuartos, o sea cinco
+cuartos. La frecuencia se copia igual, raíz de tres. Y la fase de entrada era $\pi$ sobre
+ocho, a la que le sumo el ángulo del valor propio, que es menos $\pi$ sobre tres:
 
 $$\frac{\pi}{8} - \frac{\pi}{3} = -\frac{5\pi}{24}$$
 

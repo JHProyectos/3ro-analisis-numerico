@@ -15,6 +15,13 @@ el quinto armónico.
 
 Son tres formas de escribir lo mismo. Vamos.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 5.1, fórmula 5.2, y así, donde el cinco es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante: la ecuación
+7.11, la ecuación 7.16. Entonces alcanza con la palabra para saber de cuál se habla, y vos
+podés pedirme "explicame la fórmula 5.3" sin ambigüedad. Acá la distinción importa más que
+en los otros apuntes, porque el profesor marcó ecuaciones del libro por número.
+
 ## 1. La idea, con una analogía
 
 Pensá en un acorde de guitarra.
@@ -36,19 +43,29 @@ armónicos de una cuerda.
 
 Te las doy juntas y después las desarmo. Son la misma serie con distinto maquillaje.
 
-La **exponencial**, que es la que se calcula más fácil:
+La **exponencial**, que es la que se calcula más fácil. Viene en dos mitades. La **fórmula
+5.1** arma la señal:
 
-$$x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}, \qquad a_k = \frac{1}{T}\int_0^T x(t)e^{-jk\omega_0 t}\,dt$$
+$$x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$$
 
-La **cosenoidal**, que es la Ecuación 7.11:
+Y la **fórmula 5.2** saca los coeficientes:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \phi_k), \qquad a_k = A_k e^{j\phi_k}$$
+$$a_k = \frac{1}{T}\int_0^T x(t)\,e^{-jk\omega_0 t}\,dt$$
 
-Y la **trigonométrica**, que es la Ecuación 7.16:
+La **cosenoidal**, que es la ecuación 7.11 del libro, la que marcó el profesor. Es la
+**fórmula 5.3**:
+
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \phi_k)$$
+
+con el puente que la conecta con la exponencial, que es de dónde salen esos $A_k$ y $\phi_k$:
+
+$$a_k = A_k\,e^{j\phi_k}$$
+
+Y la **trigonométrica**, que es la ecuación 7.16. Es la **fórmula 5.4**:
 
 $$x(t) = \frac{b_0}{2} + \sum_{k=1}^{\infty} b_k\cos(k\omega_0 t) + \sum_{k=1}^{\infty} c_k\sin(k\omega_0 t)$$
 
-con sus coeficientes, que son la Ecuación 7.14:
+con sus coeficientes, que son la ecuación 7.14. Son la **fórmula 5.5**:
 
 $$b_k = \frac{2}{T}\int_0^T x(t)\cos(k\omega_0 t)\,dt, \qquad c_k = \frac{2}{T}\int_0^T x(t)\sin(k\omega_0 t)\,dt$$
 
@@ -58,20 +75,61 @@ $$b_k = \frac{2}{T}\int_0^T x(t)\cos(k\omega_0 t)\,dt, \qquad c_k = \frac{2}{T}\
 | cosenoidal, la 7.11 | **interpretar** | la amplitud y la fase de cada armónica |
 | trigonométrica, la 7.16 | señales con simetría | la parte par separada de la impar |
 
+### Los seis símbolos, que es lo primero que hay que ordenar
+
+En tres formas distintas hay seis letras distintas para los coeficientes, y mezclarlas es
+el error número uno del tema. Van todas juntas de una vez:
+
+| El símbolo… | es… | y vive en… |
+|---|---|---|
+| $a_k$ | el coeficiente complejo, con parte real e imaginaria | la forma exponencial |
+| $A_k$ | su **magnitud**, o sea la amplitud de esa armónica | la 7.11 |
+| $\phi_k$ | su **ángulo**, o sea la fase de esa armónica | la 7.11 |
+| $b_k$ | el coeficiente que multiplica al **coseno**, real | la 7.16 |
+| $c_k$ | el coeficiente que multiplica al **seno**, real | la 7.16 |
+| $a_0$ | el valor medio de la señal | todas, con distinto nombre |
+
+Dos observaciones que valen por todo el apunte. Primero: $a_k$ es **uno solo y es
+complejo**, mientras que $b_k$ y $c_k$ son **dos y son reales**. Es la misma información
+contada de dos maneras: un complejo o dos reales. Segundo: $A_k$ y $\phi_k$ **no son
+coeficientes nuevos**, son el mismo $a_k$ escrito en polar en lugar de en binómica.
+
+**Y una advertencia sobre esta grabación.** El $a_k$ minúscula y el $A_k$ mayúscula se
+pronuncian exactamente igual, "a sub ka", así que escuchando no los vas a poder distinguir.
+Guiate por el contexto: si estoy hablando de la forma exponencial o de un número complejo,
+es la minúscula; si estoy hablando de amplitudes de la 7.11, es la mayúscula. Y cuando
+tengas dudas, mirá la fórmula en pantalla, que ahí se ven distintas.
+
+Y el subíndice, en los seis casos, quiere decir lo mismo: **$k$ es el número de armónica**,
+y es el número que multiplica a $\omega_0$ adentro del coseno. El $a_3$ es el de la tercera
+armónica, que oscila a tres veces la frecuencia fundamental. Es la misma clase de regla que
+en los otros apuntes: el subíndice te dice en qué lugar de la estructura está la pieza.
+
 ### Tres cosas que ahorran la mitad del trabajo
 
 Memorizá estas tres y vas a terminar el ejercicio en la mitad de tiempo.
 
 **Uno: el coeficiente cero es el valor promedio de la señal.** Área bajo la curva en un
-período, dividido el período. En casi todos los ejercicios **sale mirando el dibujo, sin
-integrar nada**. Si la señal sube y baja lo mismo, vale cero y listo.
+período, dividido el período. Es la **fórmula 5.6**, que no es una fórmula nueva: es la
+fórmula 5.2 con $k$ igual a cero, porque ahí la exponencial vale uno y desaparece:
+
+$$a_0 = \frac{1}{T}\int_0^T x(t)\,dt$$
+
+En casi todos los ejercicios **sale mirando el dibujo, sin integrar nada**. Si la señal
+sube y baja lo mismo, vale cero y listo.
 
 **Dos: la simetría tacha la mitad de las integrales.** Si la señal es par, los coeficientes
 salen reales y los de seno son todos cero. Si es impar, salen imaginarios puros y los de
 coseno son todos cero.
 
 **Tres: la frecuencia fundamental es dos pi sobre el período.** Siempre. No es uno sobre
-el período, ni dos pi por el período.
+el período, ni dos pi por el período. Es la **fórmula 5.7**:
+
+$$\omega_0 = \frac{2\pi}{T}$$
+
+Y de ahí sale un dato que vas a usar en cada integral sin darte cuenta: **el período por la
+frecuencia fundamental da dos pi**, y por lo tanto la mitad del período por la frecuencia
+fundamental da pi. Esas dos simplificaciones aparecen en todos los ejercicios de este tema.
 
 ## 3. La forma exponencial, en detalle
 
@@ -87,9 +145,9 @@ la integral. Síntesis construye, análisis descompone.
 
 Esto a veces lo preguntan, así que escuchalo.
 
-Agarrás la ecuación de síntesis, multiplicás los dos lados por una exponencial de signo
-contrario, e integrás en un período. Y acá entra la propiedad clave, que es la Ecuación
-7.8:
+Agarrás la fórmula 5.1, que es la de síntesis, multiplicás los dos lados por una
+exponencial de signo contrario, e integrás en un período. Y acá entra la propiedad clave,
+que es la ecuación 7.8 del libro. Es la **fórmula 5.8**:
 
 $$\int_0^T e^{j\omega_0 t(k-m)}\,dt = \begin{cases} T & k = m \\ 0 & k \neq m \end{cases}$$
 
@@ -125,6 +183,38 @@ $$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$$
 Donde $A_k$ es la magnitud del coeficiente, o sea la **amplitud** de esa armónica, y
 $\phi_k$ es su ángulo, o sea la **fase**.
 
+### Cómo se escribe "hasta el quinto armónico"
+
+Esto es exactamente lo que pidió el parcial, así que conviene tenerlo visto y no estar
+descifrando la consigna en el momento.
+
+"Hasta el quinto armónico" quiere decir: **cortá la sumatoria en $k$ igual a cinco y
+escribí los términos uno por uno**. La fórmula 5.3 tiene una suma que va al infinito, pero
+en la hoja no escribís una suma: escribís cinco renglones de coseno más la constante.
+
+Abriendo la suma para $k$ igual a uno, dos, tres, cuatro y cinco:
+
+$$x(t) \approx a_0 + 2A_1\cos(\omega_0 t + \phi_1) + 2A_2\cos(2\omega_0 t + \phi_2) + 2A_3\cos(3\omega_0 t + \phi_3) + 2A_4\cos(4\omega_0 t + \phi_4) + 2A_5\cos(5\omega_0 t + \phi_5)$$
+
+Mirá qué cambia de un término al otro, porque es lo único que hay que entender: **cambia el
+subíndice y cambia el número que multiplica a $\omega_0$, y son el mismo número.** El
+término de la tercera armónica lleva $A_3$, lleva $\phi_3$ y lleva un tres adentro del
+coseno. Nada más.
+
+Tres detalles que se pierden puntos por no cuidar:
+
+- **El dos va en todos los términos menos en el $a_0$.** La constante no se duplica, porque
+  no vino de juntar un par de exponenciales: ella ya estaba sola.
+- **Los términos que valen cero se escriben igual, o se aclara que son cero.** Si la señal
+  no tiene armónicas pares, el segundo y el cuarto desaparecen, y conviene decirlo en vez
+  de que parezca un olvido.
+- **Es un signo de aproximadamente, no de igual.** Cortaste la serie, así que lo que
+  escribiste no es la señal: es la señal truncada en cinco armónicas.
+
+O sea que la fórmula 5.3 tampoco se "usa": se **abre y se copia tantas veces como armónicas
+te pidan**, poniéndole a cada copia su número. Toda la cuenta real está en conseguir los
+$A_k$ y los $\phi_k$, que salen del $a_k$ por el puente de la 5.3.
+
 ### El atajo que vale oro en el parcial
 
 Escuchá esto con atención, porque te ahorra toda la discusión de fases.
@@ -154,9 +244,16 @@ confundido.
 El libro llega a la Ecuación 7.16 por dos caminos distintos, y **en uno de ellos se le
 pierde un signo menos.**
 
-Separando la exponencial con Euler, la parte real y la parte imaginaria del coeficiente son:
+Separando la exponencial con Euler, la parte real y la parte imaginaria del coeficiente
+son la **fórmula 5.9**:
 
 $$\operatorname{Re}\{a_k\} = \frac{1}{T}\int_0^T x\cos(k\omega_0 t)\,dt, \qquad \operatorname{Im}\{a_k\} = -\frac{1}{T}\int_0^T x\sin(k\omega_0 t)\,dt$$
+
+**De dónde sale ese menos**, porque es el centro de todo el lío. Mirá la fórmula 5.2: la
+exponencial que hay adentro de la integral es $e$ elevado a **menos** $jk\omega_0 t$. Al
+abrirla con Euler, la parte imaginaria se lleva ese menos puesto. No es un signo que
+aparezca de la nada ni una convención elegible: **está en el exponente de la fórmula 5.2
+desde el principio.**
 
 El libro imprime la segunda **sin el menos**. Y ese menos no es opcional: sale del
 exponente negativo de la ecuación de análisis.
@@ -198,12 +295,20 @@ resta, te daría **menos seno**: la señal dada vuelta. Por eso importa.
 
 ## 6. Los puentes entre las tres formas
 
-Esta es la Ecuación 7.15, y es lo que te permite pasar de una forma a otra sin recalcular
-nada:
+Esta es la ecuación 7.15, y es lo que te permite pasar de una forma a otra sin recalcular
+nada. Es la **fórmula 5.10**. Para ir de la exponencial a la trigonométrica:
 
 $$b_k = 2\operatorname{Re}\{a_k\}, \qquad c_k = -2\operatorname{Im}\{a_k\}$$
 
+Y para volver:
+
 $$a_k = \tfrac{1}{2}(b_k - jc_k), \qquad a_{-k} = \tfrac{1}{2}(b_k + jc_k)$$
+
+**Por qué aparece un dos en un sentido y un un medio en el otro.** Porque cada armónica
+real se reparte en **dos** términos exponenciales, el de más $k$ y el de menos $k$. Al
+juntarlos en un solo coseno, las dos mitades se suman y por eso aparece el dos; al
+desarmarlo, cada exponencial se queda con la mitad. Es el mismo dos de la 7.11, y tiene el
+mismo origen.
 
 Ese menos del segundo coeficiente es el mismo que el libro pierde. Con él puesto, todo
 cierra con la 7.14 y con la 7.16 sumando.
@@ -376,5 +481,5 @@ Las simetrías son lo que más tiempo ahorra y el mejor control de errores que t
 
 Y verificá siempre evaluando en un punto. Cuesta dos renglones y te salva el ejercicio.
 
-Después de esto, escuchá `ejemplo-7-6-explicado.md`, que resuelve entero el ejemplo de la
-señal cuadrada par con la errata del libro incluida.
+Después de esto, escuchá el archivo del Ejemplo 7 punto 6 explicado, que resuelve entero el
+ejemplo de la señal cuadrada par con la errata del libro incluida.
