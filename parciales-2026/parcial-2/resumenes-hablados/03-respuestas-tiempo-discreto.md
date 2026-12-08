@@ -27,7 +27,7 @@ podés pedirme "explicame la fórmula 3.5" sin ambigüedad.
 **Fórmula 3.1, la ecuación general.** Es la ecuación 5.25 del libro, e iguala una
 combinación de la salida desplazada con una combinación de la entrada desplazada:
 
-$$\sum_{m=0}^{N} a_m\, y[n+m] = \sum_{m=0}^{M} b_m\, x[n+m] = x_f[n]$$
+$$\sum_{m=0}^{N} a_m\, y[n+m] = \sum_{m=0}^{M} b_m\, x[n+m] = x_f[n]$${voz: sumatoria desde eme igual a cero hasta ene mayúscula de «a sub eme por i griega de ene más eme», igual a sumatoria desde eme igual a cero hasta eme mayúscula de «be sub eme por equis de ene más eme, igual a equis sub efe de ene»}
 
 Ese lado derecho, $x_f[n]$, es la **excitación** o función forzada. No es la entrada: es
 una combinación lineal de la entrada y sus diferencias. Guardá la distinción porque vuelve
@@ -74,7 +74,7 @@ y recursar; la forma con adelantos es la que sirve para la 5.35.
 
 **Fórmula 3.2, la descomposición:**
 
-$$y[n] = y_{zi}[n] + y_{zs}[n]$$
+$$y[n] = y_{zi}[n] + y_{zs}[n]$${voz: i griega de ene, igual a i griega sub zeta i de ene, más i griega sub zeta ese de ene}
 
 Es la ecuación 5.26 y es idéntica al caso continuo. El corte es **por origen**: de un lado
 lo que producen las condiciones iniciales con la entrada apagada, del otro lo que produce
@@ -90,18 +90,18 @@ en la ecuación homogénea. Sale factor común $z^n$, que no puede ser cero porq
 interesa la solución trivial, y queda la **ecuación característica**, que es la fórmula
 3.3:
 
-$$\sum_{m=0}^{N} a_m z^{\,m} = 0$$
+$$\sum_{m=0}^{N} a_m z^{\,m} = 0$${voz: sumatoria desde eme igual a cero hasta ene mayúscula de «a sub eme por zeta a la eme», igual a cero}
 
 Sus raíces son los **valores característicos**.
 
 **La misma fórmula 3.3 escrita en largo**, que es como la vas a usar en la hoja, porque la
 sumatoria sola no se ve:
 
-$$a_N z^N + \cdots + a_2 z^2 + a_1 z + a_0 = 0$$
+$$a_N z^N + \cdots + a_2 z^2 + a_1 z + a_0 = 0$${voz: a sub ene mayúscula por zeta a la ene mayúscula, más puntos suspensivos, más a sub dos por zeta al cuadrado, más a sub uno por zeta, más a sub cero, igual a cero}
 
 Y para el caso de segundo orden, que es el que más vas a tocar:
 
-$$a_2 z^2 + a_1 z + a_0 = 0$$
+$$a_2 z^2 + a_1 z + a_0 = 0$${voz: a sub dos por zeta al cuadrado, más a sub uno por zeta, más a sub cero, igual a cero}
 
 Acá hay un punto que confunde y conviene decirlo fuerte: **los coeficientes de la
 característica no son unos**, son los $a_m$ del sistema, los mismos que están multiplicando
@@ -127,7 +127,7 @@ eso aparece $e$ elevado a algo. En discreto vas de muestra en muestra, y cada pa
 **Fórmula 3.4, raíces simples.** Si las raíces son todas distintas, la respuesta es una
 combinación de potencias, una por raíz:
 
-$$y_{zi}[n] = \sum_{m=1}^{N} C_m\,(z_m)^n$$
+$$y_{zi}[n] = \sum_{m=1}^{N} C_m\,(z_m)^n$${voz: i griega sub zeta i de ene, igual a sumatoria desde eme igual a uno hasta ene mayúscula de «ce sub eme por zeta sub eme, a la ene»}
 
 El libro lo dice con una frase linda: el problema de calcular la respuesta de entrada cero
 se reduce a un problema de factorización. Factorizás el polinomio y ya está.
@@ -136,11 +136,11 @@ se reduce a un problema de factorización. Factorizás el polinomio y ya está.
 son dos términos y nada más. Ponés $N$ igual a dos, abrís la suma, y en cada término metés
 la raíz que te dio la factorización:
 
-$$y_{zi}[n] = C_1\,(z_1)^n + C_2\,(z_2)^n$$
+$$y_{zi}[n] = C_1\,(z_1)^n + C_2\,(z_2)^n$${voz: i griega sub zeta i de ene, igual a ce sub uno por zeta sub uno a la ene, más ce sub dos por zeta sub dos a la ene}
 
 Si las raíces fueron menos uno y menos dos, eso es directamente:
 
-$$y_{zi}[n] = C_1(-1)^n + C_2(-2)^n$$
+$$y_{zi}[n] = C_1(-1)^n + C_2(-2)^n$${voz: i griega sub zeta i de ene, igual a ce sub uno por menos uno a la ene, más ce sub dos por menos dos a la ene}
 
 O sea que la fórmula 3.4 no se "usa", se **copia con las raíces adentro**. Esa es toda la
 cuenta.
@@ -148,7 +148,7 @@ cuenta.
 **Fórmula 3.5, raíz doble.** Si la factorización te da **la misma raíz dos veces**, o sea
 un factor al cuadrado, aparece un factor $n$ en uno de los términos:
 
-$$y_{zi}[n] = C_1\,n\,z^{\,n} + C_2\,z^{\,n}$$
+$$y_{zi}[n] = C_1\,n\,z^{\,n} + C_2\,z^{\,n}$${voz: i griega sub zeta i de ene, igual a ce sub uno por ene por zeta a la ene, más ce sub dos por zeta a la ene}
 
 **Cuándo aparece esa $n$, que es la pregunta que hay que saber contestar.** Aparece cuando
 el polinomio característico es un cuadrado perfecto. Por ejemplo $z^2 + 4z + 4$, que
@@ -171,7 +171,7 @@ cuadrado, por la misma razón.
 **Fórmula 3.6, par complejo conjugado.** Si las raíces son complejas, escribiéndolas en
 forma polar con módulo $\rho$ y ángulo $\theta$, queda:
 
-$$y_{zi}[n] = \rho^{\,n}\big(A\cos(\theta n) + B\sin(\theta n)\big)$$
+$$y_{zi}[n] = \rho^{\,n}\big(A\cos(\theta n) + B\sin(\theta n)\big)$${voz: i griega sub zeta i de ene, igual a ro a la ene, por «a mayúscula por coseno de theta por ene, más be mayúscula por seno de theta por ene»}
 
 Dos cosas para quedarse. El módulo $\rho$ es la **envolvente**: decide si crece o decae. Y
 el ángulo $\theta$ es la **frecuencia** de la oscilación, medida en radianes por muestra.
@@ -233,7 +233,7 @@ mucho después, cuando armes la respuesta total.
 
 Son las de la ecuación 5.35, que acá es la **fórmula 3.7**:
 
-$$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$$
+$$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$${voz: i griega sub zeta i de cero igual a cero, i griega sub zeta i de uno igual a cero, puntos suspensivos, i griega sub zeta i de ene mayúscula menos uno, igual a uno sobre a sub ene mayúscula}
 
 O sea: **todas nulas menos la última, que vale uno sobre $a_N$.** Para un sistema de
 segundo orden son dos condiciones nada más: la primera cero y la segunda uno sobre $a_N$.
@@ -243,7 +243,7 @@ segundo orden son dos condiciones nada más: la primera cero y la segunda uno so
 Lo que querés es que la $h_f$ que vas a fabricar cumpla, efectivamente, la ecuación del
 sistema con un impulso del lado derecho:
 
-$$\sum_{m=0}^{N} a_m\,h_f[n+m] = \delta[n]$$
+$$\sum_{m=0}^{N} a_m\,h_f[n+m] = \delta[n]$${voz: sumatoria desde eme igual a cero hasta ene mayúscula de «a sub eme por hache sub efe de ene más eme», igual a delta de ene}
 
 Esa igualdad pide tres cosas distintas, una por cada zona de $n$.
 
@@ -258,7 +258,7 @@ Y para $n$ **igual a cero** tiene que dar **uno**, que es el valor del impulso. 
 esa suma, sobrevive un solo término, el del coeficiente más alto, multiplicado por el
 último valor:
 
-$$a_1 y_{zi}[0] + a_2 y_{zi}[1] + \cdots + a_N y_{zi}[N-1] = 1$$
+$$a_1 y_{zi}[0] + a_2 y_{zi}[1] + \cdots + a_N y_{zi}[N-1] = 1$${voz: a sub uno por i griega sub zeta i de cero, más a sub dos por i griega sub zeta i de uno, más puntos suspensivos, más a sub ene mayúscula por i griega sub zeta i de ene mayúscula menos uno, igual a uno}
 
 Todos los de la izquierda son cero por lo de recién, así que queda $a_N$ por $y_{zi}[N-1]$
 igual a uno. Despejás y te da **uno sobre $a_N$**. Ahí está el misterioso uno sobre $a_N$:
@@ -271,7 +271,7 @@ que hace que el impulso salga de tamaño uno** y no de otro tamaño.
 
 Con eso armás $h_f[n]$ por la ecuación 5.34, que acá es la **fórmula 3.8**:
 
-$$h_f[n] = y_{zi}[n-1]\,u[n-1]$$
+$$h_f[n] = y_{zi}[n-1]\,u[n-1]$${voz: hache sub efe de ene, igual a i griega sub zeta i de ene menos uno, por u de ene menos uno}
 
 Es la respuesta de entrada cero **corrida una muestra y recortada**. Ojo que los dos
 índices van en $n$ menos uno: el de la función y el del escalón.
@@ -287,7 +287,7 @@ muestra.
 
 Con la ecuación 5.41, que acá es la **fórmula 3.9**:
 
-$$h[n] = \sum_{m=0}^{M} b_m\, h_f[n+m]$$
+$$h[n] = \sum_{m=0}^{M} b_m\, h_f[n+m]$${voz: hache de ene, igual a sumatoria desde eme igual a cero hasta eme mayúscula de «be sub eme por hache sub efe de ene más eme»}
 
 Este paso es el que **mucha gente se saltea**, y es el que distingue las dos respuestas al
 impulso de las que hablamos enseguida. Si el lado derecho del sistema es solo $b_0 x[n]$,
@@ -316,7 +316,7 @@ $(-2)^n u[n]$.
 Vale la pena escucharlo completo, porque ver los cuatro pasos corriendo seguidos es lo que
 termina de ordenar el método. El sistema del libro es:
 
-$$y[n+2] + 3y[n+1] + 2y[n] = x[n+2] + x[n+1]$$
+$$y[n+2] + 3y[n+1] + 2y[n] = x[n+2] + x[n+1]$${voz: i griega de ene más dos, más tres por i griega de ene más uno, más dos por i griega de ene, igual a equis de ene más dos, más equis de ene más uno}
 
 Antes de nada, dos lecturas rápidas del enunciado. El lado izquierdo es la **salida**
 desplazada; el lado derecho es la **excitación**, no la respuesta al impulso. Y el orden
@@ -359,13 +359,13 @@ $a_N$ sea el correcto. Esa es la trampa de la que hablamos al principio.
 **Paso uno.** La ecuación característica sale de los coeficientes de la izquierda. Arranco
 de la fórmula 3.3 escrita en largo para orden dos, que es el molde vacío:
 
-$$a_2 z^2 + a_1 z + a_0 = 0$$
+$$a_2 z^2 + a_1 z + a_0 = 0$${voz: a sub dos por zeta al cuadrado, más a sub uno por zeta, más a sub cero, igual a cero}
 
 Y ahora meto los números, cada uno en el exponente que le toca por su subíndice: el $a_2$,
 que vale uno, va con $z$ al cuadrado; el $a_1$, que vale tres, va con $z$; y el $a_0$, que
 vale dos, va solo.
 
-$$z^2 + 3z + 2 = (z+1)(z+2) = 0$$
+$$z^2 + 3z + 2 = (z+1)(z+2) = 0$${voz: zeta al cuadrado, más tres por zeta, más dos, igual a «zeta más uno» por «zeta más dos», igual a cero}
 
 Fijate que **en el polinomio los números vuelven a aparecer en el orden visual**, uno, tres
 y dos, porque el polinomio se escribe de mayor a menor potencia y los subíndices van de
@@ -376,7 +376,7 @@ Las raíces son menos uno y menos dos, reales y distintas. Como son distintas, l
 corresponde es la **fórmula 3.4**, la de raíces simples, desarrollada para $N$ igual a dos
 y con las constantes del andamio en lugar de las $C$:
 
-$$y_{zi}[n] = D_1(-1)^n + D_2(-2)^n$$
+$$y_{zi}[n] = D_1(-1)^n + D_2(-2)^n$${voz: i griega sub zeta i de ene, igual a de sub uno por menos uno a la ene, más de sub dos por menos dos a la ene}
 
 O sea que no hay ninguna $n$ multiplicando. **La $n$ de la fórmula 3.5 no aparece acá
 porque la factorización dio dos paréntesis distintos**, $(z+1)$ y $(z+2)$, no un cuadrado.
@@ -387,20 +387,20 @@ entonces sí.
 sobre $a_N$, que acá es uno sobre uno, o sea uno. Evaluando la forma de arriba en cero y en
 uno:
 
-$$y_{zi}[0] = D_1 + D_2 = 0$$
-$$y_{zi}[1] = -D_1 - 2D_2 = 1$$
+$$y_{zi}[0] = D_1 + D_2 = 0$${voz: i griega sub zeta i de cero, igual a de sub uno más de sub dos, igual a cero}
+$$y_{zi}[1] = -D_1 - 2D_2 = 1$${voz: i griega sub zeta i de uno, igual a menos de sub uno, menos dos por de sub dos, igual a uno}
 
 De la primera, $D_1$ es menos $D_2$. Reemplazando en la segunda queda $D_2$ menos dos
 $D_2$, o sea menos $D_2$, igual a uno. Entonces $D_2$ vale menos uno, y $D_1$ vale uno.
 
 **Paso tres.** Corremos una muestra y recortamos con el escalón:
 
-$$h_f[n] = \big[(-1)^{n-1} - (-2)^{n-1}\big]u[n-1]$$
+$$h_f[n] = \big[(-1)^{n-1} - (-2)^{n-1}\big]u[n-1]$${voz: hache sub efe de ene, igual a «menos uno a la ene menos uno, menos, menos dos a la ene menos uno», por u de ene menos uno}
 
 **Paso cuatro.** Acá se ve para qué servía. Como $b_1$ y $b_2$ valen uno y $b_0$ vale cero,
 la suma tiene dos términos:
 
-$$h[n] = h_f[n+2] + h_f[n+1]$$
+$$h[n] = h_f[n+2] + h_f[n+1]$${voz: hache de ene, igual a hache sub efe de ene más dos, más hache sub efe de ene más uno}
 
 Y ahora el desarrollo, que el libro pasa por arriba y es donde más gente se pierde. Lo hago
 entero.
@@ -409,23 +409,23 @@ entero.
 tres y **reemplazás la $n$ por lo que diga el corchete**. Donde decía $n-1$ ahora dice
 $n+2-1$, o sea $n+1$. Y lo mismo con el escalón:
 
-$$h_f[n+2] = \big[(-1)^{n+1} - (-2)^{n+1}\big]u[n+1]$$
+$$h_f[n+2] = \big[(-1)^{n+1} - (-2)^{n+1}\big]u[n+1]$${voz: hache sub efe de ene más dos, igual a «menos uno a la ene más uno, menos, menos dos a la ene más uno», por u de ene más uno}
 
 Y para $h_f[n+1]$, donde decía $n-1$ ahora dice $n+1-1$, que es $n$ pelado:
 
-$$h_f[n+1] = \big[(-1)^{n} - (-2)^{n}\big]u[n]$$
+$$h_f[n+1] = \big[(-1)^{n} - (-2)^{n}\big]u[n]$${voz: hache sub efe de ene más uno, igual a «menos uno a la ene, menos, menos dos a la ene», por u de ene}
 
 Para $n$ mayor o igual que cero los dos escalones valen uno, así que los dos corchetes
 aportan enteros y te quedan **cuatro términos sueltos**:
 
-$$(-1)^{n+1} - (-2)^{n+1} + (-1)^{n} - (-2)^{n}$$
+$$(-1)^{n+1} - (-2)^{n+1} + (-1)^{n} - (-2)^{n}$${voz: menos uno a la ene más uno, menos, menos dos a la ene más uno, más menos uno a la ene, menos, menos dos a la ene}
 
 **Agrupar por potencias** es juntar los dos que tienen base menos uno por un lado, y los
 dos que tienen base menos dos por el otro. Nada más que eso.
 
 **Segundo, la regla que se usa**, que es una sola y es la de siempre para exponentes:
 
-$$z^{\,n+1} = z^{\,n}\cdot z$$
+$$z^{\,n+1} = z^{\,n}\cdot z$${voz: zeta a la ene más uno, igual a zeta a la ene por zeta}
 
 En palabras: elevar a $n+1$ es elevar a $n$ y multiplicar **una vez más** por la base. Esa
 regla es la que permite escribir los dos términos de cada grupo con la misma potencia y
@@ -434,16 +434,16 @@ recién ahí sacar factor común.
 **Tercero, las potencias de menos uno, que se cancelan entre sí.** Aplicando la regla con
 base menos uno:
 
-$$(-1)^{n+1} = (-1)^n\cdot(-1) = -(-1)^n$$
+$$(-1)^{n+1} = (-1)^n\cdot(-1) = -(-1)^n$${voz: menos uno a la ene más uno, igual a menos uno a la ene por menos uno, igual a menos, menos uno a la ene}
 
 O sea que **el término de exponente $n+1$ es el otro cambiado de signo.** Y un número más
 su opuesto da cero:
 
-$$(-1)^{n+1} + (-1)^n = -(-1)^n + (-1)^n = 0$$
+$$(-1)^{n+1} + (-1)^n = -(-1)^n + (-1)^n = 0$${voz: menos uno a la ene más uno, más menos uno a la ene, igual a menos, menos uno a la ene, más menos uno a la ene, igual a cero}
 
 La misma cuenta sacando factor común, que es como la escribirías en la hoja:
 
-$$(-1)^{n+1} + (-1)^n = (-1)^n(-1+1) = (-1)^n\cdot 0 = 0$$
+$$(-1)^{n+1} + (-1)^n = (-1)^n(-1+1) = (-1)^n\cdot 0 = 0$${voz: menos uno a la ene más uno, más menos uno a la ene, igual a menos uno a la ene por «menos uno más uno», igual a menos uno a la ene por cero, igual a cero}
 
 **Y vistas como secuencia se termina de entender.** Menos uno elevado a la $n$ va
 alternando entre uno y menos uno, y la otra es la misma secuencia corrida un lugar:
@@ -462,11 +462,11 @@ para algún $n$ en particular: se cancelan para todos.
 distinto, porque la base ya no es menos uno. Acá los dos términos venían **los dos con
 menos adelante**:
 
-$$-(-2)^{n+1} - (-2)^n = -(-2)^n\cdot(-2) - (-2)^n = 2(-2)^n - (-2)^n = (-2)^n$$
+$$-(-2)^{n+1} - (-2)^n = -(-2)^n\cdot(-2) - (-2)^n = 2(-2)^n - (-2)^n = (-2)^n$${voz: menos, menos dos a la ene más uno, menos, menos dos a la ene, igual a menos, menos dos a la ene, por menos dos, menos, menos dos a la ene, igual a dos por menos dos a la ene, menos, menos dos a la ene, igual a menos dos a la ene}
 
 Sacando factor común, que es la forma corta:
 
-$$-(-2)^{n+1} - (-2)^n = -(-2)^n(-2+1) = -(-2)^n(-1) = (-2)^n$$
+$$-(-2)^{n+1} - (-2)^n = -(-2)^n(-2+1) = -(-2)^n(-1) = (-2)^n$${voz: menos, menos dos a la ene más uno, menos, menos dos a la ene, igual a menos, menos dos a la ene, por «menos dos más uno», igual a menos, menos dos a la ene, por menos uno, igual a menos dos a la ene}
 
 No se cancelan: **se combinan en uno solo.**
 
@@ -483,7 +483,7 @@ queda multiplicado por $(z+1)$.
 **Y ese $(z+1)$ no es casualidad.** Mirá el lado derecho del sistema: $x[n+2] + x[n+1]$, o
 sea $b_2$ vale uno y $b_1$ vale uno. El polinomio que arman esos coeficientes es:
 
-$$z^2 + z = z(z+1)$$
+$$z^2 + z = z(z+1)$${voz: zeta al cuadrado más zeta, igual a zeta por «zeta más uno»}
 
 Y el lado izquierdo, el característico, factorizaba como $(z+1)(z+2)$.
 
@@ -506,12 +506,12 @@ Falta mirar el borde, que es donde se esconden los errores. En $n$ igual a menos
 escalón de $h_f[n+2]$ todavía vale uno, pero el de $h_f[n+1]$ ya vale cero, así que
 sobrevive un solo término. Y da cero igual:
 
-$$h[-1] = (-1)^0 - (-2)^0 = 1 - 1 = 0$$
+$$h[-1] = (-1)^0 - (-2)^0 = 1 - 1 = 0$${voz: hache de menos uno, igual a menos uno a la cero, menos, menos dos a la cero, igual a uno menos uno, igual a cero}
 
 Para $n$ menor o igual que menos dos los dos escalones son cero. Así que la respuesta vale
 cero para todo $n$ negativo, que es lo que esperábamos de un sistema causal, y queda:
 
-$$h[n] = (-2)^n u[n]$$
+$$h[n] = (-2)^n u[n]$${voz: hache de ene, igual a menos dos a la ene, por u de ene}
 
 **Idéntico al camino A**, que había dado la secuencia uno, menos dos, cuatro, menos ocho.
 Ese es el chequeo, y es el que te dice que no te equivocaste en ningún paso.
@@ -520,7 +520,7 @@ Ese es el chequeo, y es el que te dice que no te equivocaste en ningún paso.
 
 La respuesta total es la suma de las dos partes:
 
-$$y[n] = \sum_{m=1}^{N} C_m (z_m)^n \;+\; \sum_{m} x[m]\,h[n-m]$$
+$$y[n] = \sum_{m=1}^{N} C_m (z_m)^n \;+\; \sum_{m} x[m]\,h[n-m]$${voz: i griega de ene, igual a sumatoria desde eme igual a uno hasta ene mayúscula de «ce sub eme por zeta sub eme a la ene», más sumatoria en eme de «equis de eme por hache de ene menos eme»}
 
 Y acá va un detalle de método que puede valer puntos si piden resolver "como el libro".
 
@@ -550,7 +550,7 @@ Partiendo de la convolución y acotando la entrada por un número $M$, sale que 
 está acotada siempre que la respuesta al impulso sea **absolutamente sumable**. Es la
 **fórmula 3.10**:
 
-$$\sum_{k=-\infty}^{\infty} \lvert h[k]\rvert < \infty$$
+$$\sum_{k=-\infty}^{\infty} \lvert h[k]\rvert < \infty$${voz: sumatoria desde ka igual a menos infinito hasta infinito de «valor absoluto de hache de ka», menor que infinito}
 
 El libro dice que esta condición es **necesaria y suficiente**, así que alcanza con ella.
 
@@ -662,19 +662,19 @@ a perderse.
 
 El enunciado es este. El sistema es:
 
-$$y[n+2] + 4y[n+1] + 4y[n] = x[n+2] - x[n+1]$$
+$$y[n+2] + 4y[n+1] + 4y[n] = x[n+2] - x[n+1]$${voz: i griega de ene más dos, más cuatro por i griega de ene más uno, más cuatro por i griega de ene, igual a equis de ene más dos, menos equis de ene más uno}
 
 La entrada es $x[n] = n\,u[n]$, o sea una rampa, y las condiciones iniciales son
 $y[-2] = -1$ y $y[-1] = 1$. Se pide la respuesta completa.
 
 **Paso uno, la ecuación característica.**
 
-$$z^2 + 4z + 4 = 0 \Longrightarrow (z+2)^2 = 0 \Longrightarrow z_1 = z_2 = -2$$
+$$z^2 + 4z + 4 = 0 \Longrightarrow (z+2)^2 = 0 \Longrightarrow z_1 = z_2 = -2$${voz: zeta al cuadrado, más cuatro por zeta, más cuatro, igual a cero, implica «zeta más dos» al cuadrado igual a cero, implica zeta sub uno igual a zeta sub dos, igual a menos dos}
 
 Raíz doble en menos dos. Por lo tanto la respuesta de entrada cero lleva el factor $n$ en
 uno de los dos términos:
 
-$$y_{zi}[n] = C_1\,n(-2)^n + C_2(-2)^n$$
+$$y_{zi}[n] = C_1\,n(-2)^n + C_2(-2)^n$${voz: i griega sub zeta i de ene, igual a ce sub uno por ene por menos dos a la ene, más ce sub dos por menos dos a la ene}
 
 Y de paso, estabilidad gratis: la magnitud de la raíz es dos, mayor que uno, así que el
 sistema es **inestable**. Vas a ver que el resultado crece, y eso confirma la lectura.
@@ -688,11 +688,11 @@ en cero es cero, y el valor en uno es uno.
 
 Evaluando en cero, el término que lleva $n$ se anula solo y queda:
 
-$$y_{zi}[0] = 0 = D_2 \Longrightarrow D_2 = 0$$
+$$y_{zi}[0] = 0 = D_2 \Longrightarrow D_2 = 0$${voz: i griega sub zeta i de cero, igual a cero, igual a de sub dos, implica de sub dos igual a cero}
 
 Evaluando en uno, y ya sabiendo que $D_2$ es cero:
 
-$$y_{zi}[1] = 1 = D_1(-2) \Longrightarrow D_1 = -\tfrac{1}{2}$$
+$$y_{zi}[1] = 1 = D_1(-2) \Longrightarrow D_1 = -\tfrac{1}{2}$${voz: i griega sub zeta i de uno, igual a uno, igual a de sub uno por menos dos, implica de sub uno igual a menos uno sobre dos}
 
 **Acá es donde más gente se pierde**, así que lo digo con todas las letras: ese menos un
 medio **no** es una constante de la respuesta real. Es andamio. Las constantes de verdad,
@@ -703,7 +703,7 @@ condiciones iniciales del enunciado.
 
 Con la fórmula 3.8, que es correr una muestra y recortar con el escalón:
 
-$$h_f[n] = -\tfrac{1}{2}(n-1)(-2)^{\,n-1}u[n-1]$$
+$$h_f[n] = -\tfrac{1}{2}(n-1)(-2)^{\,n-1}u[n-1]$${voz: hache sub efe de ene, igual a menos uno sobre dos, por «ene menos uno», por menos dos a la ene menos uno, por u de ene menos uno}
 
 Fijate que los dos índices van en $n$ menos uno: el de adentro de la función y el del
 escalón. Ese es el olvido clásico.
@@ -713,31 +713,31 @@ escalón. Ese es el olvido clásico.
 El lado derecho del sistema es $x[n+2] - x[n+1]$, o sea que el coeficiente $b_2$ vale uno,
 el $b_1$ vale menos uno, y el $b_0$ vale cero. Con la fórmula 3.9:
 
-$$h[n] = h_f[n+2] - h_f[n+1]$$
+$$h[n] = h_f[n+2] - h_f[n+1]$${voz: hache de ene, igual a hache sub efe de ene más dos, menos hache sub efe de ene más uno}
 
 Reemplazando:
 
-$$h[n] = -\tfrac{1}{2}(n+1)(-2)^{\,n+1}u[n+1] + \tfrac{1}{2}\,n(-2)^n u[n]$$
+$$h[n] = -\tfrac{1}{2}(n+1)(-2)^{\,n+1}u[n+1] + \tfrac{1}{2}\,n(-2)^n u[n]$${voz: hache de ene, igual a menos uno sobre dos, por «ene más uno», por menos dos a la ene más uno, por u de ene más uno, más uno sobre dos, por ene, por menos dos a la ene, por u de ene}
 
 Ahora se saca factor común. En el primer término, $(-2)^{n+1}$ es $(-2)^n$ por menos dos, y
 ese menos dos multiplicado por el menos un medio de adelante da más uno. Dejando todo
 sobre dos:
 
-$$h[n] = \frac{(-2)^n}{2}\left[\,2(n+1)u[n+1] + n\,u[n]\,\right]$$
+$$h[n] = \frac{(-2)^n}{2}\left[\,2(n+1)u[n+1] + n\,u[n]\,\right]$${voz: hache de ene, igual a «menos dos a la ene» sobre dos, por «dos por ene más uno, por u de ene más uno, más ene por u de ene»}
 
 Y acá viene el detalle fino. Ese escalón $u[n+1]$ hace que el primer término viva desde $n$
 igual a menos uno. Pero en menos uno el factor $2(n+1)$ vale cero, así que el término se
 anula igual. O sea que los dos escalones se pueden unificar en $u[n]$. Sumando $2n+2$ más
 $n$, que da $3n+2$:
 
-$$h[n] = \frac{(-2)^n}{2}\,(3n+2)\,u[n]$$
+$$h[n] = \frac{(-2)^n}{2}\,(3n+2)\,u[n]$${voz: hache de ene, igual a «menos dos a la ene» sobre dos, por «tres por ene más dos», por u de ene}
 
 **Paso cinco, la respuesta de estado cero por convolución.**
 
 Convolucionás la rampa con esa respuesta al impulso. Los dos escalones recortan la
 sumatoria entre cero y $n$, igual que siempre:
 
-$$y_{zs}[n] = \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+$$y_{zs}[n] = \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$${voz: i griega sub zeta ese de ene, igual a uno sobre dos, por sumatoria desde eme igual a cero hasta ene de «ene menos eme, por tres por eme más dos, por menos dos a la eme»}
 
 Y acá hay algo que conviene saber porque tranquiliza: **el libro deja esta respuesta
 escrita como sumatoria, sin cerrarla.** A veces no hay forma cerrada simple y lo que se
@@ -746,7 +746,7 @@ y evaluar los primeros valores es una respuesta válida y completa.
 
 Evaluando a mano los primeros cuatro:
 
-$$y_{zs}[0] = 0,\quad y_{zs}[1] = 1,\quad y_{zs}[2] = -3,\quad y_{zs}[3] = 9$$
+$$y_{zs}[0] = 0,\quad y_{zs}[1] = 1,\quad y_{zs}[2] = -3,\quad y_{zs}[3] = 9$${voz: i griega sub zeta ese de cero igual a cero, i griega sub zeta ese de uno igual a uno, i griega sub zeta ese de dos igual a menos tres, i griega sub zeta ese de tres igual a nueve}
 
 El de índice uno, por ejemplo, sale de un medio por dos, que es uno. El de índice dos sale
 de un medio por cuatro menos diez, que es menos tres.
@@ -755,7 +755,7 @@ de un medio por cuatro menos diez, que es menos tres.
 
 La total es la suma de las dos:
 
-$$y[n] = C_1\,n(-2)^n + C_2(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+$$y[n] = C_1\,n(-2)^n + C_2(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$${voz: i griega de ene, igual a ce sub uno por ene por menos dos a la ene, más ce sub dos por menos dos a la ene, más uno sobre dos por sumatoria desde eme igual a cero hasta ene de «ene menos eme, por tres por eme más dos, por menos dos a la eme»}
 
 Y ahora el truco que hace que esto funcione: las condiciones están en índices **negativos**,
 menos uno y menos dos. Para esos índices **la sumatoria está vacía**, porque arranca en
@@ -764,22 +764,22 @@ cero desaparece. Te quedan dos ecuaciones con solo $C_1$ y $C_2$.
 
 En menos uno, $(-2)^{-1}$ vale menos un medio:
 
-$$y[-1] = 1 = C_1(-1)\left(-\tfrac{1}{2}\right) + C_2\left(-\tfrac{1}{2}\right) = \tfrac{C_1}{2} - \tfrac{C_2}{2}$$
+$$y[-1] = 1 = C_1(-1)\left(-\tfrac{1}{2}\right) + C_2\left(-\tfrac{1}{2}\right) = \tfrac{C_1}{2} - \tfrac{C_2}{2}$${voz: i griega de menos uno, igual a uno, igual a ce sub uno por menos uno por menos uno sobre dos, más ce sub dos por menos uno sobre dos, igual a ce sub uno sobre dos, menos ce sub dos sobre dos}
 
 que es lo mismo que decir $C_1 - C_2 = 2$.
 
 En menos dos, $(-2)^{-2}$ vale un cuarto:
 
-$$y[-2] = -1 = C_1(-2)\left(\tfrac{1}{4}\right) + C_2\left(\tfrac{1}{4}\right) = -\tfrac{C_1}{2} + \tfrac{C_2}{4}$$
+$$y[-2] = -1 = C_1(-2)\left(\tfrac{1}{4}\right) + C_2\left(\tfrac{1}{4}\right) = -\tfrac{C_1}{2} + \tfrac{C_2}{4}$${voz: i griega de menos dos, igual a menos uno, igual a ce sub uno por menos dos por uno sobre cuatro, más ce sub dos por uno sobre cuatro, igual a menos ce sub uno sobre dos, más ce sub dos sobre cuatro}
 
 Sustituís $C_2 = C_1 - 2$ en la segunda, multiplicás todo por cuatro y te queda
 $-C_1 - 2 = -4$, o sea:
 
-$$C_1 = 2,\qquad C_2 = 0$$
+$$C_1 = 2,\qquad C_2 = 0$${voz: ce sub uno igual a dos, ce sub dos igual a cero}
 
 **La respuesta completa**, entonces:
 
-$$y[n] = 2n(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+$$y[n] = 2n(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$${voz: i griega de ene, igual a dos por ene por menos dos a la ene, más uno sobre dos por sumatoria desde eme igual a cero hasta ene de «ene menos eme, por tres por eme más dos, por menos dos a la eme»}
 
 **Paso siete, el chequeo.**
 
@@ -862,13 +862,13 @@ característica son los valores característicos.
 
 **Respuesta dos.** La característica es:
 
-$$z^2 - 0.7z + 0.12 = 0$$
+$$z^2 - 0.7z + 0.12 = 0$${voz: zeta al cuadrado, menos cero coma siete por zeta, más cero coma doce, igual a cero}
 
 El discriminante es 0.49 menos 0.48, o sea 0.01, y su raíz es 0.1:
 
-$$z = \frac{0.7 \pm 0.1}{2} \Longrightarrow z_1 = 0.4,\quad z_2 = 0.3$$
+$$z = \frac{0.7 \pm 0.1}{2} \Longrightarrow z_1 = 0.4,\quad z_2 = 0.3$${voz: zeta igual a «cero coma siete más menos cero coma uno» sobre dos, implica zeta sub uno igual a cero coma cuatro, zeta sub dos igual a cero coma tres}
 
-$$y_{zi}[n] = C_1(0.4)^n + C_2(0.3)^n$$
+$$y_{zi}[n] = C_1(0.4)^n + C_2(0.3)^n$${voz: i griega sub zeta i de ene, igual a ce sub uno por cero coma cuatro a la ene, más ce sub dos por cero coma tres a la ene}
 
 Es estable, porque las dos raíces tienen magnitud menor que uno. Y para chequear la
 factorización, $(z - 0.4)(z - 0.3)$ da de vuelta $z^2 - 0.7z + 0.12$.
@@ -878,7 +878,7 @@ magnitud es menor que uno, así que es estable.
 
 Por la ecuación 5.57, la suma de los valores absolutos tiene que ser finita:
 
-$$\sum_{k=0}^{\infty} \lvert 3(0.8)^k \rvert = 3\sum_{k=0}^{\infty}(0.8)^k = \frac{3}{1-0.8} = 15$$
+$$\sum_{k=0}^{\infty} \lvert 3(0.8)^k \rvert = 3\sum_{k=0}^{\infty}(0.8)^k = \frac{3}{1-0.8} = 15$${voz: sumatoria desde ka igual a cero hasta infinito de «valor absoluto de tres por cero coma ocho a la ka», igual a tres por sumatoria desde ka igual a cero hasta infinito de «cero coma ocho a la ka», igual a tres sobre «uno menos cero coma ocho», igual a quince}
 
 Da quince, que es finito: absolutamente sumable, estable. Los dos caminos coinciden.
 
@@ -892,7 +892,7 @@ $z = e^{sT}$, que manda uno al otro.
 imaginario puro y conjugado, con magnitud uno y ángulo de noventa grados, o sea
 $\frac{\pi}{2}$:
 
-$$y_{zi}[n] = A\cos\left(\frac{\pi n}{2}\right) + B\sin\left(\frac{\pi n}{2}\right)$$
+$$y_{zi}[n] = A\cos\left(\frac{\pi n}{2}\right) + B\sin\left(\frac{\pi n}{2}\right)$${voz: i griega sub zeta i de ene, igual a a mayúscula por coseno de «pi por ene sobre dos», más be mayúscula por seno de «pi por ene sobre dos»}
 
 No es estable: las raíces tienen magnitud exactamente uno, justo sobre el círculo unitario.
 Es el caso marginalmente estable que menciona el libro: oscila para siempre con amplitud
