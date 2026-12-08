@@ -91,7 +91,7 @@ de esa fila, llamado **coeficiente pivote**. Después, a cada fila que está má
 resta la fila pivote multiplicada por un número elegido a propósito. Ese número es la
 **fórmula 8.1**:
 
-$$f = \frac{a_{ik}}{a_{kk}} \qquad\text{y entonces}\qquad \text{nueva fila } i = \text{fila } i - f \cdot \text{fila } k$$
+$$f = \frac{a_{ik}}{a_{kk}} \qquad\text{y entonces}\qquad \text{nueva fila } i = \text{fila } i - f \cdot \text{fila } k$${voz: efe, igual a a sub i ka, sobre a sub ka ka, y entonces la nueva fila i es igual a la fila i, menos efe por la fila ka}
 
 El de abajo, el de los dos subíndices iguales, es el pivote. El de arriba es el elemento
 que querés hacer desaparecer.
@@ -114,7 +114,7 @@ olvidarte.
 
 Es bajar la escalera. La **fórmula 8.2**:
 
-$$x_n = \frac{b_n}{a_{nn}} \qquad\text{y después}\qquad x_i = \frac{b_i - \sum_{j=i+1}^{n} a_{ij}\,x_j}{a_{ii}}$$
+$$x_n = \frac{b_n}{a_{nn}} \qquad\text{y después}\qquad x_i = \frac{b_i - \sum_{j=i+1}^{n} a_{ij}\,x_j}{a_{ii}}$${voz: equis sub ene, igual a be sub ene sobre a sub ene ene, y después equis sub i, igual a «be sub i, menos sumatoria desde jota igual a i más uno hasta ene de a sub i jota por equis sub jota», sobre a sub i i}
 
 Leída en palabras: la última incógnita sale de una división sola. Y cualquier otra sale de
 agarrar su término independiente, restarle todo lo que ya conocés de esa fila, y dividir por
@@ -207,7 +207,7 @@ una sola cuenta nueva.
 
 Pero hay una corrección, y es la **fórmula 8.3**:
 
-$$D = (-1)^p\, a_{11}\, a'_{22}\, a''_{33} \cdots$$
+$$D = (-1)^p\, a_{11}\, a'_{22}\, a''_{33} \cdots$${voz: de mayúscula, igual a menos uno elevado a pe, por a sub uno uno, por a sub dos dos prima, por a sub tres tres doble prima, por puntos suspensivos}
 
 Esa $p$ es **la cantidad de intercambios de renglones** que hiciste durante el pivoteo. Y la
 regla es: **cada intercambio de renglones le cambia el signo al determinante.** Dos
@@ -232,7 +232,7 @@ de memoria**, y la pregunta cayó en el parcial del veinticinco de noviembre.
 
 La respuesta correcta es la **fórmula 8.4**:
 
-$$\frac{2n^3}{3} + O(n^2)$$
+$$\frac{2n^3}{3} + O(n^2)$${voz: dos ene al cubo sobre tres, más o grande de ene al cuadrado}
 
 **Dos tercios de ene al cubo. No un tercio.**
 
@@ -357,7 +357,7 @@ milímetro y el cruce se va corriendo kilómetros a lo largo de la mancha.
 Y de ahí sale el puente con el álgebra. Si las pendientes son casi iguales, y multiplicás en
 cruz esa igualdad aproximada, te queda la **fórmula 8.5**:
 
-$$a_{11}a_{22} - a_{12}a_{21} \approx 0$$
+$$a_{11}a_{22} - a_{12}a_{21} \approx 0$${voz: a sub uno uno por a sub dos dos, menos a sub uno dos por a sub dos uno, aproximadamente igual a cero}
 
 Que es exactamente el **determinante** de dos por dos. Conclusión, y es una frase para
 escribir tal cual: **un sistema mal condicionado tiene determinante cercano a cero.**
@@ -611,7 +611,7 @@ los términos independientes. No hace falta sustitución hacia atrás.
 Suena mejor, ¿no? Se saltea una fase entera. Y sin embargo **el método preferido sigue siendo
 Gauss**. Hay que poder explicar por qué, y el argumento es la **fórmula 8.6**:
 
-$$\text{Gauss-Jordan: } n^3 \qquad \text{contra} \qquad \text{Gauss: } \frac{2n^3}{3}$$
+$$\text{Gauss-Jordan: } n^3 \qquad \text{contra} \qquad \text{Gauss: } \frac{2n^3}{3}$${voz: Gauss-Jordan, ene al cubo, contra Gauss, dos ene al cubo sobre tres}
 
 Gauss-Jordan hace alrededor de **un cincuenta por ciento más de operaciones**.
 
@@ -643,7 +643,7 @@ Si no viste el capítulo seis, esto es lo mínimo. **Newton-Raphson** busca la r
 función. Parado en un punto, trazás la **tangente** a la curva ahí, y mirás dónde esa tangente
 cruza el eje. Ese cruce es tu próxima aproximación. Es la **fórmula 8.7**:
 
-$$x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$$
+$$x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$${voz: equis sub i más uno, igual a equis sub i, menos efe de equis sub i, sobre efe prima de equis sub i}
 
 **De dónde sale**, que es lo que después se generaliza: escribís el desarrollo de Taylor de
 la función truncado en el primer orden, o sea el valor más la derivada por el paso. Eso es
@@ -689,12 +689,12 @@ ecuación y cada columna es una incógnita**, que es la misma convención de sie
 
 La forma más cómoda de escribirlo es la **fórmula 8.8**:
 
-$$Z\,\Delta X = -F$$
+$$Z\,\Delta X = -F$${voz: zeta mayúscula por delta mayúscula equis mayúscula, igual a menos efe mayúscula}
 
 Y como escrita así, en símbolos, se escucha medio apretada, la misma fórmula dicha en
 palabras:
 
-$$\text{Jacobiano} \cdot \text{incremento} = -\,\text{funciones}$$
+$$\text{Jacobiano} \cdot \text{incremento} = -\,\text{funciones}$${voz: Jacobiano por incremento, igual a menos funciones}
 
 El Jacobiano es la matriz de derivadas parciales, el incremento es lo que hay que sumarle a
 la aproximación actual para pasar a la siguiente, y las funciones son las ecuaciones del
@@ -831,11 +831,11 @@ Son quince minutos. Pausá acá, agarrá papel y hacelo antes de escuchar la res
 Resolvelo por eliminación de Gauss **con pivoteo parcial**, mostrando la matriz aumentada
 después de cada columna, y calculá además el determinante. Las tres ecuaciones son:
 
-$$x_1 + x_2 - x_3 = 4$$
+$$x_1 + x_2 - x_3 = 4$${voz: equis sub uno, más equis sub dos, menos equis sub tres, igual a cuatro}
 
-$$6x_1 + 2x_2 + 2x_3 = 8$$
+$$6x_1 + 2x_2 + 2x_3 = 8$${voz: seis equis sub uno, más dos equis sub dos, más dos equis sub tres, igual a ocho}
 
-$$-3x_1 + 4x_2 + x_3 = 4$$
+$$-3x_1 + 4x_2 + x_3 = 4$${voz: menos tres equis sub uno, más cuatro equis sub dos, más equis sub tres, igual a cuatro}
 
 Dos pistas y nada más. Una: en la primera columna **hay que intercambiar**, así que te vas a
 tener que acordar de lo del signo. Dos: la solución da entera y los números son cómodos, así
@@ -874,13 +874,13 @@ en la primera.
 incógnita igual a ocho quintos, así que la tercera incógnita vale **menos uno**. Con eso, la
 segunda ecuación da **dos**. Y con las dos, la primera da **uno**.
 
-$$x_1 = 1 \qquad x_2 = 2 \qquad x_3 = -1$$
+$$x_1 = 1 \qquad x_2 = 2 \qquad x_3 = -1$${voz: equis sub uno igual a uno, equis sub dos igual a dos, equis sub tres igual a menos uno}
 
 **El determinante.** Producto de la diagonal: seis por cinco por menos ocho quintos, que da
 menos cuarenta y ocho. ¿Y el signo? Hubo **dos** intercambios, así que menos uno elevado a la
 dos es **más uno**, y el determinante queda en **menos cuarenta y ocho**.
 
-$$D = -48$$
+$$D = -48$${voz: de mayúscula, igual a menos cuarenta y ocho}
 
 ### Los tres chequeos
 

@@ -28,7 +28,7 @@ podés pedirme "explicame la fórmula 7.5" sin ambigüedad.
 Tenés una ecuación diferencial de primer orden con una condición inicial. Es la **fórmula
 7.1**:
 
-$$\frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0$$
+$$\frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0$${voz: la derivada de i griega respecto de equis, igual a efe de equis coma i griega, con i griega de equis sub cero igual a i griega sub cero}
 
 Y fijate qué información te da eso. **No te dice cuánto vale la función. Te dice cuánto
 vale su pendiente en cada punto.** Más la posición de arranque.
@@ -45,7 +45,7 @@ $h$.
 Y todos, absolutamente todos los del capítulo 25, tienen la misma forma. Es la **fórmula
 7.2**, y es la que hay que tener tatuada:
 
-$$y_{i+1} = y_i + \phi h$$
+$$y_{i+1} = y_i + \phi h$${voz: i griega sub i más uno, igual a i griega sub i, más fi por hache}
 
 Que en palabras es: **valor nuevo igual a valor viejo, más pendiente por tamaño de paso.**
 
@@ -97,7 +97,7 @@ punto uno está un paso más allá, y así.
 Tomás la pendiente en el punto donde estás parado y la usás para todo el intervalo. Es la
 **fórmula 7.3**:
 
-$$y_{i+1} = y_i + f(x_i, y_i)\,h$$
+$$y_{i+1} = y_i + f(x_i, y_i)\,h$${voz: i griega sub i más uno, igual a i griega sub i, más efe de equis sub i coma i griega sub i, por hache}
 
 Esto es la fórmula 7.2 con $\phi$ igual a $f$ evaluada en el punto donde estás. **La única
 novedad respecto de la 7.2 es que se reemplazó la $\phi$ por algo concreto**, y de acá en
@@ -191,7 +191,7 @@ La solución es elegante: **primero lo estimás con Euler, y después lo correg�
 
 El **predictor**, que es Euler común. Es la **fórmula 7.4**:
 
-$$y^0_{i+1} = y_i + f(x_i, y_i)\,h$$
+$$y^0_{i+1} = y_i + f(x_i, y_i)\,h$${voz: i griega sub i más uno con superíndice cero, igual a i griega sub i, más efe de equis sub i coma i griega sub i, por hache}
 
 **Ojo con ese cero de arriba, sobre todo escuchando.** El lector lo pronuncia "elevado a
 cero", pero **no es un exponente**: es un contador de iteración. Quiere decir "la versión
@@ -201,7 +201,7 @@ a cero" en este tramo, pensá "el valor predicho".
 
 Y el **corrector**, que usa el promedio de las dos pendientes. Es la **fórmula 7.5**:
 
-$$y_{i+1} = y_i + \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}\,h$$
+$$y_{i+1} = y_i + \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}\,h$${voz: i griega sub i más uno, igual a i griega sub i, más «efe de equis sub i coma i griega sub i, más efe de equis sub i más uno coma i griega sub i más uno con superíndice cero», sobre dos, por hache}
 
 **Leé los argumentos de las dos $f$, que ahí está todo.** La primera se evalúa en $x_i$ e
 $y_i$: es la pendiente al principio, la misma de Euler, que ya la tenías calculada y no hay
@@ -278,7 +278,7 @@ Tres, y acá está el detalle que todo el mundo se come: usá esa pendiente para
 
 Es la **fórmula 7.6**:
 
-$$y_{i+1} = y_i + f(x_{i+1/2},\, y_{i+1/2})\,h$$
+$$y_{i+1} = y_i + f(x_{i+1/2},\, y_{i+1/2})\,h$${voz: i griega sub i más uno, igual a i griega sub i, más efe de equis sub i más un medio coma i griega sub i más un medio, por hache}
 
 **Lo que hay que mirar acá es la mezcla de subíndices.** A la derecha del igual conviven
 dos cosas distintas: el $y_i$ suelto, que es el punto **original**, y los dos subíndices
@@ -317,7 +317,7 @@ cadena, se vuelve impracticable muy rápido.
 
 La forma general es la **fórmula 7.7**:
 
-$$y_{i+1} = y_i + \phi h, \qquad \phi = a_1 k_1 + a_2 k_2 + \cdots + a_n k_n$$
+$$y_{i+1} = y_i + \phi h, \qquad \phi = a_1 k_1 + a_2 k_2 + \cdots + a_n k_n$${voz: i griega sub i más uno, igual a i griega sub i, más fi por hache, donde fi es igual a a sub uno por ka sub uno, más a sub dos por ka sub dos, más puntos suspensivos, más a sub ene por ka sub ene}
 
 Esa $\phi$ se llama **función incremento**, y cada $k$ es una pendiente evaluada en un
 punto que depende de la $k$ anterior. Las constantes salen de igualar con la serie de
@@ -382,17 +382,17 @@ uno solo, es este.
 
 Es la **fórmula 7.8**:
 
-$$y_{i+1} = y_i + \frac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)h$$
+$$y_{i+1} = y_i + \frac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)h$${voz: i griega sub i más uno, igual a i griega sub i, más un sexto por «ka sub uno, más dos por ka sub dos, más dos por ka sub tres, más ka sub cuatro», por hache}
 
 con las cuatro pendientes:
 
-$$k_1 = f(x_i,\ y_i)$$
+$$k_1 = f(x_i,\ y_i)$${voz: ka sub uno, igual a efe de equis sub i coma i griega sub i}
 
-$$k_2 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_1 h\right)$$
+$$k_2 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_1 h\right)$${voz: ka sub dos, igual a efe de «equis sub i más un medio hache, coma i griega sub i más un medio ka sub uno hache»}
 
-$$k_3 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_2 h\right)$$
+$$k_3 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_2 h\right)$${voz: ka sub tres, igual a efe de «equis sub i más un medio hache, coma i griega sub i más un medio ka sub dos hache»}
 
-$$k_4 = f\!\left(x_i + h,\ y_i + k_3 h\right)$$
+$$k_4 = f\!\left(x_i + h,\ y_i + k_3 h\right)$${voz: ka sub cuatro, igual a efe de «equis sub i más hache, coma i griega sub i más ka sub tres hache»}
 
 **Cómo se leen esas cuatro, que parecen un enchastre y en realidad son todas iguales.**
 Cada $k$ es la función $f$ evaluada en dos argumentos, y los dos tienen la misma forma:
@@ -508,7 +508,7 @@ $a$ positivo. Su solución exacta es una exponencial decreciente: **tiende a cer
 Apliquemos Euler, o sea la fórmula 7.3. Acá la $f$ es simplemente menos $a$ por $y$, así
 que la reemplazo y saco factor común $y_i$. Es la **fórmula 7.9**:
 
-$$y_{i+1} = y_i + (-a y_i)h = (1 - ah)\,y_i$$
+$$y_{i+1} = y_i + (-a y_i)h = (1 - ah)\,y_i$${voz: i griega sub i más uno, igual a i griega sub i, más menos a por i griega sub i, por hache, igual a «uno menos a hache» por i griega sub i}
 
 **Seguí ese factor común despacio**, porque es el paso que hace toda la magia. Del primer
 renglón al segundo no hice nada raro: los dos términos tienen $y_i$, así que lo saco
@@ -521,7 +521,7 @@ viejo. La constante es ese paréntesis.
 Su valor característico es $z$ igual a uno menos $a$ por $h$. Y el criterio de estabilidad
 del capítulo 5 decía que el módulo de $z$ tiene que ser menor que uno. Aplicándolo:
 
-$$\lvert 1 - ah\rvert < 1 \iff 0 < h < \frac{2}{a}$$
+$$\lvert 1 - ah\rvert < 1 \iff 0 < h < \frac{2}{a}$${voz: la magnitud de uno menos a hache, menor que uno, si y solo si cero es menor que hache y hache es menor que dos sobre a}
 
 **De dónde sale ese despeje**, que conviene saber hacerlo y no solo citarlo. Que el módulo
 de algo sea menor que uno quiere decir que ese algo está **entre menos uno y uno**.
@@ -571,7 +571,7 @@ estabilidad. No importa que la solución esté suave: si agrandás el paso, el m
 Euler **hacia atrás**, también llamado implícito, evalúa la pendiente en el punto **nuevo**
 en vez del viejo. Es la **fórmula 7.10**:
 
-$$y_{i+1} = y_i + f(x_{i+1}, y_{i+1})\,h$$
+$$y_{i+1} = y_i + f(x_{i+1}, y_{i+1})\,h$${voz: i griega sub i más uno, igual a i griega sub i, más efe de equis sub i más uno coma i griega sub i más uno, por hache}
 
 **Compará esto con la fórmula 7.3 renglón contra renglón.** Son idénticas salvo por los
 subíndices de adentro de la $f$: donde Euler común decía $i$, acá dice $i$ más uno. Eso es
@@ -705,7 +705,7 @@ Eso, dicho así, es media carilla y cubre la pregunta entera.
 
 Aproxima la solución avanzando sobre la recta tangente, que es la fórmula 7.3:
 
-$$y_{i+1} = y_i + f(x_i, y_i)\,h$$
+$$y_{i+1} = y_i + f(x_i, y_i)\,h$${voz: i griega sub i más uno, igual a i griega sub i, más efe de equis sub i coma i griega sub i, por hache}
 
 Es la serie de Taylor cortada en el término lineal, y por eso su error local es de orden
 $h$ al cuadrado y el global de orden $h$: es **de primer orden**.
@@ -831,7 +831,7 @@ problema: $y' = -2y$, con $y(0) = 1$ y paso $h = 0.1$.
 
 **Respuesta uno.** La pendiente al principio es menos dos por uno, menos dos:
 
-$$y_1 = 1 + (-2)(0.1) = 0.8$$
+$$y_1 = 1 + (-2)(0.1) = 0.8$${voz: i griega sub uno, igual a uno más menos dos por cero coma uno, igual a cero coma ocho}
 
 El error es de 2.3 por ciento.
 
@@ -839,32 +839,32 @@ El error es de 2.3 por ciento.
 valor, es menos dos por 0.8, o sea menos 1.6. El promedio de las dos pendientes es menos
 1.8:
 
-$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$$
+$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$${voz: i griega sub uno, igual a uno menos uno coma ocho por cero coma uno, igual a cero coma ochenta y dos}
 
 El error baja a 0.16 por ciento.
 
 **Respuesta tres.** Medio paso con Euler: $y(0.05) = 1 - 2 \cdot 0.05 = 0.9$. La pendiente
 ahí es menos 1.8, y con ella se da el paso completo desde el principio:
 
-$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$$
+$$y_1 = 1 - 1.8 \cdot 0.1 = 0.82$${voz: i griega sub uno, igual a uno menos uno coma ocho por cero coma uno, igual a cero coma ochenta y dos}
 
 Para esta ecuación lineal coincide con Heun.
 
 **Respuesta cuatro.** Las cuatro pendientes:
 
-$$k_1 = -2$$
+$$k_1 = -2$${voz: ka sub uno, igual a menos dos}
 
-$$k_2 = -2\,(1 - 0.1) = -1.8$$
+$$k_2 = -2\,(1 - 0.1) = -1.8$${voz: ka sub dos, igual a menos dos por «uno menos cero coma uno», igual a menos uno coma ocho}
 
-$$k_3 = -2\,(1 - 0.09) = -1.82$$
+$$k_3 = -2\,(1 - 0.09) = -1.82$${voz: ka sub tres, igual a menos dos por «uno menos cero coma cero nueve», igual a menos uno coma ochenta y dos}
 
-$$k_4 = -2\,(1 - 0.182) = -1.636$$
+$$k_4 = -2\,(1 - 0.182) = -1.636$${voz: ka sub cuatro, igual a menos dos por «uno menos cero coma ciento ochenta y dos», igual a menos uno coma seiscientos treinta y seis}
 
 El promedio ponderado, uno, dos, dos, uno, sobre seis:
 
-$$\phi = \frac{-2 - 3.6 - 3.64 - 1.636}{6} = -1.812667$$
+$$\phi = \frac{-2 - 3.6 - 3.64 - 1.636}{6} = -1.812667$${voz: fi, igual a «menos dos, menos tres coma seis, menos tres coma sesenta y cuatro, menos uno coma seiscientos treinta y seis», sobre seis, igual a menos uno coma ocho uno dos seis seis siete}
 
-$$y_1 = 1 - 0.181267 = 0.818733$$
+$$y_1 = 1 - 0.181267 = 0.818733$${voz: i griega sub uno, igual a uno menos cero coma uno ocho uno dos seis siete, igual a cero coma ocho uno ocho siete tres tres}
 
 Contra el exacto 0.818731, la diferencia es de dos millonésimas. Mirá la escalera: Euler se
 equivocó en el segundo decimal, Heun en el tercero, y Runge-Kutta recién en el sexto.
@@ -872,7 +872,7 @@ equivocó en el segundo decimal, Heun en el tercero, y Runge-Kutta recién en el
 **Respuesta cinco.** Euler sobre esta ecuación da $y_{i+1} = (1 - 2h)\,y_i$, así que el
 valor característico es $z = 1 - 2h$. Es estable si su magnitud es menor que uno:
 
-$$\lvert 1 - 2h \rvert < 1 \Longleftrightarrow 0 < h < 1$$
+$$\lvert 1 - 2h \rvert < 1 \Longleftrightarrow 0 < h < 1$${voz: la magnitud de uno menos dos hache, menor que uno, si y solo si cero es menor que hache y hache es menor que uno}
 
 Para que además no oscile, $z$ no puede ser negativo, así que hace falta $h$ menor o igual
 que 0.5.
@@ -884,14 +884,14 @@ centésima pasa a cinco milésimas.
 
 **Respuesta siete.** Llamando $y_1$ a la $y$ y $y_2$ a su derivada:
 
-$$y_1' = y_2, \qquad y_2' = -2y_1 - 3y_2$$
+$$y_1' = y_2, \qquad y_2' = -2y_1 - 3y_2$${voz: i griega sub uno prima, igual a i griega sub dos, y i griega sub dos prima, igual a menos dos por i griega sub uno, menos tres por i griega sub dos}
 
 con $y_1(0) = 1$ y $y_2(0) = 0$. Un paso de Euler, con las dos pendientes calculadas en el
 punto inicial:
 
-$$y_1(0.1) = 1 + 0 \cdot 0.1 = 1$$
+$$y_1(0.1) = 1 + 0 \cdot 0.1 = 1$${voz: i griega sub uno de cero coma uno, igual a uno más cero por cero coma uno, igual a uno}
 
-$$y_2(0.1) = 0 + (-2 - 0) \cdot 0.1 = -0.2$$
+$$y_2(0.1) = 0 + (-2 - 0) \cdot 0.1 = -0.2$${voz: i griega sub dos de cero coma uno, igual a cero, más menos dos menos cero, por cero coma uno, igual a menos cero coma dos}
 
 **Respuesta ocho.** Porque su fórmula necesita valores anteriores al actual, y al principio
 solo se conoce el valor inicial. Los primeros puntos se calculan con un método de un paso,

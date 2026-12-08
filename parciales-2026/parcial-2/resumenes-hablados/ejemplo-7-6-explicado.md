@@ -48,7 +48,7 @@ La regla general: **centrá el intervalo de integración donde la señal sea sim
 Con $k$ igual a cero, la exponencial de la ecuación de análisis vale uno y la integral se
 vuelve trivial:
 
-$$a_0 = \frac{1}{T}\int_{-T_1}^{T_1} 1\,dt = \frac{2T_1}{T}$$
+$$a_0 = \frac{1}{T}\int_{-T_1}^{T_1} 1\,dt = \frac{2T_1}{T}$${voz: a sub cero, igual a uno sobre te mayúscula, por integral desde menos te sub uno hasta te sub uno de «uno, de te», igual a dos te sub uno sobre te mayúscula}
 
 Y mirá lo que es: **el área del pulso dividida por el período**. O sea, el valor promedio.
 Esto sale mirando el dibujo, sin integrar nada. Si el pulso ocupa la mitad del período, el
@@ -56,7 +56,7 @@ promedio es un medio.
 
 ### Paso dos, la integral para los demás
 
-$$a_k = \frac{1}{T}\int_{-T_1}^{T_1} e^{-jk\omega_0 t}\,dt$$
+$$a_k = \frac{1}{T}\int_{-T_1}^{T_1} e^{-jk\omega_0 t}\,dt$${voz: a sub ka, igual a uno sobre te mayúscula, por integral desde menos te sub uno hasta te sub uno de «e elevado a menos jota ka omega sub cero te, de te»}
 
 Y acá hace falta recordar una sola cosa: la primitiva de una exponencial es ella misma
 dividida por **lo que multiplica a la $t$ en el exponente**.
@@ -65,7 +65,7 @@ Lo que multiplica a la $t$ acá es **menos $j$ por $k$ por omega cero**, todo es
 la $j$ y con el signo menos incluidos. Ese es el punto donde la gente se equivoca: se
 olvidan la $j$, o se olvidan el menos.
 
-$$\int e^{-jk\omega_0 t}\,dt = \frac{e^{-jk\omega_0 t}}{-jk\omega_0}$$
+$$\int e^{-jk\omega_0 t}\,dt = \frac{e^{-jk\omega_0 t}}{-jk\omega_0}$${voz: integral de «e elevado a menos jota ka omega sub cero te, de te», igual a e elevado a menos jota ka omega sub cero te, sobre menos jota ka omega sub cero}
 
 ### La errata del libro, acá mismo
 
@@ -86,7 +86,7 @@ que alguien copió el denominador del resultado final hacia el paso intermedio s
 Arriba menos abajo. Al evaluar en más $T_1$ queda la exponencial con exponente negativo. Al
 evaluar en menos $T_1$, los dos signos menos se cancelan y queda con exponente positivo.
 
-$$a_k = -\frac{1}{T}\left(\frac{e^{-jk\omega_0 T_1} - e^{jk\omega_0 T_1}}{jk\omega_0}\right)$$
+$$a_k = -\frac{1}{T}\left(\frac{e^{-jk\omega_0 T_1} - e^{jk\omega_0 T_1}}{jk\omega_0}\right)$${voz: a sub ka, igual a menos uno sobre te mayúscula, por «e elevado a menos jota ka omega sub cero te sub uno, menos e elevado a jota ka omega sub cero te sub uno, todo sobre jota ka omega sub cero»}
 
 ### Paso cuatro, de dónde sale el 2
 
@@ -99,7 +99,7 @@ $j$ seno. Con exponente negativo, es coseno **menos** $j$ seno.
 Ahora **restalas**. Los cosenos se cancelan entre sí, y los dos términos de seno, al
 restarse con signos opuestos, **se suman**:
 
-$$e^{j\theta} - e^{-j\theta} = 2j\sin\theta$$
+$$e^{j\theta} - e^{-j\theta} = 2j\sin\theta$${voz: e elevado a jota theta, menos e elevado a menos jota theta, igual a dos jota por seno de theta}
 
 Ahí está el 2. Y no cayó del cielo: es literalmente **dos senos sumados**. Restar las dos
 exponenciales mata la parte real y duplica la imaginaria.
@@ -112,7 +112,7 @@ hay que dar vuelta el signo y queda **menos** dos $j$ seno.
 Reemplazando, pasan dos cancelaciones muy satisfactorias: **los dos signos menos se
 cancelan entre sí**, y **la $j$ de arriba se cancela con la de abajo**.
 
-$$a_k = \frac{2}{k\omega_0 T}\,\sin(k\omega_0 T_1)$$
+$$a_k = \frac{2}{k\omega_0 T}\,\sin(k\omega_0 T_1)$${voz: a sub ka, igual a dos sobre ka omega sub cero te mayúscula, por seno de ka omega sub cero te sub uno}
 
 ### Que la j se cancele no es casualidad
 
@@ -136,7 +136,7 @@ hubo que calcular ese caso aparte.
 
 Pero si multiplicás y dividís por $T_1$, pasa algo lindo:
 
-$$a_k = \frac{2T_1}{T}\cdot\frac{\sin(k\omega_0 T_1)}{k\omega_0 T_1}$$
+$$a_k = \frac{2T_1}{T}\cdot\frac{\sin(k\omega_0 T_1)}{k\omega_0 T_1}$${voz: a sub ka, igual a dos te sub uno sobre te mayúscula, por seno de ka omega sub cero te sub uno, sobre ka omega sub cero te sub uno}
 
 Ahora la cosa tiene la forma de una **sinc**, que es seno de algo dividido ese algo. Y como
 la sinc evaluada en cero vale uno, el límite cuando $k$ tiende a cero te da exactamente el
@@ -157,7 +157,7 @@ el pulso ocupa exactamente la mitad del período.
 
 Y reemplazando en la fórmula general, todo se simplifica muchísimo:
 
-$$a_k = \frac{1}{k\pi}\sin\!\left(\frac{k\pi}{2}\right)$$
+$$a_k = \frac{1}{k\pi}\sin\!\left(\frac{k\pi}{2}\right)$${voz: a sub ka, igual a uno sobre ka pi, por seno de ka pi sobre dos}
 
 Esta es, además, **la verificación de que la primera parte está bien**: es la misma fórmula
 que el libro usa después para sacar los valores numéricos, errata y todo.
@@ -213,7 +213,7 @@ valor medio, es el más alto de todos.
 
 Y acá llegamos a la ecuación que el profesor marcó:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$$
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a mayúscula sub ka por coseno de ka omega sub cero te más fi sub ka»}
 
 Pero como los coeficientes nos salieron **reales**, la fase es trivial: vale cero cuando el
 coeficiente es positivo, y pi cuando es negativo. Nada más.
@@ -221,11 +221,11 @@ coeficiente es positivo, y pi cuando es negativo. Nada más.
 Y como el coseno de algo más pi es menos el coseno, podés meter el signo adentro y
 olvidarte de las fases por completo:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} a_k \cos(k\omega_0 t)$$
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} a_k \cos(k\omega_0 t)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a sub ka por coseno de ka omega sub cero te»}
 
 Reemplazando los valores de la tabla:
 
-$$x(t) = \frac{1}{2} + \frac{2}{\pi}\cos\!\left(\frac{\pi}{2}t\right) - \frac{2}{3\pi}\cos\!\left(\frac{3\pi}{2}t\right) + \frac{2}{5\pi}\cos\!\left(\frac{5\pi}{2}t\right) - \frac{2}{7\pi}\cos\!\left(\frac{7\pi}{2}t\right) + \cdots$$
+$$x(t) = \frac{1}{2} + \frac{2}{\pi}\cos\!\left(\frac{\pi}{2}t\right) - \frac{2}{3\pi}\cos\!\left(\frac{3\pi}{2}t\right) + \frac{2}{5\pi}\cos\!\left(\frac{5\pi}{2}t\right) - \frac{2}{7\pi}\cos\!\left(\frac{7\pi}{2}t\right) + \cdots$${voz: equis de te, igual a un medio, más dos sobre pi por coseno de pi sobre dos te, menos dos sobre tres pi por coseno de tres pi sobre dos te, más dos sobre cinco pi por coseno de cinco pi sobre dos te, menos dos sobre siete pi por coseno de siete pi sobre dos te, más puntos suspensivos}
 
 Eso es exactamente lo que pidió el ejercicio tres del parcial: la Ecuación 7.11 desarrollada
 hasta el quinto armónico. Fijate que **el quinto armónico es el término con el cinco
@@ -239,7 +239,7 @@ un punto donde sepas cuánto vale la señal.
 En $t$ igual a cero estamos justo en el medio del pulso, así que la señal vale uno. Y en
 cero todos los cosenos valen uno, así que:
 
-$$x(0) = \frac{1}{2} + \frac{2}{\pi}\left(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots\right)$$
+$$x(0) = \frac{1}{2} + \frac{2}{\pi}\left(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots\right)$${voz: equis de cero, igual a un medio, más dos sobre pi, por «uno, menos un tercio, más un quinto, menos un séptimo, más puntos suspensivos»}
 
 Ese paréntesis es la **serie de Leibniz**, que converge a pi sobre cuatro. Entonces el
 segundo término da un medio, y un medio más un medio da **uno**.

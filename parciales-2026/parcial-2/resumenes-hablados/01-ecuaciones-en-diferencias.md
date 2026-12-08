@@ -95,7 +95,7 @@ El ejemplo del libro, el 5.3, es una caja de ahorro, y es perfecto porque lo ent
 cualquiera. El capital al final de este mes es el capital del mes pasado multiplicado por
 uno más la tasa de interés, más lo que depositaste este mes.
 
-$$y[n] = (1+i)\,y[n-1] + x[n]$$
+$$y[n] = (1+i)\,y[n-1] + x[n]$${voz: i griega de ene, igual a «uno más i» por i griega de ene menos uno, más equis de ene}
 
 Fijate en lo esencial: la salida depende de ella misma. El saldo de hoy depende del saldo
 de ayer. Eso es lo que hace que el sistema sea dinámico, que es la palabra elegante para
@@ -109,7 +109,7 @@ Acá hay una distinción que parece técnica y en realidad es muy intuitiva.
 El libro abre el capítulo con el modelo de la utilidad promedio de los últimos cien días.
 La forma obvia de calcularlo es sumar los cien valores y dividir por cien.
 
-$$y[n] = \frac{1}{100}\sum_{m=0}^{99} x[n-m]$$
+$$y[n] = \frac{1}{100}\sum_{m=0}^{99} x[n-m]$${voz: i griega de ene, igual a uno sobre cien, por sumatoria desde eme igual a cero hasta noventa y nueve de «equis de ene menos eme»}
 
 Esa es la ecuación 5.1, y es **no recursiva**: la salida depende solamente de la entrada.
 Funciona perfecto. El problema es que es ineficiente, porque cada día volvés a sumar cien
@@ -119,7 +119,7 @@ Ahora pensá cómo lo haría un panadero que quiere el promedio de ventas de los
 días. ¿Vuelve a sumar los cien días cada mañana? No. Agarra el promedio de ayer, le saca el
 día que se cayó de la ventana y le suma el día nuevo. Dos operaciones en vez de cien.
 
-$$y[n] = y[n-1] + \frac{1}{100}\left\{x[n] - x[n-100]\right\}$$
+$$y[n] = y[n-1] + \frac{1}{100}\left\{x[n] - x[n-100]\right\}$${voz: i griega de ene, igual a i griega de ene menos uno, más uno sobre cien, por «equis de ene menos equis de ene menos cien»}
 
 Esa es la ecuación 5.2, la forma **recursiva**. Y acá está lo importante: las dos
 ecuaciones describen exactamente el mismo sistema. No son dos sistemas parecidos. Es el
@@ -144,11 +144,11 @@ pena escribirla una vez, porque después todo lo demás se lee contra ella.
 **Fórmula 1.1, la forma general de una ecuación en diferencias.** Todos los términos de la
 salida de un lado y todos los de la entrada del otro.
 
-$$\sum_{k=0}^{N} a_k\,y[n-k] = \sum_{r=0}^{M} b_r\,x[n-r]$$
+$$\sum_{k=0}^{N} a_k\,y[n-k] = \sum_{r=0}^{M} b_r\,x[n-r]$${voz: sumatoria desde ka igual a cero hasta ene mayúscula de «a sub ka por i griega de ene menos ka», igual a sumatoria desde erre igual a cero hasta eme mayúscula de «be sub erre por equis de ene menos erre»}
 
 Desarrollada, que es como la vas a ver en un enunciado:
 
-$$a_0\,y[n] + a_1\,y[n-1] + \cdots + a_N\,y[n-N] = b_0\,x[n] + b_1\,x[n-1] + \cdots + b_M\,x[n-M]$$
+$$a_0\,y[n] + a_1\,y[n-1] + \cdots + a_N\,y[n-N] = b_0\,x[n] + b_1\,x[n-1] + \cdots + b_M\,x[n-M]$${voz: a sub cero por i griega de ene, más a sub uno por i griega de ene menos uno, más puntos suspensivos, más a sub ene mayúscula por i griega de ene menos ene mayúscula, igual a be sub cero por equis de ene, más be sub uno por equis de ene menos uno, más puntos suspensivos, más be sub eme mayúscula por equis de ene menos eme mayúscula}
 
 La regla para leer los subíndices es la misma de siempre: **el subíndice de cada
 coeficiente es cuántas muestras hacia atrás está el término que acompaña.** El $a_0$ va con
@@ -158,7 +158,7 @@ del lado de la entrada con las $b$.
 Y ahora lo importante, que es ver que la forma general no es nada nuevo. Agarrá la caja de
 ahorro, pasá todo lo de la salida a la izquierda y mirá qué queda:
 
-$$y[n] - (1+i)\,y[n-1] = x[n]$$
+$$y[n] - (1+i)\,y[n-1] = x[n]$${voz: i griega de ene, menos «uno más i» por i griega de ene menos uno, igual a equis de ene}
 
 Comparala término por término con la forma general y leé los coeficientes.
 
@@ -179,7 +179,7 @@ por la que al despejar vuelve a aparecer con el signo cambiado.
 **Fórmula 1.2, el despeje recursivo.** Esto es la fórmula 1.1 con la salida de hoy
 despejada, y es la que vas a usar de verdad para iterar.
 
-$$y[n] = \frac{1}{a_0}\left(\sum_{r=0}^{M} b_r\,x[n-r] - \sum_{k=1}^{N} a_k\,y[n-k]\right)$$
+$$y[n] = \frac{1}{a_0}\left(\sum_{r=0}^{M} b_r\,x[n-r] - \sum_{k=1}^{N} a_k\,y[n-k]\right)$${voz: i griega de ene, igual a uno sobre a sub cero, por «sumatoria desde erre igual a cero hasta eme mayúscula de be sub erre por equis de ene menos erre, menos sumatoria desde ka igual a uno hasta ene mayúscula de a sub ka por i griega de ene menos ka»}
 
 Mirá un detalle de esa sumatoria: la de la entrada arranca en cero y la de la salida
 arranca en **uno**. No es un capricho. El término con $k$ igual a cero es justamente
@@ -197,12 +197,12 @@ El orden es la diferencia entre el índice más alto y el índice más bajo de l
 
 **Fórmula 1.3, el orden.**
 
-$$\text{orden} = (\text{índice más alto de } y) - (\text{índice más bajo de } y)$$
+$$\text{orden} = (\text{índice más alto de } y) - (\text{índice más bajo de } y)$${voz: orden, igual al índice más alto de i griega, menos el índice más bajo de i griega}
 
 En la caja de ahorro el más alto es $n$ y el más bajo es $n-1$. La resta da uno: es de
 primer orden. En cambio acá:
 
-$$v[n+2] - 3v[n+1] + v[n] = 0$$
+$$v[n+2] - 3v[n+1] + v[n] = 0$${voz: uve de ene más dos, menos tres por uve de ene más uno, más uve de ene, igual a cero}
 
 el más alto es $n+2$ y el más bajo es $n$. La resta da dos: segundo orden.
 
@@ -234,13 +234,13 @@ nada de transformadas. Sumar y multiplicar.
 
 Hagamos uno completo. El enunciado pide resolver
 
-$$y[n] - 0.5\,y[n-1] = x[n]$$
+$$y[n] - 0.5\,y[n-1] = x[n]$${voz: i griega de ene, menos cero coma cinco por i griega de ene menos uno, igual a equis de ene}
 
 con la condición inicial $y[-1] = 4$ y con el escalón unitario como entrada.
 
 **Paso uno, despejar la salida de hoy.** Pasás el término atrasado al otro lado:
 
-$$y[n] = 0.5\,y[n-1] + x[n]$$
+$$y[n] = 0.5\,y[n-1] + x[n]$${voz: i griega de ene, igual a cero coma cinco por i griega de ene menos uno, más equis de ene}
 
 Eso es la fórmula 1.2 con los números adentro: acá $a_0$ vale uno, $a_1$ vale menos cero
 coma cinco y $b_0$ vale uno. El menos de la ecuación original se convirtió en un más al
@@ -252,11 +252,11 @@ escalón, así que $x[n]$ vale uno para todo $n$ mayor o igual que cero.
 **Paso tres, iterar.** Cada valor nuevo usa el anterior. Escuchá el ritmo, porque es
 siempre el mismo.
 
-$$y[0] = 0.5\,y[-1] + x[0] = 0.5(4) + 1 = 3$$
-$$y[1] = 0.5\,y[0] + x[1] = 0.5(3) + 1 = 2.5$$
-$$y[2] = 0.5\,y[1] + x[2] = 0.5(2.5) + 1 = 2.25$$
-$$y[3] = 0.5(2.25) + 1 = 2.125$$
-$$y[4] = 0.5(2.125) + 1 = 2.0625$$
+$$y[0] = 0.5\,y[-1] + x[0] = 0.5(4) + 1 = 3$${voz: i griega de cero, igual a cero coma cinco por i griega de menos uno, más equis de cero, igual a cero coma cinco por cuatro, más uno, igual a tres}
+$$y[1] = 0.5\,y[0] + x[1] = 0.5(3) + 1 = 2.5$${voz: i griega de uno, igual a cero coma cinco por i griega de cero, más equis de uno, igual a cero coma cinco por tres, más uno, igual a dos coma cinco}
+$$y[2] = 0.5\,y[1] + x[2] = 0.5(2.5) + 1 = 2.25$${voz: i griega de dos, igual a cero coma cinco por i griega de uno, más equis de dos, igual a cero coma cinco por dos coma cinco, más uno, igual a dos coma veinticinco}
+$$y[3] = 0.5(2.25) + 1 = 2.125$${voz: i griega de tres, igual a cero coma cinco por dos coma veinticinco, más uno, igual a dos coma ciento veinticinco}
+$$y[4] = 0.5(2.125) + 1 = 2.0625$${voz: i griega de cuatro, igual a cero coma cinco por dos coma ciento veinticinco, más uno, igual a dos coma cero seis dos cinco}
 
 ¿Escuchaste lo que está pasando? Arrancó en cuatro y va bajando: tres, dos y medio, dos y
 cuarto, dos coma uno, dos coma cero seis. Se acerca a dos y cada vez se mueve menos. Está
@@ -281,7 +281,7 @@ n, Salida, Valor de régimen
 entonces en régimen permanente el valor de hoy y el de ayer son el mismo. Llamemos a ese
 valor $y_\infty$. La ecuación queda así:
 
-$$y_\infty = 0.5\,y_\infty + 1 \quad\Longrightarrow\quad 0.5\,y_\infty = 1 \quad\Longrightarrow\quad y_\infty = 2$$
+$$y_\infty = 0.5\,y_\infty + 1 \quad\Longrightarrow\quad 0.5\,y_\infty = 1 \quad\Longrightarrow\quad y_\infty = 2$${voz: i griega sub infinito, igual a cero coma cinco por i griega sub infinito, más uno, implica que cero coma cinco por i griega sub infinito es igual a uno, implica que i griega sub infinito es igual a dos}
 
 Y los valores que calculaste van cayendo hacia dos. Cierra.
 
@@ -309,7 +309,7 @@ Tres señales. Las tenés que poder escribir sin pensar.
 
 **Fórmula 1.4, el impulso unitario.**
 
-$$\delta[n] = \begin{cases} 1 & n = 0 \\ 0 & n \neq 0 \end{cases}$$
+$$\delta[n] = \begin{cases} 1 & n = 0 \\ 0 & n \neq 0 \end{cases}$${voz: delta de ene, vale uno cuando ene es igual a cero, y vale cero cuando ene es distinto de cero}
 
 Es la delta de Kronecker. Una sola muestra encendida, en el origen, y todo lo demás
 apagado. Un golpe seco y nada más.
@@ -342,7 +342,7 @@ infinito en el origen. No. Esa es la continua. La discreta vale uno.
 
 **Fórmula 1.5, el escalón unitario.**
 
-$$u[n] = \begin{cases} 1 & n \geq 0 \\ 0 & n < 0 \end{cases}$$
+$$u[n] = \begin{cases} 1 & n \geq 0 \\ 0 & n < 0 \end{cases}$${voz: u de ene, vale uno cuando ene es mayor o igual que cero, y vale cero cuando ene es menor que cero}
 
 Atención al mayor o igual: $u[0]$ vale uno. El escalón discreto ya está prendido en el
 origen, no se prende después. Es un detalle chiquito que arruina cuentas.
@@ -354,14 +354,14 @@ el escalón es la integral de la delta.
 
 **Fórmula 1.6, el escalón como suma de deltas.** Es la ecuación 5.10 del libro.
 
-$$u[n] = \sum_{m=0}^{\infty} \delta[n-m]$$
+$$u[n] = \sum_{m=0}^{\infty} \delta[n-m]$${voz: u de ene, igual a sumatoria desde eme igual a cero hasta infinito de «delta de ene menos eme»}
 
 Tiene sentido si lo pensás: si vas apilando un uno en la posición cero, otro en la uno,
 otro en la dos, lo que queda prendido de ahí en adelante es un escalón.
 
 Desarrollada, que es como se entiende sola:
 
-$$u[n] = \delta[n] + \delta[n-1] + \delta[n-2] + \delta[n-3] + \cdots$$
+$$u[n] = \delta[n] + \delta[n-1] + \delta[n-2] + \delta[n-3] + \cdots$${voz: u de ene, igual a delta de ene, más delta de ene menos uno, más delta de ene menos dos, más delta de ene menos tres, más puntos suspensivos}
 
 Probala en una muestra cualquiera, por ejemplo la dos. Ahí la única delta que está
 encendida es $\delta[n-2]$, porque es la única cuyo paréntesis se hace cero. Todas las
@@ -372,7 +372,7 @@ deltas de la lista están en posiciones mayores o iguales que cero: la suma da c
 **Fórmula 1.7, la delta como diferencia de escalones.** Es la ecuación 5.11, y es la más
 útil de las dos.
 
-$$\delta[n] = u[n] - u[n-1]$$
+$$\delta[n] = u[n] - u[n-1]$${voz: delta de ene, igual a u de ene, menos u de ene menos uno}
 
 El escalón menos el escalón corrido un lugar. En todos lados se cancelan porque valen lo
 mismo, y solo sobrevive el origen. Quedate con esta idea, que es linda: derivar en discreto
@@ -382,7 +382,7 @@ es restarle el valor anterior.
 
 **Fórmula 1.8, la rampa.**
 
-$$r[n] = n\,u[n]$$
+$$r[n] = n\,u[n]$${voz: erre de ene, igual a ene por u de ene}
 
 Vale $n$ para $n$ mayor o igual que cero, y cero para $n$ negativo. Sube de a uno por
 muestra.
@@ -394,7 +394,7 @@ esta.
 
 **Fórmula 1.9, la propiedad de muestreo.** Es la ecuación 5.12 del libro.
 
-$$x[n] = \sum_{m=-\infty}^{\infty} x[m]\,\delta[n-m]$$
+$$x[n] = \sum_{m=-\infty}^{\infty} x[m]\,\delta[n-m]$${voz: equis de ene, igual a sumatoria desde eme igual a menos infinito hasta más infinito de «equis de eme por delta de ene menos eme»}
 
 En palabras: cualquier secuencia se puede escribir como una suma de impulsos desplazados,
 donde cada impulso está multiplicado por el valor que la señal tiene en ese lugar.
@@ -413,7 +413,7 @@ querés dejar libre.
 
 Suena abstracto. Desarrollada se entiende sola:
 
-$$x[n] = \cdots + x[-1]\delta[n+1] + x[0]\delta[n] + x[1]\delta[n-1] + x[2]\delta[n-2] + \cdots$$
+$$x[n] = \cdots + x[-1]\delta[n+1] + x[0]\delta[n] + x[1]\delta[n-1] + x[2]\delta[n-2] + \cdots$${voz: equis de ene, igual a puntos suspensivos, más equis de menos uno por delta de ene más uno, más equis de cero por delta de ene, más equis de uno por delta de ene menos uno, más equis de dos por delta de ene menos dos, más puntos suspensivos}
 
 Cada delta enciende un único instante y lo multiplica por el valor que la señal tiene ahí.
 Es descomponer la señal en sus muestras y volver a armarla.
@@ -434,7 +434,7 @@ la convolución.
 
 **Fórmula 1.10, la suma de convolución.**
 
-$$y_{zs}[n] = \sum_{m} x[m]\,h[n-m]$$
+$$y_{zs}[n] = \sum_{m} x[m]\,h[n-m]$${voz: i griega sub zeta ese de ene, igual a sumatoria sobre eme de «equis de eme por hache de ene menos eme»}
 
 Compará esa fórmula con la 1.9 y vas a ver que es la misma, con un solo cambio: donde
 había una delta ahora hay una $h$. Ese cambio es todo el punto 2.
@@ -449,7 +449,7 @@ medio hecho.
 Es mecánico. Te dan la secuencia dos, menos uno, cero, tres, para $n$ desde cero hasta
 tres. La escribís así:
 
-$$x[n] = 2\delta[n] - \delta[n-1] + 3\delta[n-3]$$
+$$x[n] = 2\delta[n] - \delta[n-1] + 3\delta[n-3]$${voz: equis de ene, igual a dos por delta de ene, menos delta de ene menos uno, más tres por delta de ene menos tres}
 
 Lo único que hay que entender: el coeficiente es el valor y el desplazamiento es la
 posición. El término de la posición dos no se escribe, porque ahí la señal vale cero.
@@ -462,7 +462,7 @@ Querés un pulso que valga uno desde la muestra cero hasta la muestra cuatro, la
 inclusive. La tentación es escribir $u[n] - u[n-4]$, y está mal: eso te da un pulso que
 termina en la muestra tres. Lo correcto es:
 
-$$p[n] = u[n] - u[n-5]$$
+$$p[n] = u[n] - u[n-5]$${voz: pe de ene, igual a u de ene, menos u de ene menos cinco}
 
 ¿Por qué cinco y no cuatro? Pensalo como la salida de un hotel. Si reservás hasta el día
 cuatro inclusive, no te vas el cuatro: te vas el cinco. El día cinco es el primer día que
@@ -475,7 +475,7 @@ $u[5] - u[0] = 1 - 1 = 0$, está afuera.
 
 **Fórmula 1.11, el pulso de $N$ muestras.**
 
-$$p[n] = u[n] - u[n-N]$$
+$$p[n] = u[n] - u[n-N]$${voz: pe de ene, igual a u de ene, menos u de ene menos ene mayúscula}
 
 Dura $N$ muestras, que van desde la cero hasta la $N-1$. Acá vuelve la advertencia del
 principio: la ene minúscula es la muestra que estás mirando y la ene mayúscula es el largo
@@ -488,7 +488,7 @@ Vamos de nuevo con esas dos cuentas, pero sin saltear nada.
 
 Evaluar el pulso en una muestra es reemplazar la $n$ por ese número. En la muestra cuatro:
 
-$$p[4] = u[4] - u[4-5] = u[4] - u[-1]$$
+$$p[4] = u[4] - u[4-5] = u[4] - u[-1]$${voz: pe de cuatro, igual a u de cuatro, menos u de cuatro menos cinco, igual a u de cuatro, menos u de menos uno}
 
 Ese $u[-1]$ no sale de la nada. Sale de que el segundo escalón está corrido: adentro dice
 $n-5$, y con $n$ igual a cuatro queda cuatro menos cinco, menos uno.
@@ -537,7 +537,7 @@ cero, uno, y $p[-1]$ da cero menos cero, cero.
 
 Hacele la misma verificación a la versión tentadora, $u[n] - u[n-4]$, en la muestra cuatro:
 
-$$u[4] - u[0] = 1 - 1 = 0$$
+$$u[4] - u[0] = 1 - 1 = 0$${voz: u de cuatro, menos u de cero, igual a uno menos uno, igual a cero}
 
 Da cero. La muestra cuatro quedó afuera, así que ese pulso termina en la tres. Dos cuentas
 de cinco segundos y te diste cuenta antes de entregar.
@@ -607,7 +607,7 @@ iniciales.
 
 **Respuesta dos.**
 
-$$x[n] = \delta[n+1] - 2\delta[n-1] + 4\delta[n-2]$$
+$$x[n] = \delta[n+1] - 2\delta[n-1] + 4\delta[n-2]$${voz: equis de ene, igual a delta de ene más uno, menos dos por delta de ene menos uno, más cuatro por delta de ene menos dos}
 
 El coeficiente es el valor y el corrimiento es la posición. La muestra uno negativa va con
 $\delta[n+1]$, porque la delta se prende donde lo de adentro vale cero. Y la muestra cero no
@@ -615,7 +615,7 @@ aparece, porque ahí la señal vale cero.
 
 **Respuesta tres.**
 
-$$p[n] = u[n-2] - u[n-7]$$
+$$p[n] = u[n-2] - u[n-7]$${voz: pe de ene, igual a u de ene menos dos, menos u de ene menos siete}
 
 El primer escalón arranca donde empieza el pulso, en la dos. El que resta arranca en la
 primera muestra que ya no está, que es la siete, no la seis. Verificalo en los bordes, como
@@ -625,13 +625,13 @@ $u[5] - u[0] = 1 - 1 = 0$, afuera.
 **Respuesta cuatro.** Con entrada impulso, la entrada vale uno en la muestra cero y cero en
 todas las demás. Entonces:
 
-$$y[0] = 0.8 \cdot 0 + 1 = 1$$
+$$y[0] = 0.8 \cdot 0 + 1 = 1$${voz: i griega de cero, igual a cero coma ocho por cero, más uno, igual a uno}
 
-$$y[1] = 0.8 \cdot 1 + 0 = 0.8$$
+$$y[1] = 0.8 \cdot 1 + 0 = 0.8$${voz: i griega de uno, igual a cero coma ocho por uno, más cero, igual a cero coma ocho}
 
-$$y[2] = 0.8 \cdot 0.8 = 0.64$$
+$$y[2] = 0.8 \cdot 0.8 = 0.64$${voz: i griega de dos, igual a cero coma ocho por cero coma ocho, igual a cero coma sesenta y cuatro}
 
-$$y[3] = 0.8 \cdot 0.64 = 0.512$$
+$$y[3] = 0.8 \cdot 0.64 = 0.512$${voz: i griega de tres, igual a cero coma ocho por cero coma sesenta y cuatro, igual a cero coma quinientos doce}
 
 Tiende a cero, porque después del golpe no entra nada más y cada paso multiplica por 0.8,
 que es menor que uno. Y fijate que lo que acabás de calcular es la respuesta al impulso:

@@ -66,7 +66,7 @@ de entrada cero, que es el punto 3.
 **Fórmula 2.1, la respuesta al impulso en el caso más general.** Es la ecuación 5.15 del
 libro.
 
-$$H\{\delta[n-m]\} = h[n,m]$$
+$$H\{\delta[n-m]\} = h[n,m]$${voz: hache mayúscula de «delta de ene menos eme», igual a hache de ene coma eme}
 
 Se lee así: $h[n,m]$ es la salida en el instante $n$ cuando el impulso se aplicó en el
 instante $m$. Dos índices, porque en general el sistema podría responder distinto según
@@ -89,7 +89,7 @@ Y ahí aparece la suma de convolución.
 **Fórmula 2.2, la suma de convolución.** Es la ecuación 5.19 del libro, y es la fórmula de
 todo el punto.
 
-$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$$
+$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a menos infinito hasta más infinito de «equis de eme por hache de ene menos eme»}
 
 Si venís del punto 1, esto ya lo viste: es la fórmula 1.10. Y si la comparás con la
 propiedad de muestreo, que era la fórmula 1.9, vas a ver que cambió una sola letra. Donde
@@ -184,13 +184,13 @@ Probemos con el instante uno, que es el más interesante porque ahí se superpon
 ecos. Con $n$ igual a uno, la sumatoria tiene dos términos que no son cero, el golpe de la
 muestra cero y el de la muestra uno:
 
-$$y[1] = x[0]\,h[1] + x[1]\,h[0]$$
+$$y[1] = x[0]\,h[1] + x[1]\,h[0]$${voz: i griega de uno, igual a equis de cero por hache de uno, más equis de uno por hache de cero}
 
 El primer término es el golpe de tamaño dos, escuchado un instante después, cuando su eco
 ya bajó a la mitad. El segundo es el golpe de tamaño tres, escuchado en el mismo instante
 en que llegó. Con los números:
 
-$$y[1] = 2 \cdot 0.5 + 3 \cdot 1 = 4$$
+$$y[1] = 2 \cdot 0.5 + 3 \cdot 1 = 4$${voz: i griega de uno, igual a dos por cero coma cinco, más tres por uno, igual a cuatro}
 
 Cuatro, igual que en la tabla.
 
@@ -246,7 +246,7 @@ pongo número.
 **Fórmula 2.3, la convolución en condiciones de parcial.** Es la ecuación 5.22 del libro:
 sistema lineal, causal e invariante, y entrada que arranca en cero.
 
-$$y_{zs}[n] = \sum_{m=0}^{n} x[m]\,h[n-m]$$
+$$y_{zs}[n] = \sum_{m=0}^{n} x[m]\,h[n-m]$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a cero hasta ene de «equis de eme por hache de ene menos eme»}
 
 La diferencia con la fórmula 2.2 son los dos límites, nada más. Y ninguno de los dos se
 escribe de memoria: los dos se deducen, y la sección que viene es justamente eso.
@@ -255,7 +255,7 @@ escribe de memoria: los dos se deducen, y la sección que viene es justamente es
 
 **Fórmula 2.4, la convolución conmuta.**
 
-$$y_{zs}[n] = x[n] * h[n] = h[n] * x[n]$$
+$$y_{zs}[n] = x[n] * h[n] = h[n] * x[n]$${voz: i griega sub zeta ese de ene, igual a equis de ene convolucionado con hache de ene, igual a hache de ene convolucionado con equis de ene}
 
 El libro lo demuestra con un cambio de variable y hay un detalle que conviene escuchar. Al
 dar vuelta los límites de una sumatoria, **la suma no cambia de signo**, a diferencia de
@@ -292,7 +292,7 @@ Lo voy a hacer lentísimo, porque acá es donde se gana o se pierde el ejercicio
 
 Arrancamos de la suma honesta, la que no supone nada:
 
-$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$$
+$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a menos infinito hasta más infinito de «equis de eme por hache de ene menos eme»}
 
 **Antes de tocar nada, una aclaración que ordena todo lo que viene.** En esta suma, $n$
 está **fijo** y $m$ es el que se mueve. Si te preguntan la salida en el instante dos,
@@ -309,7 +309,7 @@ que cero.
 
 Entonces, para cualquier $m$ negativo, el término completo de la suma es:
 
-$$x[m]\,h[n-m] = 0 \cdot h[n-m] = 0$$
+$$x[m]\,h[n-m] = 0 \cdot h[n-m] = 0$${voz: equis de eme por hache de ene menos eme, igual a cero por hache de ene menos eme, igual a cero}
 
 Y acá está el punto fino, el que conviene decir con todas las letras en la hoja: **no
 estoy suponiendo que $m$ sea mayor o igual que cero. Estoy observando que los términos con
@@ -324,13 +324,13 @@ Acá hay un paso intermedio que mucha gente se saltea. La $h$ está definida com
 $h[n] = a^n u[n]$, pero lo que entra en la suma es $h[n-m]$: la misma fórmula, con el
 argumento cambiado. Hay que reemplazar **en todos lados**, también adentro del escalón:
 
-$$h[n-m] = a^{\,n-m}\,u[n-m]$$
+$$h[n-m] = a^{\,n-m}\,u[n-m]$${voz: hache de ene menos eme, igual a a elevado a ene menos eme, por u de ene menos eme}
 
 Fijate que el escalón quedó evaluado en $n-m$, no en $n$ y no en $m$. Y, por lo mismo de
 antes, vale cero cuando su argumento es negativo. Así que el término se salva únicamente
 si se cumple:
 
-$$n - m \ge 0$$
+$$n - m \ge 0$${voz: ene menos eme, mayor o igual que cero}
 
 **El despeje, que es exactamente donde se pierde el punto.** Queremos esto escrito como
 una condición sobre $m$, porque $m$ es el que recorre. Pasamos el $m$ sumando al otro lado
@@ -355,7 +355,7 @@ Por eso se intersecan.
 
 **Fórmula 2.5, el rango del contador cuando las dos señales son causales.**
 
-$$0 \le m \le n$$
+$$0 \le m \le n$${voz: cero menor o igual que eme, y eme menor o igual que ene}
 
 Y ahora lo importante, que es de dónde salió cada extremo: **el cero de abajo lo puso la
 entrada** (paso uno) y **el $n$ de arriba lo puso la respuesta al impulso** (paso dos). Son
@@ -370,7 +370,7 @@ estás escribiendo de memoria algo que el ejercicio pide justificar.
 Con eso la suma ya tiene límites, y como la entrada vale uno en todo ese rango, lo único
 que queda adentro es la $h$:
 
-$$y_{zs}[n] = \sum_{m=0}^{n} a^{\,n-m}$$
+$$y_{zs}[n] = \sum_{m=0}^{n} a^{\,n-m}$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a cero hasta ene de «a elevado a ene menos eme»}
 
 **Paso cuatro: qué pasa cuando $n$ es negativo.**
 
@@ -420,7 +420,7 @@ Ejemplo 5.4, y sirve cuando alguna señal tiene fórmula.
 
 El enunciado: $h[n] = u[n]$ y $x[n] = n\,u[n]$.
 
-$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} m\,u[m]\,u[n-m] = \sum_{m=0}^{n} m$$
+$$y_{zs}[n] = \sum_{m=-\infty}^{\infty} m\,u[m]\,u[n-m] = \sum_{m=0}^{n} m$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a menos infinito hasta más infinito de «eme por u de eme por u de ene menos eme», igual a sumatoria desde eme igual a cero hasta ene de «eme»}
 
 Los límites salieron de lo de siempre: $u[m]$ da $m$ mayor o igual que cero, $u[n-m]$ da
 $m$ menor o igual que $n$. Y el uno de $h$ no aporta factor, porque el escalón vale uno en
@@ -429,7 +429,7 @@ todo su soporte.
 Los primeros valores son cero, uno, tres, seis, diez. Si te suena, es porque son los
 **números triangulares**: uno, uno más dos, uno más dos más tres. La fórmula es conocida:
 
-$$y_{zs}[n] = \frac{n(n+1)}{2}\,u[n]$$
+$$y_{zs}[n] = \frac{n(n+1)}{2}\,u[n]$${voz: i griega sub zeta ese de ene, igual a ene por «ene más uno», sobre dos, por u de ene}
 
 Y acá va una interpretación que vale la pena guardar. $h[n] = u[n]$ es un **acumulador**:
 convolucionar con el escalón es sumar todo lo que entró hasta ahora. Es el análogo discreto
@@ -524,7 +524,7 @@ da cuatro. Cierra.
 **El de los polinomios.** Si escribís cada señal como un polinomio, usando las muestras
 como coeficientes, y los multiplicás, te tienen que dar los mismos números:
 
-$$(1 + 2z + 3z^2)(1 + z) = 1 + 3z + 5z^2 + 3z^3$$
+$$(1 + 2z + 3z^2)(1 + z) = 1 + 3z + 5z^2 + 3z^3$${voz: «uno más dos por zeta, más tres por zeta al cuadrado», por «uno más zeta», igual a uno, más tres por zeta, más cinco por zeta al cuadrado, más tres por zeta al cubo}
 
 Uno, tres, cinco, tres. Los mismos. Y no es una coincidencia ni una analogía: cuando
 multiplicás polinomios, los coeficientes que terminan juntos son exactamente los que tienen
@@ -617,7 +617,7 @@ Todo sale de una sola propiedad.
 
 **Fórmula 2.6, el atajo de las deltas.**
 
-$$x[n] * \delta[n-k] = x[n-k]$$
+$$x[n] * \delta[n-k] = x[n-k]$${voz: equis de ene convolucionado con delta de ene menos ka, igual a equis de ene menos ka}
 
 En palabras: **convolucionar con una delta corrida es, simplemente, correr la señal.** La
 delta no deforma nada, solo mueve.
@@ -650,7 +650,7 @@ que dar el producto de las sumas de amplitudes de las dos entradas.**
 
 **Fórmula 2.7, el chequeo de las sumas.**
 
-$$\sum_n y[n] = \Big(\sum_n x[n]\Big)\Big(\sum_n h[n]\Big)$$
+$$\sum_n y[n] = \Big(\sum_n x[n]\Big)\Big(\sum_n h[n]\Big)$${voz: sumatoria sobre ene de «i griega de ene», igual a sumatoria sobre ene de «equis de ene», por sumatoria sobre ene de «hache de ene»}
 
 Sumás los coeficientes de $x$, sumás los de $h$, multiplicás, y eso tiene que coincidir con
 la suma de los coeficientes del resultado. Si no coincide, perdiste un término o te
@@ -664,8 +664,8 @@ anunciando.
 
 El enunciado da
 
-$$x[n] = \delta[n] + 2\delta[n-1] - \delta[n-3]$$
-$$h[n] = 2\delta[n+1] + 2\delta[n-1]$$
+$$x[n] = \delta[n] + 2\delta[n-1] - \delta[n-3]$${voz: equis de ene, igual a delta de ene, más dos por delta de ene menos uno, menos delta de ene menos tres}
+$$h[n] = 2\delta[n+1] + 2\delta[n-1]$${voz: hache de ene, igual a dos por delta de ene más uno, más dos por delta de ene menos uno}
 
 y pide la convolución de $x[n+2]$ con $h[n]$.
 
@@ -677,7 +677,7 @@ en índices negativos**, y arrancar en cero las borra.
 
 $x[n+2]$ es la señal **adelantada** dos lugares, o sea movida hacia la izquierda:
 
-$$x[n+2] = \delta[n+2] + 2\delta[n+1] - \delta[n-1]$$
+$$x[n+2] = \delta[n+2] + 2\delta[n+1] - \delta[n-1]$${voz: equis de ene más dos, igual a delta de ene más dos, más dos por delta de ene más uno, menos delta de ene menos uno}
 
 Pará un segundo en el control de signo, porque es el error más caro del capítulo. Al
 reemplazar $n$ por $n+2$ dentro de $\delta[n-3]$, queda $\delta[n+2-3]$, que es
@@ -751,7 +751,7 @@ fórmula 2.6 con una amplitud de cada lado.
 
 **Fórmula 2.8, el producto de dos deltas con amplitud.**
 
-$$A\,\delta[n-k] \;*\; B\,\delta[n-l] \;=\; AB\,\delta[n-(k+l)]$$
+$$A\,\delta[n-k] \;*\; B\,\delta[n-l] \;=\; AB\,\delta[n-(k+l)]$${voz: a mayúscula por delta de ene menos ka, convolucionado con be mayúscula por delta de ene menos ele, igual a a mayúscula por be mayúscula, por delta de ene menos «ka más ele»}
 
 Acá entran dos letras nuevas: $A$ y $B$ son las amplitudes, los números que multiplican a
 cada delta, y $l$ es el corrimiento de la segunda, igual que $k$ era el de la primera.
@@ -826,7 +826,7 @@ escribe con un más tres adentro.
 
 Juntando las cinco que sobrevivieron, de izquierda a derecha:
 
-$$y[n] = 2\delta[n+3] + 4\delta[n+2] + 2\delta[n+1] + 2\delta[n] - 2\delta[n-2]$$
+$$y[n] = 2\delta[n+3] + 4\delta[n+2] + 2\delta[n+1] + 2\delta[n] - 2\delta[n-2]$${voz: i griega de ene, igual a dos por delta de ene más tres, más cuatro por delta de ene más dos, más dos por delta de ene más uno, más dos por delta de ene, menos dos por delta de ene menos dos}
 
 Fijate que **no hay término con $\delta[n-1]$**, que sería el del índice uno: ese es el
 agujero del que hablábamos.
@@ -928,7 +928,7 @@ La tabla tiene tres filas, una por muestra de la entrada, y dos columnas, una po
 de la respuesta al impulso. Como todo vale uno, los seis productos valen uno. Sumando por
 antidiagonales queda:
 
-$$y[n] = \delta[n] + 2\delta[n-1] + 2\delta[n-2] + \delta[n-3]$$
+$$y[n] = \delta[n] + 2\delta[n-1] + 2\delta[n-2] + \delta[n-3]$${voz: i griega de ene, igual a delta de ene, más dos por delta de ene menos uno, más dos por delta de ene menos dos, más delta de ene menos tres}
 
 Dos chequeos. El rango va de cero a tres, que son cuatro muestras, y tres más dos menos uno
 da cuatro. Y la suma: la entrada suma tres, la respuesta al impulso suma dos, y tres por dos
@@ -938,16 +938,16 @@ es seis, igual que uno más dos más dos más uno.
 o igual que cero; de $u[n-m]$ sale que $m$ es menor o igual que $n$. Entonces la suma va de
 cero a $n$:
 
-$$y_{zs}[n] = \sum_{m=0}^{n} (0.5)^{n-m} = (0.5)^n \sum_{m=0}^{n} 2^{m}$$
+$$y_{zs}[n] = \sum_{m=0}^{n} (0.5)^{n-m} = (0.5)^n \sum_{m=0}^{n} 2^{m}$${voz: i griega sub zeta ese de ene, igual a sumatoria desde eme igual a cero hasta ene de «cero coma cinco elevado a ene menos eme», igual a cero coma cinco a la ene, por sumatoria desde eme igual a cero hasta ene de «dos a la eme»}
 
 La segunda suma es geométrica de razón dos:
 
-$$\sum_{m=0}^{n} 2^{m} = 2^{n+1} - 1$$
+$$\sum_{m=0}^{n} 2^{m} = 2^{n+1} - 1$${voz: sumatoria desde eme igual a cero hasta ene de «dos a la eme», igual a dos elevado a ene más uno, menos uno}
 
 Multiplicando por $(0.5)^n$, el $2^{n+1}$ se convierte en dos y el menos uno en
 $(0.5)^n$:
 
-$$y_{zs}[n] = \left(2 - (0.5)^n\right) u[n]$$
+$$y_{zs}[n] = \left(2 - (0.5)^n\right) u[n]$${voz: i griega sub zeta ese de ene, igual a «dos menos cero coma cinco a la ene» por u de ene}
 
 Chequeos: en la muestra cero da dos menos uno, uno, que es el único término de la suma. En
 la muestra uno da dos menos 0.5, o sea 1.5. Y cuando $n$ crece tiende a dos, que es uno
@@ -970,7 +970,7 @@ amplitudes se multiplican:
 | dos más uno, o sea tres | menos uno por uno, menos uno |
 | dos más dos, o sea cuatro | menos uno por dos, menos dos |
 
-$$y[n] = 3\delta[n] + 6\delta[n-1] - \delta[n-3] - 2\delta[n-4]$$
+$$y[n] = 3\delta[n] + 6\delta[n-1] - \delta[n-3] - 2\delta[n-4]$${voz: i griega de ene, igual a tres por delta de ene, más seis por delta de ene menos uno, menos delta de ene menos tres, menos dos por delta de ene menos cuatro}
 
 El control: la entrada suma dos, la respuesta al impulso suma tres, y el producto es seis.
 La salida suma tres más seis menos uno menos dos, que también da seis. Y el rango esperado

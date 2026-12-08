@@ -43,7 +43,7 @@ integrada. Segundo, **aplicarle a los coeficientes la operación que dice la tab
 Y la señal conocida es casi siempre esta, con su valor medio y su coeficiente general. Es
 la **fórmula 6.1**, la salsa base:
 
-$$a_0 = \frac{2T_1}{T}, \qquad a_k = \frac{2}{k\omega_0 T}\sin(k\omega_0 T_1)$$
+$$a_0 = \frac{2T_1}{T}, \qquad a_k = \frac{2}{k\omega_0 T}\sin(k\omega_0 T_1)$${voz: a sub cero, igual a dos te sub uno sobre te mayúscula, y a sub ka, igual a dos sobre ka omega sub cero te mayúscula, por seno de ka omega sub cero te sub uno}
 
 **Qué es cada letra ahí**, porque si no se entiende la fórmula 6.1 no se entiende nada de
 lo que sigue:
@@ -66,7 +66,7 @@ Ejemplo 7.6 tenemos período cuatro, semiancho uno y frecuencia fundamental pi s
 
 El valor medio sale de una sola cuenta:
 
-$$a_0 = \frac{2T_1}{T} = \frac{2\cdot 1}{4} = \frac{1}{2}$$
+$$a_0 = \frac{2T_1}{T} = \frac{2\cdot 1}{4} = \frac{1}{2}$${voz: a sub cero, igual a dos te sub uno sobre te mayúscula, igual a dos por uno sobre cuatro, igual a un medio}
 
 El coeficiente general tiene **dos lugares** donde meter números: el denominador de afuera
 y el argumento del seno. Conviene resolverlos por separado, que es la mitad del truco para
@@ -74,11 +74,11 @@ no equivocarse.
 
 Primero el denominador de afuera:
 
-$$k\omega_0 T = k\cdot\frac{\pi}{2}\cdot 4 = 2k\pi$$
+$$k\omega_0 T = k\cdot\frac{\pi}{2}\cdot 4 = 2k\pi$${voz: ka omega sub cero te mayúscula, igual a ka por pi sobre dos por cuatro, igual a dos ka pi}
 
 Y ahora el argumento del seno, que lleva $T_1$ y **no** lleva $T$:
 
-$$k\omega_0 T_1 = k\cdot\frac{\pi}{2}\cdot 1 = \frac{k\pi}{2}$$
+$$k\omega_0 T_1 = k\cdot\frac{\pi}{2}\cdot 1 = \frac{k\pi}{2}$${voz: ka omega sub cero te sub uno, igual a ka por pi sobre dos por uno, igual a ka pi sobre dos}
 
 Ese par de cuentas es donde se pierde el ejercicio: **las dos empiezan igual, con $k$ por
 omega cero, pero una termina multiplicada por el período y la otra por el semiancho.** Si
@@ -87,12 +87,12 @@ el álgebra esté bien.
 
 Ahora sí, los dos resultados adentro de la fórmula 6.1:
 
-$$a_k = \frac{2}{2k\pi}\,\sin\frac{k\pi}{2}$$
+$$a_k = \frac{2}{2k\pi}\,\sin\frac{k\pi}{2}$${voz: a sub ka, igual a dos sobre dos ka pi, por seno de ka pi sobre dos}
 
 El dos de arriba y el dos de abajo se van, y queda la versión que vas a usar todo el
 apunte:
 
-$$a_k = \frac{\sin(k\pi/2)}{k\pi}$$
+$$a_k = \frac{\sin(k\pi/2)}{k\pi}$${voz: a sub ka, igual a seno de ka pi sobre dos, sobre ka pi}
 
 De oído: **seno de ka pi sobre dos, dividido ka pi.** Reconocela, porque reaparece en cada
 sección de acá en adelante.
@@ -152,7 +152,7 @@ tiempo y el de los coeficientes, y la flecha te cruza de uno al otro. Cuando esc
 
 **Linealidad.** Es la **fórmula 6.2**, y es la que más vas a usar sin darte cuenta:
 
-$$A\,x(t) + B\,y(t) \ \leftrightarrow \ A\,a_k + B\,b_k$$
+$$A\,x(t) + B\,y(t) \ \leftrightarrow \ A\,a_k + B\,b_k$${voz: a mayúscula por equis de te, más be mayúscula por i griega de te, equivale a a mayúscula por a sub ka, más be mayúscula por be sub ka}
 
 En palabras: si armás una señal nueva combinando dos conocidas, los coeficientes se
 combinan **de la misma manera y con los mismos números**. Multiplicar la señal por dos
@@ -162,7 +162,7 @@ uno. No hay sorpresa en ningún lado, y por eso es la más fácil de olvidar que
 **Desplazamiento.** Esta es la más importante y la que más se pregunta. Es la **fórmula
 6.3**. Escuchá bien: **el módulo no cambia. Solo cambia la fase.**
 
-$$x(t-t_0) \ \leftrightarrow \ a_k\,e^{-jk\omega_0 t_0}$$
+$$x(t-t_0) \ \leftrightarrow \ a_k\,e^{-jk\omega_0 t_0}$${voz: equis de te menos te sub cero, equivale a a sub ka por e elevado a menos jota ka omega sub cero te sub cero}
 
 **El signo del exponente, que es el error número uno.** Fijate que a la izquierda dice $t$
 **menos** $t_0$, que es la señal corrida hacia la **derecha**, o sea más tarde. Y a la
@@ -189,31 +189,31 @@ propiedades**, así que si la entendés una vez las entendés todas.
 **Paso uno: arrancar de la ecuación de síntesis.** Es la que arma la señal a partir de sus
 coeficientes:
 
-$$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$$
+$$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$${voz: equis de te, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por e elevado a jota ka omega sub cero te»}
 
 **Paso dos: reemplazar $t$ por $t$ menos $t_0$, en todos lados.** Del lado izquierdo queda
 la señal corrida, que es la que nos interesa. Del lado derecho, el único lugar donde
 aparece la $t$ es adentro de la exponencial:
 
-$$x(t-t_0) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 (t-t_0)}$$
+$$x(t-t_0) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 (t-t_0)}$${voz: equis de te menos te sub cero, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por e elevado a jota ka omega sub cero por te menos te sub cero»}
 
 **Paso tres: abrir el paréntesis del exponente.** Multiplicando $jk\omega_0$ por cada
 término queda una resta de dos exponentes:
 
-$$jk\omega_0(t-t_0) = jk\omega_0 t - jk\omega_0 t_0$$
+$$jk\omega_0(t-t_0) = jk\omega_0 t - jk\omega_0 t_0$${voz: jota ka omega sub cero por te menos te sub cero, igual a jota ka omega sub cero te, menos jota ka omega sub cero te sub cero}
 
 **Paso cuatro: partir la exponencial en dos.** Acá está el único truco, y es la regla de
 siempre: una exponencial de una suma es el producto de dos exponenciales. Como el exponente
 es una resta, queda una exponencial multiplicada por otra con signo menos:
 
-$$e^{jk\omega_0 t - jk\omega_0 t_0} = e^{jk\omega_0 t}\cdot e^{-jk\omega_0 t_0}$$
+$$e^{jk\omega_0 t - jk\omega_0 t_0} = e^{jk\omega_0 t}\cdot e^{-jk\omega_0 t_0}$${voz: e elevado a jota ka omega sub cero te menos jota ka omega sub cero te sub cero, igual a e elevado a jota ka omega sub cero te, por e elevado a menos jota ka omega sub cero te sub cero}
 
 **Paso cinco: mirar cuál de los dos factores depende de $t$.** El primero sí. El segundo
 **no**: adentro tiene $k$, $\omega_0$ y $t_0$, y los tres son números fijos una vez que te
 dieron el enunciado. O sea que, para la sumatoria, ese segundo factor es una constante que
 acompaña al coeficiente. Reagrupando con paréntesis para que se vea:
 
-$$x(t-t_0) = \sum_{k=-\infty}^{\infty} \left(a_k\,e^{-jk\omega_0 t_0}\right) e^{jk\omega_0 t}$$
+$$x(t-t_0) = \sum_{k=-\infty}^{\infty} \left(a_k\,e^{-jk\omega_0 t_0}\right) e^{jk\omega_0 t}$${voz: equis de te menos te sub cero, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por e elevado a menos jota ka omega sub cero te sub cero, todo por e elevado a jota ka omega sub cero te»}
 
 **Paso seis: comparar con el paso uno.** Y acá se cierra. La ecuación de síntesis dice que
 **lo que multiplica a $e^{jk\omega_0 t}$ es, por definición, el coeficiente**. En el paso
@@ -228,7 +228,7 @@ su fase. Ahí tenés, demostrado y no memorizado, por qué el módulo no se muev
 
 **Inversión en el tiempo.** Es la **fórmula 6.4**:
 
-$$x(-t) \ \leftrightarrow \ a_{-k}$$
+$$x(-t) \ \leftrightarrow \ a_{-k}$${voz: equis de menos te, equivale a a sub menos ka}
 
 Dar vuelta la señal en el tiempo da vuelta el espectro en el índice, y nada más. Sale con
 la misma maniobra de recién: en la síntesis reemplazás $t$ por menos $t$, y después
@@ -238,13 +238,13 @@ en otro orden.
 
 **Diferenciación.** Derivar multiplica por $jk\omega_0$. Es la **fórmula 6.5**:
 
-$$\frac{dx}{dt} \ \leftrightarrow \ jk\omega_0\,a_k$$
+$$\frac{dx}{dt} \ \leftrightarrow \ jk\omega_0\,a_k$${voz: la derivada de equis respecto de te, equivale a jota ka omega sub cero por a sub ka}
 
 También sale de la síntesis, en dos renglones. Derivás los dos lados; del lado derecho, lo
 único que depende de $t$ es la exponencial, así que la derivada entra adentro de la
 sumatoria y le pega a ella sola:
 
-$$\frac{d}{dt}\,e^{jk\omega_0 t} = jk\omega_0\,e^{jk\omega_0 t}$$
+$$\frac{d}{dt}\,e^{jk\omega_0 t} = jk\omega_0\,e^{jk\omega_0 t}$${voz: la derivada respecto de te de «e elevado a jota ka omega sub cero te», igual a jota ka omega sub cero, por e elevado a jota ka omega sub cero te}
 
 O sea que la exponencial **se reproduce a sí misma multiplicada por una constante**, que es
 justamente lo que la hace función propia; eso es el punto 4 entero. Y esa constante que
@@ -263,12 +263,12 @@ armónica $k$.
 
 **Integración.** Es la inversa: divide por $jk\omega_0$. Es la **fórmula 6.6**:
 
-$$\int x(t)\,dt \ \leftrightarrow \ \frac{a_k}{jk\omega_0}$$
+$$\int x(t)\,dt \ \leftrightarrow \ \frac{a_k}{jk\omega_0}$${voz: la integral de equis de te, de te, equivale a a sub ka sobre jota ka omega sub cero}
 
 El motivo es el mismo dado vuelta: la primitiva de la exponencial es ella misma dividida
 por lo que multiplica a la $t$ en el exponente.
 
-$$\int e^{jk\omega_0 t}\,dt = \frac{e^{jk\omega_0 t}}{jk\omega_0}$$
+$$\int e^{jk\omega_0 t}\,dt = \frac{e^{jk\omega_0 t}}{jk\omega_0}$${voz: integral de «e elevado a jota ka omega sub cero te, de te», igual a e elevado a jota ka omega sub cero te, sobre jota ka omega sub cero}
 
 Así que **las armónicas altas se achican**. Integrar suaviza.
 
@@ -290,7 +290,7 @@ adelante.
 sus armónicas. Es la **fórmula 6.7**, y es la única de todas que **sí es un igual** y no
 una flecha, porque los dos lados son el mismo número:
 
-$$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$$
+$$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$${voz: uno sobre te mayúscula, por integral sobre un período de «equis al cuadrado de te, de te», igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a mayúscula sub ka al cuadrado»}
 
 donde $A_k$ es la magnitud del coeficiente $k$, y la señal se toma real.
 
@@ -358,11 +358,11 @@ Partís de un $a_k$, que es **un número complejo**, y tenés que producir **dos
 reales por cada $k$**: uno para el gráfico de arriba y otro para el de abajo. Esa es toda
 la operación. Es la **fórmula 6.8**, la magnitud:
 
-$$\lvert a_k \rvert = \sqrt{(\operatorname{Re} a_k)^2 + (\operatorname{Im} a_k)^2}$$
+$$\lvert a_k \rvert = \sqrt{(\operatorname{Re} a_k)^2 + (\operatorname{Im} a_k)^2}$${voz: la magnitud de a sub ka, igual a raíz cuadrada de «la parte real de a sub ka al cuadrado, más la parte imaginaria de a sub ka al cuadrado»}
 
 Y la fase, que se suele llamar $\theta_k$. Es la **fórmula 6.9**:
 
-$$\theta_k = \angle a_k = \arctan\frac{\operatorname{Im} a_k}{\operatorname{Re} a_k}$$
+$$\theta_k = \angle a_k = \arctan\frac{\operatorname{Im} a_k}{\operatorname{Re} a_k}$${voz: theta sub ka, igual al ángulo de a sub ka, igual al arcotangente de «la parte imaginaria de a sub ka, sobre la parte real de a sub ka»}
 
 Son las mismas dos cuentas del apunte 4, cuando sacabas magnitud y ángulo del valor propio.
 **No hay nada nuevo**: es pasar un complejo de binómica a polar, otra vez.
@@ -533,7 +533,7 @@ Igual que antes, conviene resolver el exponente aparte y recién después armar 
 porque es donde está todo el riesgo. La fórmula pide menos $j$ por $k$ por $\omega_0$ por
 $t_0$. Acá $\omega_0$ vale pi sobre dos y $t_0$ vale uno:
 
-$$-jk\omega_0 t_0 = -j\,k\cdot\frac{\pi}{2}\cdot 1 = -\frac{jk\pi}{2}$$
+$$-jk\omega_0 t_0 = -j\,k\cdot\frac{\pi}{2}\cdot 1 = -\frac{jk\pi}{2}$${voz: menos jota ka omega sub cero te sub cero, igual a menos jota por ka por pi sobre dos por uno, igual a menos jota ka pi sobre dos}
 
 **El signo, que es lo único que se pregunta.** El enunciado dice "corrida una unidad hacia
 la derecha", y eso se escribe $x(t-1)$, con **menos** adentro. Entonces el exponente
@@ -541,7 +541,7 @@ también lleva menos. No lo memorices: copialo de cómo está escrito el argumen
 
 Ahora sí, el coeficiente del paso uno multiplicado por esa exponencial:
 
-$$b_k = \frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$$
+$$b_k = \frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$${voz: be sub ka, igual a seno de ka pi sobre dos, sobre ka pi, por e elevado a menos jota ka pi sobre dos}
 
 Y el valor medio no se toca: sigue siendo un medio, porque correr una señal no le cambia el
 promedio. Pensalo con la fórmula en la mano: con $k$ igual a cero, el exponente completo
@@ -585,29 +585,29 @@ tiene coeficiente cero, así que no puede tocar a ningún otro.
 **Paso dos: aplicar la fórmula 6.6**, o sea dividir por $jk\omega_0$. Llamo $\tilde{a}_k$ a
 los coeficientes de la cuadrada sin continua, que son los mismos de siempre salvo el cero.
 
-$$b_k = \frac{\tilde{a}_k}{jk\omega_0}$$
+$$b_k = \frac{\tilde{a}_k}{jk\omega_0}$${voz: be sub ka, igual a a tilde sub ka, sobre jota ka omega sub cero}
 
 Acá es donde se pierde la gente, así que lo hago renglón por renglón y no de una.
 
 **Renglón uno: escribir arriba y abajo con los números adentro.** Arriba va el coeficiente
 de la cuadrada y abajo $j$ por $k$ por pi sobre dos:
 
-$$b_k = \left[\frac{\sin(k\pi/2)}{k\pi}\right] \div \left[\frac{jk\pi}{2}\right]$$
+$$b_k = \left[\frac{\sin(k\pi/2)}{k\pi}\right] \div \left[\frac{jk\pi}{2}\right]$${voz: be sub ka, igual a «seno de ka pi sobre dos, sobre ka pi», dividido «jota ka pi sobre dos»}
 
 **Renglón dos: dividir por una fracción es multiplicar por la fracción dada vuelta.** El
 $jk\pi$ sobre dos pasa a ser dos sobre $jk\pi$:
 
-$$b_k = \frac{\sin(k\pi/2)}{k\pi}\cdot\frac{2}{jk\pi}$$
+$$b_k = \frac{\sin(k\pi/2)}{k\pi}\cdot\frac{2}{jk\pi}$${voz: be sub ka, igual a seno de ka pi sobre dos, sobre ka pi, por dos sobre jota ka pi}
 
 **Renglón tres: multiplicar las dos fracciones.** Arriba queda dos por el seno. Abajo
 quedan $j$ y dos veces $k\pi$, que juntos son $k\pi$ al cuadrado:
 
-$$b_k = \frac{2\sin(k\pi/2)}{j\,(k\pi)^2}$$
+$$b_k = \frac{2\sin(k\pi/2)}{j\,(k\pi)^2}$${voz: be sub ka, igual a dos por seno de ka pi sobre dos, sobre jota por ka pi al cuadrado}
 
 **Renglón cuatro: sacar la $j$ del denominador**, porque un complejo no se deja abajo. Y
 acá está la identidad que hay que tener:
 
-$$\frac{1}{j} = -j$$
+$$\frac{1}{j} = -j$${voz: uno sobre jota, igual a menos jota}
 
 **Por qué.** Multiplicás arriba y abajo por $j$, que no cambia nada porque es multiplicar
 por uno disfrazado. Arriba te queda $j$. Abajo te queda $j$ por $j$, que es $j$ al
@@ -616,7 +616,7 @@ Esa es toda la cuenta y conviene saberla de memoria, porque aparece cada vez que
 
 **Renglón cinco**, aplicando eso:
 
-$$b_k = -j\,\frac{2\sin(k\pi/2)}{(k\pi)^2}$$
+$$b_k = -j\,\frac{2\sin(k\pi/2)}{(k\pi)^2}$${voz: be sub ka, igual a menos jota, por dos seno de ka pi sobre dos, sobre ka pi al cuadrado}
 
 Y listo. **Ese menos $j$ de adelante no salió de ningún signo del enunciado**: salió de
 haber dado vuelta la $j$ que estaba dividiendo. Es un error clásico buscarle un origen en
@@ -647,7 +647,7 @@ tiene que pasar en una señal real e impar.
 
 **Paso cuatro, lo más importante del ejemplo.** Pasando a la forma trigonométrica queda:
 
-$$x_1(t) = \frac{4}{\pi^2}\left[\sin\frac{\pi t}{2} - \frac{1}{3^2}\sin\frac{3\pi t}{2} + \frac{1}{5^2}\sin\frac{5\pi t}{2} - \cdots\right]$$
+$$x_1(t) = \frac{4}{\pi^2}\left[\sin\frac{\pi t}{2} - \frac{1}{3^2}\sin\frac{3\pi t}{2} + \frac{1}{5^2}\sin\frac{5\pi t}{2} - \cdots\right]$${voz: equis sub uno de te, igual a cuatro sobre pi al cuadrado, por «seno de pi te sobre dos, menos uno sobre tres al cuadrado por seno de tres pi te sobre dos, más uno sobre cinco al cuadrado por seno de cinco pi te sobre dos, menos puntos suspensivos»}
 
 ### De dónde sale ese cuatro sobre pi cuadrado
 
@@ -659,7 +659,7 @@ dos formas de la serie y puede caer pedido así.
 menos $j$ multiplicado por un número real. A ese número real llamémoslo $\beta_k$, para no
 arrastrar la fracción entera en cada renglón:
 
-$$\beta_k = \frac{2\sin(k\pi/2)}{(k\pi)^2} \qquad\text{y entonces}\qquad b_k = -j\,\beta_k$$
+$$\beta_k = \frac{2\sin(k\pi/2)}{(k\pi)^2} \qquad\text{y entonces}\qquad b_k = -j\,\beta_k$${voz: beta sub ka, igual a dos seno de ka pi sobre dos, sobre ka pi al cuadrado, y entonces be sub ka es igual a menos jota beta sub ka}
 
 **Paso B: juntar la armónica $k$ con la armónica menos $k$.** Acá está la clave de todo el
 pasaje. La serie exponencial tiene términos con índice positivo y con índice negativo, y
@@ -670,31 +670,31 @@ Antes de juntarlos necesito saber cuánto vale el de índice negativo. Reemplazo
 $\beta_k$: arriba el seno cambia de signo, porque el seno es impar; abajo no cambia nada,
 porque está elevado al cuadrado. Resultado:
 
-$$\beta_{-k} = -\beta_k \qquad\text{y por lo tanto}\qquad b_{-k} = +j\,\beta_k$$
+$$\beta_{-k} = -\beta_k \qquad\text{y por lo tanto}\qquad b_{-k} = +j\,\beta_k$${voz: beta sub menos ka, igual a menos beta sub ka, y por lo tanto be sub menos ka es igual a más jota beta sub ka}
 
 **Paso C: sumar los dos términos del par.** Cada término de la serie es el coeficiente por
 su exponencial:
 
-$$b_k\,e^{jk\omega_0 t} + b_{-k}\,e^{-jk\omega_0 t} = -j\beta_k\,e^{jk\omega_0 t} + j\beta_k\,e^{-jk\omega_0 t}$$
+$$b_k\,e^{jk\omega_0 t} + b_{-k}\,e^{-jk\omega_0 t} = -j\beta_k\,e^{jk\omega_0 t} + j\beta_k\,e^{-jk\omega_0 t}$${voz: be sub ka por e elevado a jota ka omega sub cero te, más be sub menos ka por e elevado a menos jota ka omega sub cero te, igual a menos jota beta sub ka por e elevado a jota ka omega sub cero te, más jota beta sub ka por e elevado a menos jota ka omega sub cero te}
 
 Saco $-j\beta_k$ como factor común. Fijate que al sacarlo del segundo término, que tenía
 más $j$, adentro queda un menos:
 
-$$= -j\beta_k\left(e^{jk\omega_0 t} - e^{-jk\omega_0 t}\right)$$
+$$= -j\beta_k\left(e^{jk\omega_0 t} - e^{-jk\omega_0 t}\right)$${voz: igual a menos jota beta sub ka, por «e elevado a jota ka omega sub cero te, menos e elevado a menos jota ka omega sub cero te»}
 
 **Paso D: usar Euler.** Esa resta de exponenciales tiene nombre y es una de las dos
 identidades que hay que llevar sabidas:
 
-$$e^{j\theta} - e^{-j\theta} = 2j\sin\theta$$
+$$e^{j\theta} - e^{-j\theta} = 2j\sin\theta$${voz: e elevado a jota theta, menos e elevado a menos jota theta, igual a dos jota por seno de theta}
 
 Reemplazo:
 
-$$= -j\beta_k\cdot 2j\sin(k\omega_0 t)$$
+$$= -j\beta_k\cdot 2j\sin(k\omega_0 t)$${voz: igual a menos jota beta sub ka, por dos jota, por seno de ka omega sub cero te}
 
 **Paso E: resolver el producto de las dos jotas.** Menos $j$ por $j$ es menos $j$ al
 cuadrado, y $j$ al cuadrado es menos uno, así que menos por menos da **más**:
 
-$$= 2\beta_k\,\sin(k\omega_0 t)$$
+$$= 2\beta_k\,\sin(k\omega_0 t)$${voz: igual a dos beta sub ka, por seno de ka omega sub cero te}
 
 Y ahí está el dos que faltaba. **No salió de ninguna cuenta nueva: salió de que cada
 armónica aparece dos veces en la serie exponencial, una con índice positivo y otra con
@@ -703,7 +703,7 @@ armónica aparece dos veces en la serie exponencial, una con índice positivo y 
 **Paso F: reemplazar $\beta_k$ y separar lo que no depende de $k$.** El coeficiente que
 acompaña al seno es dos por $\beta_k$:
 
-$$2\beta_k = \frac{4\sin(k\pi/2)}{(k\pi)^2} = \frac{4}{\pi^2}\cdot\frac{\sin(k\pi/2)}{k^2}$$
+$$2\beta_k = \frac{4\sin(k\pi/2)}{(k\pi)^2} = \frac{4}{\pi^2}\cdot\frac{\sin(k\pi/2)}{k^2}$${voz: dos beta sub ka, igual a cuatro seno de ka pi sobre dos, sobre ka pi al cuadrado, igual a cuatro sobre pi al cuadrado, por seno de ka pi sobre dos, sobre ka al cuadrado}
 
 El $k\pi$ al cuadrado del denominador se abre en $k$ al cuadrado por pi al cuadrado, y el
 pi al cuadrado, que es el mismo para todas las armónicas, se va afuera del corchete junto
@@ -743,7 +743,7 @@ cuadrada necesita decenas.
 Evaluando la serie ahí, los senos valen uno, menos uno, uno, y eso se cancela con los
 signos alternados, así que quedan todos los términos positivos:
 
-$$x_1(1) = \frac{4}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \cdots\right) = \frac{4}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{1}{2}$$
+$$x_1(1) = \frac{4}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \cdots\right) = \frac{4}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{1}{2}$${voz: equis sub uno de uno, igual a cuatro sobre pi al cuadrado, por «uno, más un noveno, más uno sobre veinticinco, más puntos suspensivos», igual a cuatro sobre pi al cuadrado, por pi al cuadrado sobre ocho, igual a un medio}
 
 Esa suma de los inversos de los cuadrados impares vale pi al cuadrado sobre ocho. Cierra
 justo.
@@ -768,27 +768,27 @@ es la que convierte el resultado en algo reconocible.
 
 Duplicar los coeficientes del Ejemplo 7.8 da esto:
 
-$$2\,\frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$$
+$$2\,\frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$${voz: dos por seno de ka pi sobre dos, sobre ka pi, por e elevado a menos jota ka pi sobre dos}
 
 Esa exponencial todavía está escrita en forma polar y hay que abrirla. Con Euler:
 
-$$e^{-jk\pi/2} = \cos\frac{k\pi}{2} - j\sin\frac{k\pi}{2}$$
+$$e^{-jk\pi/2} = \cos\frac{k\pi}{2} - j\sin\frac{k\pi}{2}$${voz: e elevado a menos jota ka pi sobre dos, igual a coseno de ka pi sobre dos, menos jota por seno de ka pi sobre dos}
 
 Y ahora el detalle que simplifica todo: **para $k$ impar, el coseno de $k$ pi sobre dos
 vale cero.** Mirá los valores: coseno de pi sobre dos es cero, coseno de tres pi sobre dos
 es cero, y así siempre. O sea que en las armónicas impares, que son las únicas que
 sobreviven, la exponencial se queda sin parte real:
 
-$$e^{-jk\pi/2} = -j\sin\frac{k\pi}{2} \qquad (k \text{ impar})$$
+$$e^{-jk\pi/2} = -j\sin\frac{k\pi}{2} \qquad (k \text{ impar})$${voz: e elevado a menos jota ka pi sobre dos, igual a menos jota por seno de ka pi sobre dos, cuando ka es impar}
 
 Lo meto en el coeficiente y junto los dos senos:
 
-$$2\,\frac{\sin(k\pi/2)}{k\pi}\cdot\left(-j\sin\frac{k\pi}{2}\right) = -j\,\frac{2\sin^2(k\pi/2)}{k\pi}$$
+$$2\,\frac{\sin(k\pi/2)}{k\pi}\cdot\left(-j\sin\frac{k\pi}{2}\right) = -j\,\frac{2\sin^2(k\pi/2)}{k\pi}$${voz: dos por seno de ka pi sobre dos, sobre ka pi, por «menos jota por seno de ka pi sobre dos», igual a menos jota, por dos por seno al cuadrado de ka pi sobre dos, sobre ka pi}
 
 Y el último paso es el más lindo: **para $k$ impar el seno vale uno o menos uno, y al
 cuadrado vale uno en los dos casos.** El seno al cuadrado desaparece:
 
-$$b_k = -j\,\frac{2}{k\pi} \qquad (k \text{ impar})$$
+$$b_k = -j\,\frac{2}{k\pi} \qquad (k \text{ impar})$${voz: be sub ka, igual a menos jota por dos sobre ka pi, cuando ka es impar}
 
 Que es **exactamente** lo que había salido integrando en el punto 5. Probalo en la primera
 armónica si querés verlo con números: con $k$ igual a uno queda menos $j$ por dos sobre pi;
@@ -806,31 +806,31 @@ hace nada a una señal que solo vale cero o uno. Entonces la integral a lo largo
 período es, simplemente, el ancho del pulso, que es dos. Dividido por el período, que es
 cuatro:
 
-$$\frac{1}{T}\int_T x^2(t)\,dt = \frac{2}{4} = \frac{1}{2}$$
+$$\frac{1}{T}\int_T x^2(t)\,dt = \frac{2}{4} = \frac{1}{2}$${voz: uno sobre te mayúscula, por integral sobre un período de «equis al cuadrado de te, de te», igual a dos cuartos, igual a un medio}
 
 **Por derecha, la suma.** Acá hay que sumar los cuadrados de todas las magnitudes, y
 conviene partirla en dos pedazos porque la armónica cero se porta distinta que las demás.
 
 El primer pedazo es la armónica cero, que vale un medio. Al cuadrado:
 
-$$A_0^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}$$
+$$A_0^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}$${voz: a mayúscula sub cero al cuadrado, igual a un medio al cuadrado, igual a un cuarto}
 
 El segundo pedazo son todas las impares. La magnitud de cada una es uno sobre $k\pi$, así
 que al cuadrado es uno sobre $k$ al cuadrado pi al cuadrado. Y hay que contarlas **dos
 veces**, la positiva y la negativa, porque la sumatoria de Parseval va de menos infinito a
 infinito y las dos tienen la misma magnitud. Entonces:
 
-$$\sum_{k \text{ impar}} A_k^2 = 2\sum_{k=1,3,5,\ldots} \frac{1}{k^2\pi^2} = \frac{2}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \cdots\right)$$
+$$\sum_{k \text{ impar}} A_k^2 = 2\sum_{k=1,3,5,\ldots} \frac{1}{k^2\pi^2} = \frac{2}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \cdots\right)$${voz: sumatoria sobre ka impar de «a mayúscula sub ka al cuadrado», igual a dos por sumatoria sobre ka igual a uno, tres, cinco y siguientes, de «uno sobre ka al cuadrado pi al cuadrado», igual a dos sobre pi al cuadrado, por «uno, más un noveno, más uno sobre veinticinco, más puntos suspensivos»}
 
 Y esa suma entre paréntesis ya apareció un par de secciones atrás, en el chequeo de la
 triangular: **la suma de los inversos de los cuadrados impares vale pi al cuadrado sobre
 ocho.** Es un número que conviene tener anotado, porque la cátedra lo usa sin avisar.
 
-$$\frac{2}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{2}{8} = \frac{1}{4}$$
+$$\frac{2}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{2}{8} = \frac{1}{4}$${voz: dos sobre pi al cuadrado, por pi al cuadrado sobre ocho, igual a dos octavos, igual a un cuarto}
 
 Los pi al cuadrado se cancelan y queda un cuarto limpio. Sumando los dos pedazos:
 
-$$\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$$
+$$\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$${voz: un cuarto más un cuarto, igual a un medio}
 
 Que es lo mismo que dio por izquierda. **Cierra.** Y fijate lo que acabás de verificar sin
 quererlo: la mitad de la potencia de esta señal está en la componente continua y la otra
@@ -889,7 +889,7 @@ de cada pregunta y resolvela en papel antes de seguir.
 **Respuesta uno.** El retardo de dos multiplica cada coeficiente por una exponencial de
 fase. Los coeficientes de $x(t-2)$ son:
 
-$$a_k\,e^{-jk\omega_0 \cdot 2}$$
+$$a_k\,e^{-jk\omega_0 \cdot 2}$${voz: a sub ka por e elevado a menos jota ka omega sub cero por dos}
 
 La inversión de tiempo da los coeficientes al revés: $a_{-k}$. La combinación lineal da
 $3a_k$ para todo $k$ distinto de cero, y $3a_0 + 1$ para $k$ igual a cero, porque la
@@ -900,7 +900,7 @@ continua desaparece, porque se multiplica por cero.
 Con $\omega_0 = \frac{\pi}{2}$, el corrimiento multiplica por $e^{-jk\pi}$, que es
 $(-1)^k$:
 
-$$a_k = (-1)^k\,\frac{\sin(k\pi/2)}{k\pi}, \qquad a_0 = \frac{1}{2}$$
+$$a_k = (-1)^k\,\frac{\sin(k\pi/2)}{k\pi}, \qquad a_0 = \frac{1}{2}$${voz: a sub ka, igual a menos uno elevado a ka, por seno de ka pi sobre dos, sobre ka pi, y a sub cero igual a un medio}
 
 Como solo sobreviven los $k$ impares, y para ellos $(-1)^k$ vale menos uno, todos los
 coeficientes cambian de signo: $a_1$ y $a_{-1}$ valen menos uno sobre pi, y $a_3$ y
@@ -911,12 +911,12 @@ que darlo vuelta y sumarle una constante.
 potencia media es uno. Del lado derecho, para los $k$ impares la magnitud de cada
 coeficiente es:
 
-$$\lvert a_k \rvert = \frac{2}{k\pi}$$
+$$\lvert a_k \rvert = \frac{2}{k\pi}$${voz: la magnitud de a sub ka, igual a dos sobre ka pi}
 
 Al cuadrado, cuatro sobre $k$ pi al cuadrado. Sumando $k$ y menos $k$, y usando que la suma de uno sobre los impares al cuadrado es pi
 cuadrado sobre ocho:
 
-$$2 \cdot \frac{4}{\pi^2} \cdot \frac{\pi^2}{8} = 1$$
+$$2 \cdot \frac{4}{\pi^2} \cdot \frac{\pi^2}{8} = 1$${voz: dos por cuatro sobre pi al cuadrado, por pi al cuadrado sobre ocho, igual a uno}
 
 Da uno de los dos lados. Parseval se cumple.
 
@@ -938,7 +938,7 @@ costados; en fase, una escalera que baja hacia la derecha y sube hacia la izquie
 cuadrada del Ejemplo 7.6 menos un medio. Con la propiedad, se multiplica cada coeficiente
 de la triangular por $jk\omega_0$, con $\omega_0 = \frac{\pi}{2}$:
 
-$$jk\frac{\pi}{2} \cdot \frac{2\sin(k\pi/2)}{j(k\pi)^2} = \frac{\sin(k\pi/2)}{k\pi}$$
+$$jk\frac{\pi}{2} \cdot \frac{2\sin(k\pi/2)}{j(k\pi)^2} = \frac{\sin(k\pi/2)}{k\pi}$${voz: jota ka pi sobre dos, por dos seno de ka pi sobre dos, sobre jota por ka pi al cuadrado, igual a seno de ka pi sobre dos, sobre ka pi}
 
 Y eso es justo el coeficiente de la cuadrada. Es el camino del Ejemplo 7.9 recorrido al
 revés.

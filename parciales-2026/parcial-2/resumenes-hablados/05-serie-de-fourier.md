@@ -46,28 +46,28 @@ Te las doy juntas y después las desarmo. Son la misma serie con distinto maquil
 La **exponencial**, que es la que se calcula más fácil. Viene en dos mitades. La **fórmula
 5.1** arma la señal:
 
-$$x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$$
+$$x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$${voz: equis de te, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por e elevado a jota ka omega sub cero te»}
 
 Y la **fórmula 5.2** saca los coeficientes:
 
-$$a_k = \frac{1}{T}\int_0^T x(t)\,e^{-jk\omega_0 t}\,dt$$
+$$a_k = \frac{1}{T}\int_0^T x(t)\,e^{-jk\omega_0 t}\,dt$${voz: a sub ka, igual a uno sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis de te por e elevado a menos jota ka omega sub cero te, de te»}
 
 La **cosenoidal**, que es la ecuación 7.11 del libro, la que marcó el profesor. Es la
 **fórmula 5.3**:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \phi_k)$$
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \phi_k)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a mayúscula sub ka por coseno de ka omega sub cero te más fi sub ka»}
 
 con el puente que la conecta con la exponencial, que es de dónde salen esos $A_k$ y $\phi_k$:
 
-$$a_k = A_k\,e^{j\phi_k}$$
+$$a_k = A_k\,e^{j\phi_k}$${voz: a sub ka, igual a a mayúscula sub ka por e elevado a jota fi sub ka}
 
 Y la **trigonométrica**, que es la ecuación 7.16. Es la **fórmula 5.4**:
 
-$$x(t) = \frac{b_0}{2} + \sum_{k=1}^{\infty} b_k\cos(k\omega_0 t) + \sum_{k=1}^{\infty} c_k\sin(k\omega_0 t)$$
+$$x(t) = \frac{b_0}{2} + \sum_{k=1}^{\infty} b_k\cos(k\omega_0 t) + \sum_{k=1}^{\infty} c_k\sin(k\omega_0 t)$${voz: equis de te, igual a be sub cero sobre dos, más sumatoria desde ka igual a uno hasta infinito de «be sub ka por coseno de ka omega sub cero te», más sumatoria desde ka igual a uno hasta infinito de «ce sub ka por seno de ka omega sub cero te»}
 
 con sus coeficientes, que son la ecuación 7.14. Son la **fórmula 5.5**:
 
-$$b_k = \frac{2}{T}\int_0^T x(t)\cos(k\omega_0 t)\,dt, \qquad c_k = \frac{2}{T}\int_0^T x(t)\sin(k\omega_0 t)\,dt$$
+$$b_k = \frac{2}{T}\int_0^T x(t)\cos(k\omega_0 t)\,dt, \qquad c_k = \frac{2}{T}\int_0^T x(t)\sin(k\omega_0 t)\,dt$${voz: be sub ka, igual a dos sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis de te por coseno de ka omega sub cero te, de te», y ce sub ka, igual a dos sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis de te por seno de ka omega sub cero te, de te»}
 
 | Esta forma… | conviene para… | y muestra bien… |
 |---|---|---|
@@ -113,7 +113,7 @@ Memorizá estas tres y vas a terminar el ejercicio en la mitad de tiempo.
 período, dividido el período. Es la **fórmula 5.6**, que no es una fórmula nueva: es la
 fórmula 5.2 con $k$ igual a cero, porque ahí la exponencial vale uno y desaparece:
 
-$$a_0 = \frac{1}{T}\int_0^T x(t)\,dt$$
+$$a_0 = \frac{1}{T}\int_0^T x(t)\,dt$${voz: a sub cero, igual a uno sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis de te, de te»}
 
 En casi todos los ejercicios **sale mirando el dibujo, sin integrar nada**. Si la señal
 sube y baja lo mismo, vale cero y listo.
@@ -125,7 +125,7 @@ coseno son todos cero.
 **Tres: la frecuencia fundamental es dos pi sobre el período.** Siempre. No es uno sobre
 el período, ni dos pi por el período. Es la **fórmula 5.7**:
 
-$$\omega_0 = \frac{2\pi}{T}$$
+$$\omega_0 = \frac{2\pi}{T}$${voz: omega sub cero, igual a dos pi sobre te mayúscula}
 
 Y de ahí sale un dato que vas a usar en cada integral sin darte cuenta: **el período por la
 frecuencia fundamental da dos pi**, y por lo tanto la mitad del período por la frecuencia
@@ -149,7 +149,7 @@ Agarrás la fórmula 5.1, que es la de síntesis, multiplicás los dos lados por
 exponencial de signo contrario, e integrás en un período. Y acá entra la propiedad clave,
 que es la ecuación 7.8 del libro. Es la **fórmula 5.8**:
 
-$$\int_0^T e^{j\omega_0 t(k-m)}\,dt = \begin{cases} T & k = m \\ 0 & k \neq m \end{cases}$$
+$$\int_0^T e^{j\omega_0 t(k-m)}\,dt = \begin{cases} T & k = m \\ 0 & k \neq m \end{cases}$${voz: integral desde cero hasta te mayúscula de «e elevado a jota omega sub cero te por ka menos eme, de te», vale te mayúscula cuando ka es igual a eme, y vale cero cuando ka es distinto de eme}
 
 Dicho en palabras: la integral de esas exponenciales en un período **da cero siempre, salvo
 cuando los dos índices coinciden**. Eso se llama **ortogonalidad**.
@@ -178,7 +178,7 @@ coseno, las dos mitades se suman.
 Si la señal es real, el coeficiente de menos $k$ es el conjugado del de más $k$. Entonces
 el par se junta en un coseno y queda:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$$
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} A_k \cos(k\omega_0 t + \phi_k)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a mayúscula sub ka por coseno de ka omega sub cero te más fi sub ka»}
 
 Donde $A_k$ es la magnitud del coeficiente, o sea la **amplitud** de esa armónica, y
 $\phi_k$ es su ángulo, o sea la **fase**.
@@ -194,7 +194,7 @@ en la hoja no escribís una suma: escribís cinco renglones de coseno más la co
 
 Abriendo la suma para $k$ igual a uno, dos, tres, cuatro y cinco:
 
-$$x(t) \approx a_0 + 2A_1\cos(\omega_0 t + \phi_1) + 2A_2\cos(2\omega_0 t + \phi_2) + 2A_3\cos(3\omega_0 t + \phi_3) + 2A_4\cos(4\omega_0 t + \phi_4) + 2A_5\cos(5\omega_0 t + \phi_5)$$
+$$x(t) \approx a_0 + 2A_1\cos(\omega_0 t + \phi_1) + 2A_2\cos(2\omega_0 t + \phi_2) + 2A_3\cos(3\omega_0 t + \phi_3) + 2A_4\cos(4\omega_0 t + \phi_4) + 2A_5\cos(5\omega_0 t + \phi_5)$${voz: equis de te, aproximadamente igual a a sub cero, más dos por a mayúscula sub uno por coseno de «omega sub cero te más fi sub uno», más dos por a mayúscula sub dos por coseno de «dos omega sub cero te más fi sub dos», más dos por a mayúscula sub tres por coseno de «tres omega sub cero te más fi sub tres», más dos por a mayúscula sub cuatro por coseno de «cuatro omega sub cero te más fi sub cuatro», más dos por a mayúscula sub cinco por coseno de «cinco omega sub cero te más fi sub cinco»}
 
 Mirá qué cambia de un término al otro, porque es lo único que hay que entender: **cambia el
 subíndice y cambia el número que multiplica a $\omega_0$, y son el mismo número.** El
@@ -226,7 +226,7 @@ Nada más.
 Y como el coseno de algo más pi es menos el coseno, podés meter el signo adentro y escribir
 directamente:
 
-$$x(t) = a_0 + 2\sum_{k=1}^{\infty} a_k \cos(k\omega_0 t)$$
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty} a_k \cos(k\omega_0 t)$${voz: equis de te, igual a a sub cero, más dos por sumatoria desde ka igual a uno hasta infinito de «a sub ka por coseno de ka omega sub cero te»}
 
 sin hablar de fases en ningún momento. Es exactamente lo que hace el libro en el inciso c
 del Ejemplo 7.6.
@@ -247,7 +247,7 @@ pierde un signo menos.**
 Separando la exponencial con Euler, la parte real y la parte imaginaria del coeficiente
 son la **fórmula 5.9**:
 
-$$\operatorname{Re}\{a_k\} = \frac{1}{T}\int_0^T x\cos(k\omega_0 t)\,dt, \qquad \operatorname{Im}\{a_k\} = -\frac{1}{T}\int_0^T x\sin(k\omega_0 t)\,dt$$
+$$\operatorname{Re}\{a_k\} = \frac{1}{T}\int_0^T x\cos(k\omega_0 t)\,dt, \qquad \operatorname{Im}\{a_k\} = -\frac{1}{T}\int_0^T x\sin(k\omega_0 t)\,dt$${voz: la parte real de a sub ka, igual a uno sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis por coseno de ka omega sub cero te, de te», y la parte imaginaria de a sub ka, igual a menos uno sobre te mayúscula, por integral desde cero hasta te mayúscula de «equis por seno de ka omega sub cero te, de te»}
 
 **De dónde sale ese menos**, porque es el centro de todo el lío. Mirá la fórmula 5.2: la
 exponencial que hay adentro de la integral es $e$ elevado a **menos** $jk\omega_0 t$. Al
@@ -298,11 +298,11 @@ resta, te daría **menos seno**: la señal dada vuelta. Por eso importa.
 Esta es la ecuación 7.15, y es lo que te permite pasar de una forma a otra sin recalcular
 nada. Es la **fórmula 5.10**. Para ir de la exponencial a la trigonométrica:
 
-$$b_k = 2\operatorname{Re}\{a_k\}, \qquad c_k = -2\operatorname{Im}\{a_k\}$$
+$$b_k = 2\operatorname{Re}\{a_k\}, \qquad c_k = -2\operatorname{Im}\{a_k\}$${voz: be sub ka, igual a dos por la parte real de a sub ka, y ce sub ka, igual a menos dos por la parte imaginaria de a sub ka}
 
 Y para volver:
 
-$$a_k = \tfrac{1}{2}(b_k - jc_k), \qquad a_{-k} = \tfrac{1}{2}(b_k + jc_k)$$
+$$a_k = \tfrac{1}{2}(b_k - jc_k), \qquad a_{-k} = \tfrac{1}{2}(b_k + jc_k)$${voz: a sub ka, igual a un medio por «be sub ka menos jota ce sub ka», y a sub menos ka, igual a un medio por «be sub ka más jota ce sub ka»}
 
 **Por qué aparece un dos en un sentido y un un medio en el otro.** Porque cada armónica
 real se reparte en **dos** términos exponenciales, el de más $k$ y el de menos $k$. Al
@@ -368,20 +368,20 @@ como abajo. Y la señal es impar, así que todos los coeficientes de coseno son 
 
 **Paso dos: la integral, partida en los dos tramos.**
 
-$$c_k = \frac{2}{T}\left[\int_0^{T/2} \sin(k\omega_0 t)\,dt - \int_{T/2}^{T} \sin(k\omega_0 t)\,dt\right]$$
+$$c_k = \frac{2}{T}\left[\int_0^{T/2} \sin(k\omega_0 t)\,dt - \int_{T/2}^{T} \sin(k\omega_0 t)\,dt\right]$${voz: ce sub ka, igual a dos sobre te mayúscula, por «integral desde cero hasta te mayúscula sobre dos de seno de ka omega sub cero te, de te, menos integral desde te mayúscula sobre dos hasta te mayúscula de seno de ka omega sub cero te, de te»}
 
 La primitiva del seno es menos coseno. Y acá aparece un detalle que conviene tener
 anotado: cuando evaluás en la mitad del período, el argumento se simplifica a $k\pi$,
 porque la frecuencia fundamental por T sobre dos da exactamente pi.
 
-$$\int_0^{T/2}\sin(k\omega_0 t)\,dt = \frac{1 - \cos(k\pi)}{k\omega_0}$$
+$$\int_0^{T/2}\sin(k\omega_0 t)\,dt = \frac{1 - \cos(k\pi)}{k\omega_0}$${voz: integral desde cero hasta te mayúscula sobre dos de «seno de ka omega sub cero te, de te», igual a «uno menos coseno de ka pi», sobre ka omega sub cero}
 
 El segundo tramo da lo mismo pero con el signo cambiado, así que al **restarlo** los dos se
 refuerzan en vez de cancelarse. Eso duplica el resultado.
 
 **Paso tres: juntar y simplificar.**
 
-$$c_k = \frac{4\left[1-(-1)^k\right]}{T k \omega_0} = \frac{2\left[1-(-1)^k\right]}{\pi k}$$
+$$c_k = \frac{4\left[1-(-1)^k\right]}{T k \omega_0} = \frac{2\left[1-(-1)^k\right]}{\pi k}$${voz: ce sub ka, igual a cuatro por «uno menos, menos uno elevado a ka», sobre te mayúscula ka omega sub cero, igual a dos por «uno menos, menos uno elevado a ka», sobre pi ka}
 
 Usé dos cosas: que el coseno de $k\pi$ es menos uno elevado a $k$, y que el período por la
 frecuencia fundamental da dos pi.
@@ -390,14 +390,14 @@ frecuencia fundamental da dos pi.
 elevado a $k$ da uno, y el corchete da cero. Si $k$ es impar, da menos uno, y el corchete
 vale dos.
 
-$$c_k = \begin{cases} \dfrac{4}{\pi k} & k \text{ impar} \\[2mm] 0 & k \text{ par} \end{cases}$$
+$$c_k = \begin{cases} \dfrac{4}{\pi k} & k \text{ impar} \\[2mm] 0 & k \text{ par} \end{cases}$${voz: ce sub ka, vale cuatro sobre pi ka cuando ka es impar, y vale cero cuando ka es par}
 
 O sea que **las armónicas pares no existen** en esta señal. Solo la fundamental, la
 tercera, la quinta, la séptima.
 
 **Paso cinco: escribir la serie.**
 
-$$x(t) = \frac{4}{\pi}\left[\sin(\omega_0 t) + \frac{1}{3}\sin(3\omega_0 t) + \frac{1}{5}\sin(5\omega_0 t) + \frac{1}{7}\sin(7\omega_0 t) + \cdots\right]$$
+$$x(t) = \frac{4}{\pi}\left[\sin(\omega_0 t) + \frac{1}{3}\sin(3\omega_0 t) + \frac{1}{5}\sin(5\omega_0 t) + \frac{1}{7}\sin(7\omega_0 t) + \cdots\right]$${voz: equis de te, igual a cuatro sobre pi, por «seno de omega sub cero te, más un tercio por seno de tres omega sub cero te, más un quinto por seno de cinco omega sub cero te, más un séptimo por seno de siete omega sub cero te, más puntos suspensivos»}
 
 Fijate el patrón: solo impares, y la amplitud cae como uno sobre $k$. Acá está el espectro
 dibujado:
@@ -426,7 +426,7 @@ señal real e impar. Cierra.
 Ahí la señal vale más uno, eso lo sabemos del dibujo. Y los senos de la serie valen uno,
 menos uno, uno, menos uno, alternando. Entonces:
 
-$$x(T/4) = \frac{4}{\pi}\left[1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots\right] = \frac{4}{\pi}\cdot\frac{\pi}{4} = 1$$
+$$x(T/4) = \frac{4}{\pi}\left[1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots\right] = \frac{4}{\pi}\cdot\frac{\pi}{4} = 1$${voz: equis de te mayúscula sobre cuatro, igual a cuatro sobre pi, por «uno, menos un tercio, más un quinto, menos un séptimo, más puntos suspensivos», igual a cuatro sobre pi por pi sobre cuatro, igual a uno}
 
 Ese corchete es la **serie de Leibniz**, que suma pi sobre cuatro. Se cancela con el cuatro
 sobre pi y da uno. Exacto.

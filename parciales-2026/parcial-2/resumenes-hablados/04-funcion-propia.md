@@ -38,13 +38,13 @@ cambiarle el tamaño y correrla en el tiempo.
 **Fórmula 4.1, la relación de función propia.** Es lo que dicen las ecuaciones 7.2 y 7.3
 del libro, y conviene tenerla escrita porque todo el apunte vive de ella:
 
-$$x(t) = e^{j\omega_0 t} \ \Longrightarrow\ y(t) = H(j\omega_0)\,e^{j\omega_0 t}$$
+$$x(t) = e^{j\omega_0 t} \ \Longrightarrow\ y(t) = H(j\omega_0)\,e^{j\omega_0 t}$${voz: equis de te, igual a e elevado a jota omega sub cero te, implica que i griega de te es igual a hache de jota omega sub cero, por e elevado a jota omega sub cero te}
 
 Leela despacio, porque es rara la primera vez. A la izquierda y a la derecha está **la
 misma exponencial**, con la misma $\omega_0$ adentro. Lo único que se agregó es un factor
 adelante. Ese factor es el valor propio:
 
-$$\text{valor propio} = H(j\omega_0)$$
+$$\text{valor propio} = H(j\omega_0)$${voz: valor propio, igual a hache de jota omega sub cero}
 
 **Tres símbolos que se confunden entre sí**, y vale la pena separarlos ahora:
 
@@ -102,7 +102,7 @@ queda y otro que se desvanece porque la respuesta al impulso es absolutamente in
 Lo que sobrevive es la **respuesta permanente**, que es la **fórmula 4.2** y es la ecuación
 7.1 del libro:
 
-$$y_p(t) = e^{j\omega_0 t}\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau$$
+$$y_p(t) = e^{j\omega_0 t}\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau$${voz: i griega sub pe de te, igual a e elevado a jota omega sub cero te, por integral desde cero hasta infinito de «hache de tau por e elevado a menos jota omega sub cero tau, de tau»}
 
 Mirá bien la forma de esa expresión, porque ahí está todo el punto. **Esa integral no
 depende de $t$.** Es un número complejo que depende solamente de la frecuencia. Así que la
@@ -112,7 +112,7 @@ salida es, literalmente, la entrada multiplicada por una constante.
 al impulso, que es la integral de $h(\tau)$ por $e^{-s\tau}$. Es **la misma integral** con
 $s$ reemplazado por $j\omega_0$. O sea:
 
-$$\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau = H(s)\ \text{evaluada en}\ s = j\omega_0$$
+$$\int_0^{\infty} h(\tau)\,e^{-j\omega_0\tau}\,d\tau = H(s)\ \text{evaluada en}\ s = j\omega_0$${voz: integral desde cero hasta infinito de «hache de tau por e elevado a menos jota omega sub cero tau, de tau», igual a hache de ese evaluada en ese igual a jota omega sub cero}
 
 Ahí está el puente entero del capítulo, en un renglón: **el valor propio no es un objeto
 nuevo, es tu transferencia del Parcial 1 con $s$ reemplazado por $j$ por la frecuencia de
@@ -152,14 +152,14 @@ Este es el más rápido cuando te dan la ecuación, y es el del Ejemplo 7.5.
 Suponés que la salida es $H(s)$ por $e^{st}$, derivás, y notás que cada derivada agrega una
 potencia de $s$. Es la **fórmula 4.3**:
 
-$$y(t) = H(s)e^{st}, \qquad \frac{dy}{dt} = H(s)\,s\,e^{st}, \qquad \frac{d^2y}{dt^2} = H(s)\,s^2 e^{st}$$
+$$y(t) = H(s)e^{st}, \qquad \frac{dy}{dt} = H(s)\,s\,e^{st}, \qquad \frac{d^2y}{dt^2} = H(s)\,s^2 e^{st}$${voz: i griega de te, igual a hache de ese por e elevado a ese te, la derivada de i griega respecto de te, igual a hache de ese por ese por e elevado a ese te, y la derivada segunda de i griega respecto de te, igual a hache de ese por ese al cuadrado por e elevado a ese te}
 
 Reemplazás en la ecuación, sacás $e^{st}$ de factor común, y despejás.
 
 **Hagamos eso en general, que es lo que te deja la cuenta hecha para cualquier ejercicio.**
 La ecuación diferencial de un sistema lineal e invariante, escrita en largo, es:
 
-$$a_N\,y^{(N)} + \cdots + a_1\,y^{(1)} + a_0\,y = b_M\,x^{(M)} + \cdots + b_1\,x^{(1)} + b_0\,x$$
+$$a_N\,y^{(N)} + \cdots + a_1\,y^{(1)} + a_0\,y = b_M\,x^{(M)} + \cdots + b_1\,x^{(1)} + b_0\,x$${voz: a sub ene mayúscula por la derivada ene mayúscula de i griega, más puntos suspensivos, más a sub uno por la derivada primera de i griega, más a sub cero por i griega, igual a be sub eme mayúscula por la derivada eme mayúscula de equis, más puntos suspensivos, más be sub uno por la derivada primera de equis, más be sub cero por equis}
 
 donde el superíndice entre paréntesis es **el orden de la derivada**: $y^{(2)}$ es la
 derivada segunda, $y^{(1)}$ es la primera, y la $y$ sola es la función sin derivar. Lo
@@ -169,7 +169,7 @@ como siempre.
 Para segundo orden, que es el caso que te va a tocar, eso mismo escrito a la manera de
 siempre es:
 
-$$a_2\frac{d^2y}{dt^2} + a_1\frac{dy}{dt} + a_0\,y = b_0\,x$$
+$$a_2\frac{d^2y}{dt^2} + a_1\frac{dy}{dt} + a_0\,y = b_0\,x$${voz: a sub dos por la derivada segunda de i griega respecto de te, más a sub uno por la derivada de i griega respecto de te, más a sub cero por i griega, igual a be sub cero por equis}
 
 Y la regla que ordena todo esto es de una línea, la misma forma de regla que en tiempo
 discreto: **el subíndice de cada coeficiente es el orden de la derivada a la que acompaña,
@@ -183,7 +183,7 @@ número es el exponente de la variable.
 Aplicando la fórmula 4.3 a cada término y cancelando $e^{st}$, queda la **fórmula 4.4**, la
 transferencia como cociente de dos polinomios:
 
-$$H(s) = \frac{b_M s^M + \cdots + b_1 s + b_0}{a_N s^N + \cdots + a_1 s + a_0}$$
+$$H(s) = \frac{b_M s^M + \cdots + b_1 s + b_0}{a_N s^N + \cdots + a_1 s + a_0}$${voz: hache de ese, igual a «be sub eme mayúscula por ese a la eme mayúscula, más puntos suspensivos, más be sub uno por ese, más be sub cero», sobre «a sub ene mayúscula por ese a la ene mayúscula, más puntos suspensivos, más a sub uno por ese, más a sub cero»}
 
 Mirala bien, porque es puro trámite de lectura: **arriba van los coeficientes del lado de
 la entrada, abajo los del lado de la salida**, cada uno con la potencia de $s$ que le da su
@@ -204,7 +204,7 @@ Escribís el valor propio en forma polar: una magnitud y un ángulo. Y entonces,
 entrada sinusoidal real, la salida sale de un renglón. Esta es la **fórmula 4.5**, y si te
 tenés que acordar de una sola de todo el apunte, es esta:
 
-$$x(t) = A\cos(\omega_0 t + \varphi) \ \Longrightarrow\ y(t) = A\,\lvert H\rvert\,\cos\!\big(\omega_0 t + \varphi + \angle H\big)$$
+$$x(t) = A\cos(\omega_0 t + \varphi) \ \Longrightarrow\ y(t) = A\,\lvert H\rvert\,\cos\!\big(\omega_0 t + \varphi + \angle H\big)$${voz: equis de te, igual a a mayúscula por coseno de «omega sub cero te más fi», implica que i griega de te es igual a a mayúscula por la magnitud de hache, por coseno de «omega sub cero te, más fi, más el ángulo de hache»}
 
 Dicho en voz alta, que es como conviene memorizarlo: **la magnitud multiplica, la fase se
 suma, y la frecuencia no se toca.**
@@ -237,7 +237,7 @@ el ángulo es la **resta** de ángulos: el del numerador menos el del denominado
 **fórmula 4.6**, y la escribo en dos renglones aparte para que se escuchen bien. El de los
 ángulos:
 
-$$\angle\frac{Z_1}{Z_2} = \angle Z_1 - \angle Z_2$$
+$$\angle\frac{Z_1}{Z_2} = \angle Z_1 - \angle Z_2$${voz: el ángulo de «zeta sub uno sobre zeta sub dos», igual al ángulo de zeta sub uno, menos el ángulo de zeta sub dos}
 
 Y el de las magnitudes, que dicho en palabras es: la magnitud del cociente es el cociente
 de las magnitudes.
@@ -245,11 +245,11 @@ de las magnitudes.
 Para bajar de un complejo escrito como parte real más parte imaginaria a sus dos números,
 la magnitud:
 
-$$\lvert a + jb \rvert = \sqrt{a^2 + b^2}$$
+$$\lvert a + jb \rvert = \sqrt{a^2 + b^2}$${voz: la magnitud de «a más jota be», igual a raíz cuadrada de «a al cuadrado más be al cuadrado»}
 
 Y el ángulo:
 
-$$\angle(a+jb) = \arctan\frac{b}{a}$$
+$$\angle(a+jb) = \arctan\frac{b}{a}$${voz: el ángulo de «a más jota be», igual al arcotangente de be sobre a}
 
 Y acá va el atajo que cubre casi todos los ejercicios: **el numerador suele ser un número
 real positivo**, así que su ángulo es cero, y entonces el ángulo del valor propio es
@@ -270,11 +270,11 @@ Como la exponencial compleja es función propia, una señal periódica se puede 
 una **superposición de exponenciales armónicamente relacionadas**. Esa es la serie
 exponencial de Fourier, la **fórmula 4.7**:
 
-$$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$$
+$$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$${voz: equis de te, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por e elevado a jota ka omega sub cero te»}
 
 Y la respuesta permanente se calcula armónica por armónica. Es la **fórmula 4.8**:
 
-$$y(t) = \sum_{k=-\infty}^{\infty} a_k\,H(jk\omega_0)\,e^{jk\omega_0 t}$$
+$$y(t) = \sum_{k=-\infty}^{\infty} a_k\,H(jk\omega_0)\,e^{jk\omega_0 t}$${voz: i griega de te, igual a sumatoria desde ka igual a menos infinito hasta más infinito de «a sub ka por hache de jota ka omega sub cero, por e elevado a jota ka omega sub cero te»}
 
 **Comparalas renglón contra renglón**, porque la diferencia es una sola cosa. La 4.7 y la
 4.8 son idénticas salvo que en la salida apareció un factor $H$ metido adentro de la suma.
@@ -299,7 +299,7 @@ $H(0)$. No pasa gratis a menos que $H(0)$ valga uno.
 Por ahora los coeficientes se leen a ojo, pasando senos y cosenos a exponenciales. Las dos
 identidades de Euler son todo lo que hace falta. Son la **fórmula 4.9**:
 
-$$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
+$$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$${voz: coseno de theta, igual a «e elevado a jota theta, más e elevado a menos jota theta», sobre dos, y seno de theta, igual a «e elevado a jota theta, menos e elevado a menos jota theta», sobre dos jota}
 
 El subíndice $k$ es **el múltiplo de la frecuencia fundamental**. Si la fundamental es
 $\omega_0$, el término que lleva $e^{j2\omega_0 t}$ es el coeficiente dos.
@@ -329,7 +329,7 @@ salida: $a_2$ vale uno, $a_1$ vale dos y $a_0$ vale cinco. Del lado de la entrad
 vale cinco y no hay derivadas de la entrada, así que arriba va un número solo. Copio cada
 coeficiente con la potencia de $s$ que le da su subíndice y queda:
 
-$$H(s) = \frac{5}{s^2+2s+5}$$
+$$H(s) = \frac{5}{s^2+2s+5}$${voz: hache de ese, igual a cinco sobre «ese al cuadrado, más dos ese, más cinco»}
 
 Fijate que **el cinco de arriba y el cinco de abajo no tienen nada que ver entre sí**: el
 de arriba es el $b_0$, el que multiplica a la entrada; el de abajo es el $a_0$, el que
@@ -338,7 +338,7 @@ multiplica a la salida sin derivar. Que coincidan es casualidad del enunciado.
 **Paso dos, paso a $j\omega$.** Y acá el detalle que más se cobra: **$(j\omega)$ al cuadrado
 es menos $\omega$ al cuadrado.** La $j$ al cuadrado es menos uno. Entonces:
 
-$$H(j\omega) = \frac{5}{(5-\omega^2) + j2\omega}$$
+$$H(j\omega) = \frac{5}{(5-\omega^2) + j2\omega}$${voz: hache de jota omega, igual a cinco sobre «cinco menos omega al cuadrado, más jota dos omega»}
 
 Fijate que quedó **cinco menos omega al cuadrado**. Si te queda cinco más, perdiste el
 signo y todo lo que sigue sale mal.
@@ -346,7 +346,7 @@ signo y todo lo que sigue sale mal.
 **Paso tres, evalúo en la frecuencia de la entrada**, que es raíz de tres. Su cuadrado es
 tres, así que cinco menos tres da dos:
 
-$$H(j\sqrt{3}) = \frac{5}{2 + j2\sqrt{3}}$$
+$$H(j\sqrt{3}) = \frac{5}{2 + j2\sqrt{3}}$${voz: hache de jota raíz de tres, igual a cinco sobre «dos más jota dos raíz de tres»}
 
 La magnitud del denominador es la raíz de cuatro más doce, o sea raíz de dieciséis, que es
 **cuatro**. Redondo. Y su ángulo es el arcotangente de dos raíz de tres sobre dos, o sea el
@@ -359,9 +359,9 @@ La amplitud de entrada es uno, así que la de salida es uno por cinco cuartos, o
 cuartos. La frecuencia se copia igual, raíz de tres. Y la fase de entrada era $\pi$ sobre
 ocho, a la que le sumo el ángulo del valor propio, que es menos $\pi$ sobre tres:
 
-$$\frac{\pi}{8} - \frac{\pi}{3} = -\frac{5\pi}{24}$$
+$$\frac{\pi}{8} - \frac{\pi}{3} = -\frac{5\pi}{24}$${voz: pi sobre ocho, menos pi sobre tres, igual a menos cinco pi sobre veinticuatro}
 
-$$y(t) = \frac{5}{4}\cos\!\left(\sqrt{3}\,t - \frac{5\pi}{24}\right)$$
+$$y(t) = \frac{5}{4}\cos\!\left(\sqrt{3}\,t - \frac{5\pi}{24}\right)$${voz: i griega de te, igual a cinco cuartos por coseno de «raíz de tres te, menos cinco pi sobre veinticuatro»}
 
 Y listo. Cuatro pasos.
 
@@ -458,11 +458,11 @@ tres queda $H(j3) = \frac{3}{4 + j3}$.
 
 La magnitud es tres sobre la raíz de dieciséis más nueve, o sea tres quintos:
 
-$$\lvert H(j3) \rvert = \frac{3}{\sqrt{16+9}} = \frac{3}{5} = 0.6$$
+$$\lvert H(j3) \rvert = \frac{3}{\sqrt{16+9}} = \frac{3}{5} = 0.6$${voz: la magnitud de hache de jota tres, igual a tres sobre raíz cuadrada de «dieciséis más nueve», igual a tres quintos, igual a cero coma seis}
 
-$$\angle H(j3) = -\arctan\left(\frac{3}{4}\right) \approx -0.6435\ \text{rad}$$
+$$\angle H(j3) = -\arctan\left(\frac{3}{4}\right) \approx -0.6435\ \text{rad}$${voz: el ángulo de hache de jota tres, igual a menos el arcotangente de tres cuartos, aproximadamente menos cero coma seis cuatro tres cinco radianes}
 
-$$y(t) = 0.6\cos\left(3t - 0.6435\right)$$
+$$y(t) = 0.6\cos\left(3t - 0.6435\right)$${voz: i griega de te, igual a cero coma seis por coseno de «tres te menos cero coma seis cuatro tres cinco»}
 
 Chequeo: en continua, $H(0)$ vale tres cuartos, y en la frecuencia tres bajó a 0.6. Un
 pasabajos atenúa más cuanto más alta es la frecuencia, así que tiene sentido. Y el tres,
@@ -471,15 +471,15 @@ cuatro, cinco es el triángulo pitagórico: por eso da redondo.
 **Respuesta tres.** Reemplazando cada derivada por $s$, queda $H(s)(s + 5) = 10$, o sea
 $H(s) = \frac{10}{s+5}$. En la frecuencia cinco:
 
-$$H(j5) = \frac{10}{5 + j5}$$
+$$H(j5) = \frac{10}{5 + j5}$${voz: hache de jota cinco, igual a diez sobre «cinco más jota cinco»}
 
-$$\lvert H(j5) \rvert = \frac{10}{\sqrt{50}} = \sqrt{2} \approx 1.414$$
+$$\lvert H(j5) \rvert = \frac{10}{\sqrt{50}} = \sqrt{2} \approx 1.414$${voz: la magnitud de hache de jota cinco, igual a diez sobre raíz de cincuenta, igual a raíz de dos, aproximadamente uno coma cuatrocientos catorce}
 
-$$\angle H(j5) = -\arctan(1) = -\frac{\pi}{4}$$
+$$\angle H(j5) = -\arctan(1) = -\frac{\pi}{4}$${voz: el ángulo de hache de jota cinco, igual a menos el arcotangente de uno, igual a menos pi sobre cuatro}
 
 Magnitud multiplica, fase suma:
 
-$$y(t) = 4\sqrt{2}\cos\left(5t - \frac{\pi}{6} - \frac{\pi}{4}\right) = 4\sqrt{2}\cos\left(5t - \frac{5\pi}{12}\right)$$
+$$y(t) = 4\sqrt{2}\cos\left(5t - \frac{\pi}{6} - \frac{\pi}{4}\right) = 4\sqrt{2}\cos\left(5t - \frac{5\pi}{12}\right)$${voz: i griega de te, igual a cuatro raíz de dos por coseno de «cinco te, menos pi sobre seis, menos pi sobre cuatro», igual a cuatro raíz de dos por coseno de «cinco te menos cinco pi sobre doce»}
 
 La suma de fases: menos pi sextos es menos dos pi doceavos, menos pi cuartos es menos tres
 pi doceavos, y juntos dan menos cinco pi doceavos. Y fijate que la amplitud cuatro de la
@@ -488,7 +488,7 @@ entrada se multiplica por raíz de dos: queda alrededor de 5.66.
 **Respuesta cuatro.** Porque la derivada de la exponencial compleja devuelve la misma
 función por una constante:
 
-$$\frac{d}{dt}e^{j\omega_0 t} = j\omega_0\,e^{j\omega_0 t}$$
+$$\frac{d}{dt}e^{j\omega_0 t} = j\omega_0\,e^{j\omega_0 t}$${voz: la derivada respecto de te de «e elevado a jota omega sub cero te», igual a jota omega sub cero, por e elevado a jota omega sub cero te}
 
 En cambio la derivada del seno es un coseno, que es otra función. Como un sistema lineal e
 invariante es una combinación de derivadas, la exponencial sale escalada y el seno sale
@@ -503,14 +503,14 @@ $H(0)$.
 El coseno tiene frecuencia uno: $H(j1) = \frac{1}{1 + j}$, con magnitud uno sobre raíz de
 dos y ángulo menos pi cuartos. Entonces:
 
-$$y(t) = 2 + \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$$
+$$y(t) = 2 + \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$${voz: i griega de te, igual a dos, más uno sobre raíz de dos, por coseno de «te menos pi sobre cuatro»}
 
 **Respuesta seis.** Hace falta que el sistema sea estable, o sea que la respuesta al
 impulso sea absolutamente integrable. Se usa en dos lugares. Primero, para que la respuesta
 de entrada cero se apague y solo quede el estado cero. Segundo, para que el término que
 sobra en la descomposición de la respuesta de estado cero,
 
-$$\int_t^{\infty} h(\tau)\,e^{j\omega_0(t-\tau)}\,d\tau,$$
+$$\int_t^{\infty} h(\tau)\,e^{j\omega_0(t-\tau)}\,d\tau,$${voz: integral desde te hasta infinito de «hache de tau por e elevado a jota omega sub cero por te menos tau, de tau»}
 
 tienda a cero cuando $t$ tiende a infinito. Ese es exactamente el paso que deja la ecuación
 7.1.
