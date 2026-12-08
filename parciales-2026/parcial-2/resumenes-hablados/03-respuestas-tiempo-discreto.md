@@ -16,16 +16,28 @@ semiplano izquierdo ahora mirás el círculo unitario. Todo lo demás es igual.
 Y ese segundo cambio, el de estabilidad, es el que más se cobra en el parcial. Lo voy a
 repetir varias veces a propósito.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 3.1, fórmula 3.2, y así, donde el tres es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante: la ecuación
+5.35, la ecuación 5.41. Entonces alcanza con la palabra para saber de cuál se habla, y vos
+podés pedirme "explicame la fórmula 3.5" sin ambigüedad.
+
 ## 1. La ecuación general y una trampa de notación
 
-La ecuación en diferencias general del libro, la 5.25, iguala una combinación de la salida
-desplazada con una combinación de la entrada desplazada:
+**Fórmula 3.1, la ecuación general.** Es la ecuación 5.25 del libro, e iguala una
+combinación de la salida desplazada con una combinación de la entrada desplazada:
 
 $$\sum_{m=0}^{N} a_m\, y[n+m] = \sum_{m=0}^{M} b_m\, x[n+m] = x_f[n]$$
 
 Ese lado derecho, $x_f[n]$, es la **excitación** o función forzada. No es la entrada: es
 una combinación lineal de la entrada y sus diferencias. Guardá la distinción porque vuelve
 más adelante y confunde a todo el mundo.
+
+Y una aclaración que conviene hacer ya, porque es un cruce fácil de hacer: **ese lado
+derecho tampoco es la respuesta al impulso.** El lado derecho es lo que le **entra** al
+sistema; la respuesta al impulso es lo que **sale** cuando esa entrada es un impulso. Son
+los dos extremos del sistema, no el mismo objeto. La ecuación no tiene ningún $h$ escrito:
+el $h$ aparece recién cuando vos resolvés la ecuación para una entrada que es el impulso.
 
 El sistema es **lineal** porque la salida no está elevada a ninguna potencia ni
 multiplicada por sí misma. Es de **orden $N$**, el desplazamiento más alto de la salida. Y
@@ -60,6 +72,8 @@ y recursar; la forma con adelantos es la que sirve para la 5.35.
 
 ### El corte conceptual, que ya conocés
 
+**Fórmula 3.2, la descomposición:**
+
 $$y[n] = y_{zi}[n] + y_{zs}[n]$$
 
 Es la ecuación 5.26 y es idéntica al caso continuo. El corte es **por origen**: de un lado
@@ -73,11 +87,31 @@ acá es la otra mitad.
 
 Se supone que la respuesta de entrada cero tiene la forma $y_{zi}[n] = z^n$ y se reemplaza
 en la ecuación homogénea. Sale factor común $z^n$, que no puede ser cero porque no nos
-interesa la solución trivial, y queda la **ecuación característica**:
+interesa la solución trivial, y queda la **ecuación característica**, que es la fórmula
+3.3:
 
 $$\sum_{m=0}^{N} a_m z^{\,m} = 0$$
 
 Sus raíces son los **valores característicos**.
+
+**La misma fórmula 3.3 escrita en largo**, que es como la vas a usar en la hoja, porque la
+sumatoria sola no se ve:
+
+$$a_N z^N + \cdots + a_2 z^2 + a_1 z + a_0 = 0$$
+
+Y para el caso de segundo orden, que es el que más vas a tocar:
+
+$$a_2 z^2 + a_1 z + a_0 = 0$$
+
+Acá hay un punto que confunde y conviene decirlo fuerte: **los coeficientes de la
+característica no son unos**, son los $a_m$ del sistema, los mismos que están multiplicando
+a la salida desplazada. La característica no es $z^2 + z + 1$ ni nada por el estilo: es el
+polinomio que te armó tu sistema. Si tu sistema tiene coeficientes uno, tres y dos, la
+característica es $z^2 + 3z + 2$, y si tiene otros, es otra.
+
+La regla es de una línea: **el subíndice de cada $a$ es el exponente de la $z$.** El que
+acompaña a $y[n+2]$ va con $z$ al cuadrado, el de $y[n+1]$ va con $z$, y el de $y[n]$ va
+solo. Nada más que eso.
 
 Y acá está el cambio de símbolo. En tiempo continuo suponías $e^{st}$ y la variable era
 $s$, la misma de Laplace. Acá suponés $z^n$ y la variable es $z$, la misma de la
@@ -90,23 +124,52 @@ eso aparece $e$ elevado a algo. En discreto vas de muestra en muestra, y cada pa
 
 ### Las tres formas según las raíces
 
-Si las raíces son **simples**, la respuesta es una combinación de potencias:
+**Fórmula 3.4, raíces simples.** Si las raíces son todas distintas, la respuesta es una
+combinación de potencias, una por raíz:
 
 $$y_{zi}[n] = \sum_{m=1}^{N} C_m\,(z_m)^n$$
 
 El libro lo dice con una frase linda: el problema de calcular la respuesta de entrada cero
 se reduce a un problema de factorización. Factorizás el polinomio y ya está.
 
-Si hay una raíz **doble**, aparece un factor $n$ en uno de los términos:
+**Cómo se desarrolla la fórmula 3.4 en la hoja.** La sumatoria asusta, pero para orden dos
+son dos términos y nada más. Ponés $N$ igual a dos, abrís la suma, y en cada término metés
+la raíz que te dio la factorización:
+
+$$y_{zi}[n] = C_1\,(z_1)^n + C_2\,(z_2)^n$$
+
+Si las raíces fueron menos uno y menos dos, eso es directamente:
+
+$$y_{zi}[n] = C_1(-1)^n + C_2(-2)^n$$
+
+O sea que la fórmula 3.4 no se "usa", se **copia con las raíces adentro**. Esa es toda la
+cuenta.
+
+**Fórmula 3.5, raíz doble.** Si la factorización te da **la misma raíz dos veces**, o sea
+un factor al cuadrado, aparece un factor $n$ en uno de los términos:
 
 $$y_{zi}[n] = C_1\,n\,z^{\,n} + C_2\,z^{\,n}$$
 
+**Cuándo aparece esa $n$, que es la pregunta que hay que saber contestar.** Aparece cuando
+el polinomio característico es un cuadrado perfecto. Por ejemplo $z^2 + 4z + 4$, que
+factoriza como $(z+2)$ al cuadrado: ahí la raíz menos dos está **repetida**, no hay dos
+raíces distintas, hay una sola contada dos veces.
+
+Y el motivo de fondo es de conteo. Un sistema de orden dos necesita **dos constantes
+libres**, porque le vas a imponer dos condiciones. Si quisieras usar la fórmula 3.4 con una
+raíz repetida, te quedaría $C_1 z^n + C_2 z^n$, y esos dos términos son el mismo: se
+juntan en una sola constante y te quedás con una sola. **Te falta una pieza.** La pieza que
+falta es $n$ por $z^n$, que también satisface la ecuación homogénea y no es un múltiplo de
+la otra. Por eso entra la $n$: **no es un adorno, es la segunda solución independiente que
+hacía falta para poder imponer las dos condiciones.**
+
 Es exactamente el mismo patrón que en continuo, donde una raíz doble te daba $t$ por
 $e^{st}$. **Se multiplica por potencias de la variable independiente**, que acá es $n$ y
-allá era $t$.
+allá era $t$. Y si la raíz estuviera repetida tres veces, el tercer término llevaría $n$ al
+cuadrado, por la misma razón.
 
-Y si las raíces son un **par complejo conjugado**, escribiéndolas en forma polar con módulo
-$\rho$ y ángulo $\theta$, queda:
+**Fórmula 3.6, par complejo conjugado.** Si las raíces son complejas, escribiéndolas en
+forma polar con módulo $\rho$ y ángulo $\theta$, queda:
 
 $$y_{zi}[n] = \rho^{\,n}\big(A\cos(\theta n) + B\sin(\theta n)\big)$$
 
@@ -168,7 +231,7 @@ mucho después, cuando armes la respuesta total.
 
 **Paso dos, imponerles las condiciones artificiales.**
 
-Son las de la ecuación 5.35:
+Son las de la ecuación 5.35, que acá es la **fórmula 3.7**:
 
 $$y_{zi}[0] = 0,\quad y_{zi}[1] = 0,\quad \dots,\quad y_{zi}[N-1] = \frac{1}{a_N}$$
 
@@ -206,7 +269,7 @@ que hace que el impulso salga de tamaño uno** y no de otro tamaño.
 
 **Paso tres, fabricar la respuesta al impulso de la excitación.**
 
-Con eso armás $h_f[n]$ por la ecuación 5.34:
+Con eso armás $h_f[n]$ por la ecuación 5.34, que acá es la **fórmula 3.8**:
 
 $$h_f[n] = y_{zi}[n-1]\,u[n-1]$$
 
@@ -222,7 +285,7 @@ muestra.
 
 **Paso cuatro, pasar de la excitación a la entrada.**
 
-Con la ecuación 5.41:
+Con la ecuación 5.41, que acá es la **fórmula 3.9**:
 
 $$h[n] = \sum_{m=0}^{M} b_m\, h_f[n+m]$$
 
@@ -255,23 +318,70 @@ termina de ordenar el método. El sistema del libro es:
 
 $$y[n+2] + 3y[n+1] + 2y[n] = x[n+2] + x[n+1]$$
 
-Lo primero, leer los coeficientes, que es puro trámite pero hay que hacerlo bien. Del lado
-izquierdo: el orden es dos, y los coeficientes son dos, tres y uno, de menor a mayor
-desplazamiento. O sea $a_N$, que es $a_2$, **vale uno**. Del lado derecho: hay $x[n+2]$ y
-$x[n+1]$, los dos con coeficiente uno, y **no hay** término en $x[n]$. Entonces $b_0$ vale
-cero, y $b_1$ y $b_2$ valen uno.
+Antes de nada, dos lecturas rápidas del enunciado. El lado izquierdo es la **salida**
+desplazada; el lado derecho es la **excitación**, no la respuesta al impulso. Y el orden
+del sistema es **dos**, porque el desplazamiento más alto de la salida es $n+2$.
+
+**Leer los coeficientes, que es donde todo el mundo se marea.** Tal como está escrito el
+sistema, de izquierda a derecha los números que ves son **uno, tres y dos**: el uno
+invisible que multiplica a $y[n+2]$, el tres de $y[n+1]$ y el dos de $y[n]$. Esa es la
+lectura visual, y está bien.
+
+Pero los coeficientes **no se guardan en el orden en que se leen**, se guardan con el
+nombre $a_m$, y ese nombre se lo da el desplazamiento:
+
+| El término… | tiene coeficiente… | y ese coeficiente se llama… |
+|---|---|---|
+| $y[n]$ | $2$ | $a_0$ |
+| $y[n+1]$ | $3$ | $a_1$ |
+| $y[n+2]$ | $1$ | $a_2$ |
+
+**El subíndice de la $a$ es el desplazamiento del término al que acompaña.** Por eso $a_0$
+es el de $y[n]$, sin desplazar; $a_1$ es el de $y[n+1]$, desplazado uno; y $a_2$ es el de
+$y[n+2]$, desplazado dos.
+
+Ahora se entiende por qué los listo de menor a mayor desplazamiento, que es dos, tres,
+uno: **los estoy listando en orden de subíndice**, $a_0$, $a_1$, $a_2$, que es como los va
+a pedir cualquier fórmula del apunte. La lista uno, tres, dos es el orden en que están
+escritos en el renglón; la lista dos, tres, uno es el orden en que se llaman. **Son los
+mismos tres números leídos al revés**, y las dos lecturas son correctas: lo que hay que
+tener claro es cuál te están pidiendo.
+
+La que importa para esto es la de los nombres, porque la fórmula 3.7 pide $a_N$, o sea el
+de subíndice más alto, que es $a_2$. Y **$a_2$ vale uno**, no dos.
+
+Del lado derecho, la misma regla: hay $x[n+2]$ y $x[n+1]$, los dos con coeficiente uno, y
+**no hay** término en $x[n]$. Entonces $b_0$ vale cero, $b_1$ vale uno y $b_2$ vale uno.
 
 Fijate que el sistema ya viene escrito con adelantos, que es como tiene que estar para que
 $a_N$ sea el correcto. Esa es la trampa de la que hablamos al principio.
 
-**Paso uno.** La ecuación característica sale de los coeficientes de la izquierda:
+**Paso uno.** La ecuación característica sale de los coeficientes de la izquierda. Arranco
+de la fórmula 3.3 escrita en largo para orden dos, que es el molde vacío:
+
+$$a_2 z^2 + a_1 z + a_0 = 0$$
+
+Y ahora meto los números, cada uno en el exponente que le toca por su subíndice: el $a_2$,
+que vale uno, va con $z$ al cuadrado; el $a_1$, que vale tres, va con $z$; y el $a_0$, que
+vale dos, va solo.
 
 $$z^2 + 3z + 2 = (z+1)(z+2) = 0$$
 
-Las raíces son menos uno y menos dos, reales y distintas, así que la forma es una
-combinación de las dos potencias, con las constantes del andamio:
+Fijate que **en el polinomio los números vuelven a aparecer en el orden visual**, uno, tres
+y dos, porque el polinomio se escribe de mayor a menor potencia y los subíndices van de
+mayor a menor con él. Es el mismo ida y vuelta de recién: lo que cambia es el orden en que
+los escribís, nunca cuál es cuál.
+
+Las raíces son menos uno y menos dos, reales y distintas. Como son distintas, la forma que
+corresponde es la **fórmula 3.4**, la de raíces simples, desarrollada para $N$ igual a dos
+y con las constantes del andamio en lugar de las $C$:
 
 $$y_{zi}[n] = D_1(-1)^n + D_2(-2)^n$$
+
+O sea que no hay ninguna $n$ multiplicando. **La $n$ de la fórmula 3.5 no aparece acá
+porque la factorización dio dos paréntesis distintos**, $(z+1)$ y $(z+2)$, no un cuadrado.
+Si el sistema hubiera tenido característica $z^2 + 4z + 4$, que es $(z+2)$ al cuadrado,
+entonces sí.
 
 **Paso dos.** Como el orden es dos, son dos condiciones: la primera nula y la segunda uno
 sobre $a_N$, que acá es uno sobre uno, o sea uno. Evaluando la forma de arriba en cero y en
@@ -349,7 +459,8 @@ acotada. Es el criterio BIBO, igual que en continuo.
 ### El criterio con la respuesta al impulso
 
 Partiendo de la convolución y acotando la entrada por un número $M$, sale que la salida
-está acotada siempre que la respuesta al impulso sea **absolutamente sumable**:
+está acotada siempre que la respuesta al impulso sea **absolutamente sumable**. Es la
+**fórmula 3.10**:
 
 $$\sum_{k=-\infty}^{\infty} \lvert h[k]\rvert < \infty$$
 
