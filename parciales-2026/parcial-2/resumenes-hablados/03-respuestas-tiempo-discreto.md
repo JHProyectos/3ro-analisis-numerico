@@ -402,17 +402,105 @@ la suma tiene dos términos:
 
 $$h[n] = h_f[n+2] + h_f[n+1]$$
 
-Y ahora el desarrollo, que el libro pasa por arriba y conviene hacer a mano. Para $n$ mayor
-o igual que cero los dos escalones valen uno, así que los dos términos aportan entero.
-Agrupemos por potencia.
+Y ahora el desarrollo, que el libro pasa por arriba y es donde más gente se pierde. Lo hago
+entero.
 
-Las potencias de menos uno **se cancelan entre sí**:
+**Primero, de dónde sale cada pedazo.** Para armar $h_f[n+2]$ agarrás la fórmula del paso
+tres y **reemplazás la $n$ por lo que diga el corchete**. Donde decía $n-1$ ahora dice
+$n+2-1$, o sea $n+1$. Y lo mismo con el escalón:
 
-$$(-1)^{n+1} + (-1)^n = (-1)^n(-1+1) = 0$$
+$$h_f[n+2] = \big[(-1)^{n+1} - (-2)^{n+1}\big]u[n+1]$$
 
-Y las de menos dos **se combinan en una sola**:
+Y para $h_f[n+1]$, donde decía $n-1$ ahora dice $n+1-1$, que es $n$ pelado:
 
-$$-(-2)^{n+1} - (-2)^n = -(-2)^n(-2+1) = (-2)^n$$
+$$h_f[n+1] = \big[(-1)^{n} - (-2)^{n}\big]u[n]$$
+
+Para $n$ mayor o igual que cero los dos escalones valen uno, así que los dos corchetes
+aportan enteros y te quedan **cuatro términos sueltos**:
+
+$$(-1)^{n+1} - (-2)^{n+1} + (-1)^{n} - (-2)^{n}$$
+
+**Agrupar por potencias** es juntar los dos que tienen base menos uno por un lado, y los
+dos que tienen base menos dos por el otro. Nada más que eso.
+
+**Segundo, la regla que se usa**, que es una sola y es la de siempre para exponentes:
+
+$$z^{\,n+1} = z^{\,n}\cdot z$$
+
+En palabras: elevar a $n+1$ es elevar a $n$ y multiplicar **una vez más** por la base. Esa
+regla es la que permite escribir los dos términos de cada grupo con la misma potencia y
+recién ahí sacar factor común.
+
+**Tercero, las potencias de menos uno, que se cancelan entre sí.** Aplicando la regla con
+base menos uno:
+
+$$(-1)^{n+1} = (-1)^n\cdot(-1) = -(-1)^n$$
+
+O sea que **el término de exponente $n+1$ es el otro cambiado de signo.** Y un número más
+su opuesto da cero:
+
+$$(-1)^{n+1} + (-1)^n = -(-1)^n + (-1)^n = 0$$
+
+La misma cuenta sacando factor común, que es como la escribirías en la hoja:
+
+$$(-1)^{n+1} + (-1)^n = (-1)^n(-1+1) = (-1)^n\cdot 0 = 0$$
+
+**Y vistas como secuencia se termina de entender.** Menos uno elevado a la $n$ va
+alternando entre uno y menos uno, y la otra es la misma secuencia corrida un lugar:
+
+| En el instante… | menos uno elevado a la $n$ vale… | menos uno elevado a $n+1$ vale… | y la suma da… |
+|---|---|---|---|
+| $0$ | $1$ | $-1$ | $0$ |
+| $1$ | $-1$ | $1$ | $0$ |
+| $2$ | $1$ | $-1$ | $0$ |
+| $3$ | $-1$ | $1$ | $0$ |
+
+En cada instante tienen signos opuestos, así que se cancelan siempre. No es que se cancelen
+para algún $n$ en particular: se cancelan para todos.
+
+**Cuarto, las potencias de menos dos, que no se cancelan.** Misma mecánica, resultado
+distinto, porque la base ya no es menos uno. Acá los dos términos venían **los dos con
+menos adelante**:
+
+$$-(-2)^{n+1} - (-2)^n = -(-2)^n\cdot(-2) - (-2)^n = 2(-2)^n - (-2)^n = (-2)^n$$
+
+Sacando factor común, que es la forma corta:
+
+$$-(-2)^{n+1} - (-2)^n = -(-2)^n(-2+1) = -(-2)^n(-1) = (-2)^n$$
+
+No se cancelan: **se combinan en uno solo.**
+
+### El patrón de atrás, que es lo que hay que llevarse
+
+Fijate que las dos cuentas son **exactamente la misma**: sacás $z^n$ de factor común y te
+queda multiplicado por $(z+1)$.
+
+| Con base… | el factor común queda multiplicado por… | y entonces el modo… |
+|---|---|---|
+| menos uno | $(-1+1)$, que es cero | **desaparece** |
+| menos dos | $(-2+1)$, que es menos uno | **sobrevive** |
+
+**Y ese $(z+1)$ no es casualidad.** Mirá el lado derecho del sistema: $x[n+2] + x[n+1]$, o
+sea $b_2$ vale uno y $b_1$ vale uno. El polinomio que arman esos coeficientes es:
+
+$$z^2 + z = z(z+1)$$
+
+Y el lado izquierdo, el característico, factorizaba como $(z+1)(z+2)$.
+
+**El factor $(z+1)$ está en los dos lados y se cancela.** Por eso el modo de menos uno no
+aparece en la respuesta al impulso: el sistema lo tiene como raíz característica, pero el
+lado de la entrada lo anula justo. Es lo mismo que en el Parcial 1 llamabas **cancelación
+de un polo con un cero**.
+
+Y de ahí sale una conclusión que vale para cualquier ejercicio: la respuesta al impulso
+puede tener **menos modos que el orden del sistema**. Acá el sistema es de segundo orden,
+tiene dos raíces, y sin embargo $h[n]$ tiene un solo término.
+
+Por eso el paso cuatro **no es un trámite**: es el paso donde el lado de la entrada decide
+cuáles de los modos del sistema sobreviven en la respuesta al impulso. Si te lo salteás,
+te quedan modos de más.
+
+### Volviendo al ejemplo
 
 Falta mirar el borde, que es donde se esconden los errores. En $n$ igual a menos uno, el
 escalón de $h_f[n+2]$ todavía vale uno, pero el de $h_f[n+1]$ ya vale cero, así que
