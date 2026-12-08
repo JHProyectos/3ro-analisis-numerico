@@ -20,7 +20,12 @@ El alcance anunciado fue: el **capítulo 5 completo** de Señales y el **capítu
 sección 7.4**, los dos como práctica. Y del Chapra, el **capítulo 9**, secciones uno, dos,
 tres, cuatro, seis y siete, como teoría.
 
-El profesor marcó además, por nombre, las **Ecuaciones 7.11 y 7.16**.
+El profesor marcó además, por nombre, dos fórmulas del libro: las Ecuaciones 7.11 y 7.16.
+Acá las vas a escuchar con **nuestra** numeración: son la **fórmula 5.3** y la **fórmula
+5.4**, las del apunte de la serie de Fourier, que es el cinco.
+
+Y eso vale para todo lo que viene: **de acá en adelante los números son siempre los
+nuestros**, los de los apuntes. No vas a necesitar abrir ningún libro.
 
 Y ahora la advertencia, que es la lección más cara del parcial de noviembre: **el alcance
 escrito no agotó lo que entró.** Cayeron los **métodos numéricos para ecuaciones
@@ -31,6 +36,9 @@ repasar.
 Moraleja para el recuperatorio: **no apuestes a que el alcance escrito es un techo.**
 
 ## 2. Tiempo discreto, el capítulo 5
+
+Largo está en los apuntes **uno, dos y tres**: ecuaciones en diferencias, convolución
+discreta y respuestas en tiempo discreto.
 
 ### La traducción, de memoria
 
@@ -119,6 +127,9 @@ estable y no causal, o causal e inestable.
 
 ## 3. Fourier, el capítulo 7
 
+Largo está en los apuntes **cuatro, cinco y seis**: función propia, serie de Fourier y
+propiedades de la serie.
+
 ### Función propia
 
 Entra una exponencial compleja, sale la misma exponencial multiplicada por un número.
@@ -136,25 +147,26 @@ sistema **estable**.
 
 ### Las tres formas de la serie
 
-La **exponencial** es la que se calcula. La **7.11** es la de amplitud y fase, con un **2**
-adelante. La **7.16** es la de senos y cosenos, con el valor medio escrito como **$b_0$
-sobre dos**.
+La **exponencial** es la que se calcula, y es la **fórmula 5.1** para armar la señal y la
+**5.2** para sacar los coeficientes. La **fórmula 5.3** es la de amplitud y fase, con un
+**2** adelante. Y la **fórmula 5.4** es la de senos y cosenos, con el valor medio escrito
+como **$b_0$ sobre dos**; sus dos integrales son la **fórmula 5.5**.
 
 Y el error clásico al pasar de una a otra: **$b_0$ sobre dos es lo mismo que el
 coeficiente cero.** Si ponés uno donde va el otro, el valor medio te queda al doble.
 
 ### Lo que hay que tener en la mano
 
-El valor medio **siempre va aparte**, porque la fórmula general te daría cero sobre cero. Y
-sale **mirando el dibujo**: área en un período dividido el período.
+El valor medio **siempre va aparte**, porque la fórmula general te daría cero sobre cero. Es
+la **fórmula 5.6**, y sale **mirando el dibujo**: área en un período dividido el período.
 
 La primitiva de la exponencial se divide por **menos $j$ por $k$ por omega cero**, todo
 junto. Sin la $j$ y sin el menos, está mal.
 
 Euler, las dos: restar las exponenciales da **dos $j$ seno**; sumarlas da **dos coseno**.
-De la primera sale el 2 del Ejemplo 7.6.
+De la primera sale el 2 del ejemplo de la cuadrada, el que está explicado aparte.
 
-Y la frecuencia fundamental es **dos pi sobre T**. No uno sobre T.
+Y la frecuencia fundamental es **dos pi sobre T**, la **fórmula 5.7**. No uno sobre T.
 
 ### Simetría, el mejor atajo
 
@@ -177,7 +189,7 @@ multiplicada por la transferencia evaluada en **su** frecuencia.
 
 ### Resultados de memoria
 
-La **cuadrada centrada** del Ejemplo 7.6: el valor medio es dos $T_1$ sobre $T$, y los
+La **cuadrada centrada**, la del ejemplo explicado aparte: el valor medio es dos $T_1$ sobre $T$, y los
 coeficientes van con un seno dividido el índice. Con período cuatro y semiancho uno, queda
 seno de $k\pi$ sobre dos, dividido $k\pi$.
 
@@ -197,7 +209,7 @@ pivoteo, una vez.** No por la cuenta, sino porque tres de las preguntas más pro
 —por qué un pivote chico amplifica el redondeo, por qué el determinante sale de la diagonal
 y por qué el intercambio le cambia el signo— se contestan muchísimo mejor habiéndolo visto
 pasar. El ejercicio está, resuelto y con sus chequeos, en la **sección catorce del apunte
-hablado número ocho**, que es el que desarrolla todo este bloque.
+ocho**, que es el que desarrolla largo todo este bloque.
 
 Lo que viene acá abajo es el repaso corto. Si algo no te suena, está largo en ese apunte.
 
@@ -255,7 +267,7 @@ prefiere Gauss. Se usa sobre todo para calcular la inversa.
 
 ## 5. Ecuaciones diferenciales numéricas
 
-Esto no estaba en el alcance y cayó igual.
+Esto no estaba en el alcance y cayó igual. Largo está en el apunte **siete**.
 
 **El problema:** tenés la derivada y el punto de arranque, y querés los valores en una
 grilla separada por un paso.
@@ -318,7 +330,7 @@ condiciones del problema, cuando va **en reposo**. Olvidar el factor $n$ en la r
 Y pensar que cero coma cinco a la menos uno es cero coma cinco, cuando es **dos**.
 
 **De Fourier.** Usar la fórmula general para el valor medio: da cero sobre cero, va aparte.
-Escribir la primitiva sin la $j$ o sin el signo. Olvidar el **2** de la 7.11. Confundir
+Escribir la primitiva sin la $j$ o sin el signo. Olvidar el **2** de la fórmula 5.3. Confundir
 $b_0$ con $b_0$ sobre dos. Poner el coeficiente de seno con signo más cuando va **menos**.
 Escribir la frecuencia fundamental como uno sobre T. Y dejar una $j$ suelta en una señal
 par.
@@ -345,7 +357,7 @@ sumatoria con serie geométrica. Y si piden estabilidad, mirás el módulo de la
 
 **¿Es tiempo continuo y la señal es periódica?** Entonces es serie de Fourier. Período,
 frecuencia fundamental, valor medio a ojo, simetría, y después la integral. Y al final la
-pasás a la 7.11 o a la 7.16 según pidan.
+pasás a la fórmula 5.3 o a la 5.4 según pidan, con los puentes de la 5.10.
 
 **¿Es tiempo continuo pero la entrada es una exponencial o un coseno?** Entonces es valor
 propio. Sacás la transferencia, la evaluás en $j$ por la frecuencia, y aplicás la receta.
@@ -363,9 +375,16 @@ Cinco cosas y nada más.
 Uno: volvé a escuchar los bloques dos y tres de este resumen, los de tiempo discreto y
 Fourier.
 
-Dos: escribí de memoria, en una hoja, las Ecuaciones 7.11, 7.14, 7.15 y 7.16.
+Dos: escribí de memoria, en una hoja, las cuatro fórmulas de Fourier que hay que tener
+sí o sí. La **5.3**, la cosenoidal, de amplitud y fase, **con el 2 adelante**. La **5.4**,
+la trigonométrica, de senos y cosenos, con el valor medio como $b_0$ sobre dos. La **5.5**,
+que son las dos integrales que dan esos coeficientes. Y la **5.10**, que son los puentes
+para pasar de la exponencial a cualquiera de las otras dos sin recalcular nada.
 
-Tres: escribí de memoria Euler, Heun y Runge-Kutta de cuarto orden, con su orden al lado.
+Tres: escribí de memoria los tres métodos para ecuaciones diferenciales, con su orden al
+lado. Euler, que es la **fórmula 7.3**, de orden uno. Heun, que son la **7.4** y la
+**7.5**, predictor y corrector, de orden dos. Y Runge-Kutta de cuarto orden, la **fórmula
+7.8**, con sus cuatro pendientes y el promedio pesado uno, dos, dos, uno.
 
 Cuatro: releé la lista de errores de la sección seis.
 
