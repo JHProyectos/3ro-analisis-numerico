@@ -190,6 +190,17 @@ Y el **pulso corrido**: los mismos coeficientes del centrado, por una exponencia
 
 Esto entra como **teoría**: preguntas cortas, media carilla. No hay cuentas.
 
+Y como no hay cuentas, **no se practica**. Es la única parte del programa donde el tiempo
+de lápiz no rinde: rinde el tiempo de leer en voz alta hasta poder sostener media carilla
+sin mirar. Con una excepción, y es una sola: **hacé un ejercicio de eliminación con
+pivoteo, una vez.** No por la cuenta, sino porque tres de las preguntas más probables
+—por qué un pivote chico amplifica el redondeo, por qué el determinante sale de la diagonal
+y por qué el intercambio le cambia el signo— se contestan muchísimo mejor habiéndolo visto
+pasar. El ejercicio está, resuelto y con sus chequeos, en la **sección catorce del apunte
+hablado número ocho**, que es el que desarrolla todo este bloque.
+
+Lo que viene acá abajo es el repaso corto. Si algo no te suena, está largo en ese apunte.
+
 **Gauss simple.** Dos fases: eliminación hacia adelante hasta llegar a una triangular
 superior, y sustitución hacia atrás. Cuesta alrededor de **dos tercios de $n$ al cubo**
 operaciones, y casi todas están en la eliminación. Y ojo con ese número, porque **cayó

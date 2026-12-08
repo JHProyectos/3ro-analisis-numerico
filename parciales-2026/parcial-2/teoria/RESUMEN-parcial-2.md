@@ -175,7 +175,9 @@ Absolutamente integrable en un período; finitos máximos y mínimos; finitas di
 
 ## 4. Capítulo 9 de Chapra — Definiciones listas para la hoja
 
-Archivos: `../../../chapra-parte3/03-dificultades-y-condicion.md` y `04-no-lineales-y-jordan.md`; antes, `01-` y `02-`. Los simulacros están en `../simulacros/` (el 4 a 6 siguen el molde real del P2) y el parcial tomado, resuelto, en `../parcial-tomado/`.
+Archivos: `../../../chapra-parte3/03-dificultades-y-condicion.md` y `04-no-lineales-y-jordan.md`; antes, `01-` y `02-`. Todo el capítulo junto y explicado está en `../resumenes-hablados/08-eliminacion-de-gauss.md`. Los simulacros están en `../simulacros/` (el 4 a 6 siguen el molde real del P2) y el parcial tomado, resuelto, en `../parcial-tomado/`.
+
+> **Esta parte no se practica: se redacta.** Es teoría, así que el tiempo rinde leyendo en voz alta hasta sostener media carilla sin mirar, no haciendo cuentas. **Única excepción: un ejercicio de eliminación con pivoteo, una sola vez**, porque "por qué un pivote chico amplifica", "por qué el determinante sale de la diagonal" y "por qué el intercambio cambia el signo" se contestan mucho mejor habiéndolo hecho. Está resuelto en la sección 14 de `../resumenes-hablados/08-eliminacion-de-gauss.md` y, sin resolver, en `../../../chapra-parte3/01-eliminacion-de-gauss.md`.
 
 **Gauss simple (9.2).** Dos fases: **eliminación hacia adelante** ($f = a_{ik}/a_{kk}$, $\text{renglón}_i \leftarrow \text{renglón}_i - f\cdot\text{renglón}_k$) hasta una triangular superior, y **sustitución hacia atrás**. Costo $\approx 2n^3/3$, casi todo en la eliminación. Se llama "simple" porque no evita pivotes nulos.
 

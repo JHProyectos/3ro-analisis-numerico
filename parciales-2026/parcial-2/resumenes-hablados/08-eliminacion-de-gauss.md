@@ -816,7 +816,92 @@ método necesita valores iniciales muy buenos.
 - **Decir que Gauss-Jordan es más rápido porque se saltea una fase.** Es un cincuenta por
   ciento más caro.
 
-## 14. Lo que hay que llevarse
+## 14. El único ejercicio que conviene hacer a mano
+
+Todo lo anterior entra como teoría y se escribe, no se calcula. Pero hay **un** ejercicio
+que vale la pena hacer una sola vez, y no por la cuenta: porque las preguntas más probables
+se contestan muchísimo mejor habiendo visto pasar las cosas. Por qué un pivote chico
+amplifica, por qué el determinante sale de la diagonal y por qué el intercambio le cambia el
+signo son tres cosas que, hechas una vez, ya no se olvidan.
+
+Son quince minutos. Pausá acá, agarrá papel y hacelo antes de escuchar la resolución.
+
+### El enunciado
+
+Resolvelo por eliminación de Gauss **con pivoteo parcial**, mostrando la matriz aumentada
+después de cada columna, y calculá además el determinante. Las tres ecuaciones son:
+
+$$x_1 + x_2 - x_3 = 4$$
+
+$$6x_1 + 2x_2 + 2x_3 = 8$$
+
+$$-3x_1 + 4x_2 + x_3 = 4$$
+
+Dos pistas y nada más. Una: en la primera columna **hay que intercambiar**, así que te vas a
+tener que acordar de lo del signo. Dos: la solución da entera y los números son cómodos, así
+que si te aparecen decimales largos y feos, revisá.
+
+### La resolución, paso a paso
+
+**Primera columna.** Los candidatos a pivote son el uno, el seis y el tres, en valor
+absoluto. Gana el **seis**, que está en la segunda fila. **Intercambiás la primera con la
+segunda.** Ese es el primer intercambio: anotalo, porque la cuenta de intercambios es lo que
+después le va a fijar el signo al determinante.
+
+Ahora la primera fila es seis, dos, dos, igual a ocho.
+
+**El primer factor** es uno sobre seis. Se lo aplicás a la fila que quedó segunda, que es la
+que originalmente era la primera: uno, uno, menos uno, igual a cuatro. Le restás un sexto de
+la fila pivote y queda: cero, dos tercios, menos cuatro tercios, igual a ocho tercios.
+
+**El segundo factor** es menos tres sobre seis, o sea **menos un medio**. Y acá tenés la
+trampa de los signos de siempre: el factor es negativo, así que restarlo **suma**. La tercera
+fila queda: cero, cinco, dos, igual a ocho.
+
+Primera columna lista. Dos ceros abajo del seis.
+
+**Segunda columna.** Mirá de la diagonal para abajo: tenés dos tercios y tenés cinco. Gana el
+**cinco**. **Segundo intercambio.** Y fijate que este es el que casi todo el mundo se saltea,
+porque ya venía eliminando y se olvida de que hay que pivotear **en cada columna**, no solo
+en la primera.
+
+**El tercer factor** es dos tercios dividido cinco, o sea dos quinceavos. Aplicado a la
+última fila, deja: cero, cero, menos ocho quintos, igual a ocho quintos.
+
+**La matriz ya es triangular.** En la diagonal tenés seis, cinco y menos ocho quintos.
+
+**Sustitución hacia atrás.** La tercera ecuación dice menos ocho quintos por la tercera
+incógnita igual a ocho quintos, así que la tercera incógnita vale **menos uno**. Con eso, la
+segunda ecuación da **dos**. Y con las dos, la primera da **uno**.
+
+$$x_1 = 1 \qquad x_2 = 2 \qquad x_3 = -1$$
+
+**El determinante.** Producto de la diagonal: seis por cinco por menos ocho quintos, que da
+menos cuarenta y ocho. ¿Y el signo? Hubo **dos** intercambios, así que menos uno elevado a la
+dos es **más uno**, y el determinante queda en **menos cuarenta y ocho**.
+
+$$D = -48$$
+
+### Los tres chequeos
+
+**Uno: sustituí en las ecuaciones originales.** Uno más dos más uno da cuatro. Seis más
+cuatro menos dos da ocho. Menos tres más ocho menos uno da cuatro. Las tres cierran.
+
+**Dos: el determinante por cofactores**, sobre la matriz del enunciado, también da menos
+cuarenta y ocho. Y como no es cero, confirma que el sistema no es singular.
+
+**Tres, y este es el lindo: hacelo de nuevo pivoteando solo en la primera columna**, o sea
+salteándote el segundo intercambio a propósito. Te van a quedar otros números en la diagonal,
+seis, dos tercios y doce, cuyo producto es **más** cuarenta y ocho. Pero ahora hubo **un**
+solo intercambio, así que menos uno elevado a la uno es **menos uno**, y el determinante
+vuelve a dar menos cuarenta y ocho.
+
+Eso es lo que hay que llevarse de este ejercicio: **el camino cambia los números de la
+diagonal, y el factor de signo lo compensa exactamente.** El determinante es del sistema, no
+del camino que elegiste. Si te dio más cuarenta y ocho, lo que te falta no es una cuenta: te
+olvidaste de contar los intercambios.
+
+## 15. Lo que hay que llevarse
 
 Si te quedás con cinco frases de todo esto, que sean estas.
 
