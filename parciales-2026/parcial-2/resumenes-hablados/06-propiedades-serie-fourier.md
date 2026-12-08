@@ -13,6 +13,12 @@ cobraron una vez: no dejes que pase de nuevo.
 Para escuchar esto ya tenés que tener claro el punto 5, porque acá vamos a usar los
 coeficientes ya calculados para sacar los de **otras** señales sin integrar nada.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 6.1, fórmula 6.2, y así, donde el seis es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante, y los ejemplos
+con la palabra **ejemplo**. Entonces podés pedirme "explicame la fórmula 6.4" sin
+ambigüedad.
+
 ## 1. La idea: dejá de integrar
 
 El libro lo dice sin vueltas al presentar la Tabla 7.1: las propiedades facilitan el
@@ -33,9 +39,28 @@ La estrategia es siempre de dos pasos. Primero, **reconocer la señal nueva como
 operación sobre una conocida**: corrida, invertida, sumada con una constante, derivada,
 integrada. Segundo, **aplicarle a los coeficientes la operación que dice la tabla**.
 
-Y la señal conocida es casi siempre esta, con su valor medio y su coeficiente general:
+Y la señal conocida es casi siempre esta, con su valor medio y su coeficiente general. Es
+la **fórmula 6.1**, la salsa base:
 
 $$a_0 = \frac{2T_1}{T}, \qquad a_k = \frac{2}{k\omega_0 T}\sin(k\omega_0 T_1)$$
+
+**Qué es cada letra ahí**, porque si no se entiende la fórmula 6.1 no se entiende nada de
+lo que sigue:
+
+| La letra… | es… | y en el Ejemplo 7.6 vale… |
+|---|---|---|
+| $T$ | el **período** de la señal | cuatro |
+| $T_1$ | el **semiancho** del pulso, del centro a un borde | uno |
+| $\omega_0$ | la frecuencia fundamental, dos pi sobre $T$ | pi sobre dos |
+| $k$ | el número de armónica | el que te pidan |
+
+Ojo con $T_1$, que es el que más se confunde: **no es el ancho del pulso, es la mitad.** El
+pulso del Ejemplo 7.6 mide dos de ancho, y $T_1$ vale uno. Si metés el ancho entero, todo
+el ejercicio sale mal desde el primer renglón.
+
+Con esos números, la fórmula 6.1 se copia y queda el valor medio en un medio y el
+coeficiente general en seno de $k\pi$ sobre dos, dividido $k\pi$. Esa es la versión que vas
+a usar todo el apunte.
 
 ## 2. Las propiedades que de verdad se usan
 
@@ -51,16 +76,43 @@ cualquier ejercicio razonable.
 | **integración** | la integral de $x$ | los divide por $jk\omega_0$ |
 | **Parseval** | la potencia media | es la suma de los módulos al cuadrado |
 
+La tabla las dice en palabras; abajo las escribo una por una, porque en la hoja las vas a
+necesitar escritas.
+
 Y una que no es una propiedad aparte pero conviene tenerla suelta: **sumarle una constante
 a la señal solo cambia el coeficiente cero.** Todos los demás quedan intactos. Tiene
 sentido: subir la señal cambia su promedio y nada más.
 
+**Cómo se leen todas estas fórmulas.** Llevan una flecha de doble punta, que el lector
+pronuncia "equivale a". A la izquierda está la operación sobre **la señal**, a la derecha
+la operación sobre **los coeficientes**. No es un igual: son dos mundos distintos, el del
+tiempo y el de los coeficientes, y la flecha te cruza de uno al otro. Cuando escuches
+"equivale a" en este tramo, pensá "a esto de acá le corresponde esto otro".
+
 ### Lo que hay que entender de cada una
 
-**Desplazamiento.** Esta es la más importante y la que más se pregunta. Escuchá bien: **el
-módulo no cambia. Solo cambia la fase.**
+**Linealidad.** Es la **fórmula 6.2**, y es la que más vas a usar sin darte cuenta:
+
+$$A\,x(t) + B\,y(t) \ \leftrightarrow \ A\,a_k + B\,b_k$$
+
+En palabras: si armás una señal nueva combinando dos conocidas, los coeficientes se
+combinan **de la misma manera y con los mismos números**. Multiplicar la señal por dos
+multiplica por dos todos los coeficientes; sumar dos señales suma los coeficientes uno a
+uno. No hay sorpresa en ningún lado, y por eso es la más fácil de olvidar que existe.
+
+**Desplazamiento.** Esta es la más importante y la que más se pregunta. Es la **fórmula
+6.3**. Escuchá bien: **el módulo no cambia. Solo cambia la fase.**
 
 $$x(t-t_0) \ \leftrightarrow \ a_k\,e^{-jk\omega_0 t_0}$$
+
+**El signo del exponente, que es el error número uno.** Fijate que a la izquierda dice $t$
+**menos** $t_0$, que es la señal corrida hacia la **derecha**, o sea más tarde. Y a la
+derecha el exponente también lleva **menos**. Los dos menos van juntos: si la señal se
+atrasa, el exponente es negativo. Si te la corren hacia la izquierda, los dos signos se dan
+vuelta a la vez.
+
+La forma de no equivocarse nunca es no memorizar el signo sino **leerlo del enunciado**:
+mirás cómo está escrito el argumento de la señal y copiás ese mismo signo en el exponente.
 
 Como ese factor es una exponencial compleja de módulo uno, multiplicar por él no puede
 cambiar el tamaño de nada. Lo único que hace es agregar una **fase lineal en $k$**.
@@ -72,15 +124,23 @@ que cambió es cuándo arrancó cada onda. Eso es la fase.
 Por qué sale así: en la ecuación de síntesis, cambiar $t$ por $t$ menos $t_0$ convierte la
 exponencial en ella misma por un factor constante. Y ese factor se pega al coeficiente.
 
-**Diferenciación.** Derivar multiplica por $jk\omega_0$. O sea que **las armónicas altas
-crecen**, porque el factor crece con $k$. Por eso derivar una señal le saca ruido a la
-vista: amplifica lo que oscila rápido.
+**Diferenciación.** Derivar multiplica por $jk\omega_0$. Es la **fórmula 6.4**:
+
+$$\frac{dx}{dt} \ \leftrightarrow \ jk\omega_0\,a_k$$
+
+O sea que **las armónicas altas crecen**, porque el factor crece con $k$. Por eso derivar
+una señal le saca ruido a la vista: amplifica lo que oscila rápido.
 
 Y es exactamente lo mismo que viste en el punto 4, donde cada derivada se reemplazaba por
-una potencia de $s$. Es la misma regla con otro traje.
+una potencia de $s$. Es la misma regla con otro traje: allá la variable era $s$ y acá es
+$jk\omega_0$, que es esa misma $s$ parada sobre el eje imaginario, en la frecuencia de la
+armónica $k$.
 
-**Integración.** Es la inversa: divide por $jk\omega_0$, así que **las armónicas altas se
-achican**. Integrar suaviza.
+**Integración.** Es la inversa: divide por $jk\omega_0$. Es la **fórmula 6.5**:
+
+$$\int x(t)\,dt \ \leftrightarrow \ \frac{a_k}{jk\omega_0}$$
+
+Así que **las armónicas altas se achican**. Integrar suaviza.
 
 Pero ojo con la condición: **hace falta que el valor medio sea cero.** Y el motivo es
 simple: si la señal tiene una componente constante, al integrarla te da una **rampa**, que
@@ -88,7 +148,8 @@ crece sin parar y no es periódica. Entonces no tiene serie de Fourier. Por eso 
 integrar hay que sacarle la continua.
 
 **Parseval.** Dice que la potencia media de la señal es igual a la suma de las potencias de
-sus armónicas:
+sus armónicas. Es la **fórmula 6.6**, y es la única de todas que **sí es un igual** y no
+una flecha, porque los dos lados son el mismo número:
 
 $$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$$
 
@@ -131,6 +192,52 @@ abajo con su ángulo. Esto es lo que pidió el parcial.
 La otra es **parte real y parte imaginaria**, que conviene cuando los coeficientes salen
 todos reales o todos imaginarios, porque con un solo gráfico alcanza.
 
+### Cómo se sacan los dos espectros, paso a paso
+
+Esto es literalmente lo que te van a pedir, así que vamos despacio.
+
+Partís de un $a_k$, que es **un número complejo**, y tenés que producir **dos números
+reales por cada $k$**: uno para el gráfico de arriba y otro para el de abajo. Esa es toda
+la operación. Es la **fórmula 6.7**, la magnitud:
+
+$$\lvert a_k \rvert = \sqrt{(\operatorname{Re} a_k)^2 + (\operatorname{Im} a_k)^2}$$
+
+Y la fase, que se suele llamar $\theta_k$:
+
+$$\theta_k = \angle a_k = \arctan\frac{\operatorname{Im} a_k}{\operatorname{Re} a_k}$$
+
+Son las mismas dos cuentas del apunte 4, cuando sacabas magnitud y ángulo del valor propio.
+**No hay nada nuevo**: es pasar un complejo de binómica a polar, otra vez.
+
+**Y en la práctica casi nunca hace falta calcularlas**, porque los coeficientes suelen
+caer en uno de tres casos. Esta tabla es la que conviene tener en la cabeza:
+
+| Si el coeficiente sale… | la magnitud es… | y la fase vale… |
+|---|---|---|
+| real **positivo** | el número tal cual | **cero** |
+| real **negativo** | el número **sin el signo** | **pi**, o menos pi, da igual |
+| imaginario puro, con $+j$ | el número que acompaña a la $j$ | **más pi sobre dos** |
+| imaginario puro, con $-j$ | el número que acompaña a la $j$, sin signo | **menos pi sobre dos** |
+
+Lo que hay que entender de esa tabla es que **la magnitud nunca es negativa**. Si el
+coeficiente te dio menos tres, la magnitud es tres y el signo menos se fue a la fase, que
+vale pi. **El signo no desaparece: se muda de gráfico.** Ese es el error que más se cobra
+en los espectros.
+
+**El orden en que conviene hacerlo en la hoja**, que te evita rehacer todo:
+
+1. Calculá $a_k$ para los primeros valores de $k$, como números, uno por uno.
+2. Separá cada uno en magnitud y fase con la tabla de arriba.
+3. Dibujá **dos** ejes, uno debajo del otro, los dos con $k$ en la horizontal.
+4. Arriba los palitos de la magnitud, **todos para arriba**, porque no hay magnitudes
+   negativas.
+5. Abajo los palitos de la fase, que **sí** pueden ir para abajo.
+6. Si la señal era real, chequeá: la magnitud tiene que quedar simétrica y la fase
+   antisimétrica. Si no, hay un error.
+
+Ese último punto es gratis y te salva el ejercicio: **es un control que se hace mirando el
+dibujo**, sin recalcular nada.
+
 Dos cosas que hay que tener claras.
 
 **$k$ no es la frecuencia: es el número de armónica.** El palito que está en $k$
@@ -168,12 +275,21 @@ derecha. Y te pido los coeficientes **sin integrar**.
 coeficiente general es el seno de $k\pi$ sobre dos, dividido $k\pi$, y la frecuencia
 fundamental es pi sobre dos.
 
-**Paso dos: aplico la propiedad**, con un desplazamiento de una unidad:
+**Paso dos: aplico la fórmula 6.3**, con un desplazamiento de una unidad. Copio la fórmula
+y le meto los números: el $a_k$ es el que traje del paso uno, el $t_0$ vale uno porque es
+una unidad, y el $\omega_0$ vale pi sobre dos. El exponente queda entonces menos $jk$ por
+pi sobre dos por uno, o sea menos $jk\pi$ sobre dos:
 
 $$b_k = \frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$$
 
 Y el valor medio no se toca: sigue siendo un medio, porque correr una señal no le cambia el
 promedio.
+
+**Si te piden los espectros de esto**, que es el molde del parcial: la magnitud es el
+primer factor solo, porque la exponencial tiene módulo uno y no aporta nada. Y la fase es
+el exponente **sin la $j$**, o sea menos $k\pi$ sobre dos, que crece en escalones parejos a
+medida que subís de armónica. Eso es lo que quiere decir "fase lineal en $k$": el gráfico
+de abajo te queda una recta de palitos, no una forma caprichosa.
 
 **Paso tres: leo el resultado.** El módulo es idéntico al de la señal centrada. Lo único
 nuevo es esa fase que crece linealmente con $k$. Eso es exactamente lo que predijo la
@@ -196,14 +312,22 @@ medio y más un medio.
 cuadrada vale positivo, la triangular sube con pendiente constante; cuando la cuadrada se
 da vuelta, la triangular baja. Es la misma relación que hay entre velocidad y posición.
 
-**Paso uno: sacarle la continua a la cuadrada.** La propiedad de integración exige valor
-medio cero, y la cuadrada del 7.6 tiene valor medio un medio. Así que le resto un medio.
-Por linealidad, el valor medio pasa a cero y **todos los demás coeficientes quedan
-exactamente iguales**.
+**Paso uno: sacarle la continua a la cuadrada.** La fórmula 6.5 exige valor medio cero, y
+la cuadrada del 7.6 tiene valor medio un medio. Así que le resto un medio. Por la fórmula
+6.2, la de linealidad, el valor medio pasa a cero y **todos los demás coeficientes quedan
+exactamente iguales**: restarle una constante a la señal es sumarle una señal que solo
+tiene coeficiente cero, así que no puede tocar a ningún otro.
 
-**Paso dos: integrar**, o sea dividir por $jk\omega_0$:
+**Paso dos: aplicar la fórmula 6.5**, o sea dividir por $jk\omega_0$:
 
 $$b_k = \frac{\tilde{a}_k}{jk\omega_0} = -j\,\frac{2\sin(k\pi/2)}{(k\pi)^2}$$
+
+**De dónde sale cada cosa en ese segundo renglón**, que es donde se pierde la gente. Arriba
+había seno de $k\pi$ sobre dos dividido $k\pi$, y abajo apareció $j$ por $k$ por pi sobre
+dos. Al dividir, los dos $k\pi$ se juntan y dan $k\pi$ al cuadrado; el dos del denominador
+de la frecuencia sube al numerador; y queda una $j$ dividiendo, que se saca de ahí porque
+**uno sobre $j$ es menos $j$.** De ese paso sale el menos $j$ de adelante, no de ningún
+signo del enunciado.
 
 Y listo. Esa es toda la cuenta.
 

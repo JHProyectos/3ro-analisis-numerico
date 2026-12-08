@@ -18,9 +18,15 @@ veinte pasos de Runge-Kutta a mano. Te van a pedir que **expliques**.
 Vamos a construirlo de abajo para arriba, porque los cuatro métodos son el mismo método con
 una sola cosa distinta.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 7.1, fórmula 7.2, y así, donde el siete es el número de este
+apunte. Cuando cite al libro voy a decir **Chapra** y el capítulo o el ejemplo. Entonces
+podés pedirme "explicame la fórmula 7.5" sin ambigüedad.
+
 ## 1. El problema, y la única idea que hay que entender
 
-Tenés una ecuación diferencial de primer orden con una condición inicial:
+Tenés una ecuación diferencial de primer orden con una condición inicial. Es la **fórmula
+7.1**:
 
 $$\frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0$$
 
@@ -36,38 +42,70 @@ Eso es **todo** lo que hacen estos métodos. No buscan la fórmula de la soluci�
 sus **valores en una grilla de puntos**, separados por un **tamaño de paso** que se llama
 $h$.
 
-Y todos, absolutamente todos los del capítulo 25, tienen la misma forma:
+Y todos, absolutamente todos los del capítulo 25, tienen la misma forma. Es la **fórmula
+7.2**, y es la que hay que tener tatuada:
 
 $$y_{i+1} = y_i + \phi h$$
 
 Que en palabras es: **valor nuevo igual a valor viejo, más pendiente por tamaño de paso.**
 
-Esa $\phi$ es la **estimación de la pendiente** en el intervalo. Y acá está la clave de
-todo el capítulo:
+**Qué es cada símbolo ahí**, porque todo el apunte usa estos cuatro y nada más:
 
-**Lo único que diferencia un método de otro es cómo estima esa pendiente.** Nada más. Si te
+| El símbolo… | es… | y te lo da… |
+|---|---|---|
+| $y_i$ | el valor que **ya tenés**, el del punto donde estás parado | el paso anterior, o la condición inicial |
+| $y_{i+1}$ | el valor que **querés calcular**, el del punto siguiente | esta misma fórmula |
+| $h$ | el **tamaño del paso**, la distancia entre un punto y el siguiente | vos, o el enunciado |
+| $\phi$ | la **estimación de la pendiente** en ese intervalo | el método que elijas |
+
+Y acá está la clave de todo el capítulo: **lo único que diferencia un método de otro es
+cómo estima esa $\phi$.** Nada más. El resto de la fórmula 7.2 no se toca nunca. Si te
 acordás de esto, el resto se deduce.
 
-| El método… | estima la pendiente como… |
-|---|---|
-| Euler | la pendiente **al principio** del intervalo |
-| Heun | el **promedio** entre la del principio y la del final |
-| punto medio | la pendiente **en el centro** del intervalo |
-| Runge-Kutta de cuarto orden | un **promedio ponderado de cuatro** pendientes |
+**Y ahora la misma idea con la $\phi$ escrita**, que es lo que vuelve concreta la frase de
+arriba. Mirá cómo lo único que cambia de renglón a renglón es la última columna:
+
+| El método… | estima la pendiente como… | o sea, con una $\phi$ que vale… |
+|---|---|---|
+| Euler | la pendiente **al principio** del intervalo | $k_1$ sola |
+| Heun | el **promedio** entre la del principio y la del final | $(k_1 + k_2)/2$ |
+| punto medio | la pendiente **en el centro** del intervalo | $k_2$ sola |
+| Runge-Kutta de cuarto orden | un **promedio ponderado de cuatro** pendientes | $(k_1 + 2k_2 + 2k_3 + k_4)/6$ |
+
+Donde cada $k$ es una pendiente evaluada en algún lugar del intervalo. **Los cuatro métodos
+son la fórmula 7.2 con cuatro rellenos distintos.** No son cuatro ideas: es una idea con
+cuatro recetas para el mismo hueco.
+
+Fijate además que en todos los casos **los pesos suman uno**: en Heun, un medio más un
+medio; en Runge-Kutta, uno más dos más dos más uno sobre seis. Tiene que ser así, porque
+$\phi$ es un **promedio** de pendientes, y un promedio con pesos que no suman uno no sería
+un promedio. Ese es un control gratis: si escribís unos pesos y no suman uno, están mal.
 
 Y se llaman **métodos de un paso** porque para calcular el valor siguiente solo usan el
 punto anterior. Guardá ese término, que vuelve al final.
 
-Un detalle de notación: Chapra usa $x$ como variable independiente y la resolución del
-parcial usa $t$. Es lo mismo.
+Dos detalles de notación antes de seguir. Primero: Chapra usa $x$ como variable
+independiente y la resolución del parcial usa $t$. Es lo mismo. Segundo: el subíndice $i$
+**no es un número de armónica ni un desplazamiento**, como en los apuntes anteriores: acá
+es simplemente **el número de punto de la grilla**. El punto cero es donde arrancás, el
+punto uno está un paso más allá, y así.
 
 ## 2. Euler, el más simple de todos
 
 ### La fórmula
 
-Tomás la pendiente en el punto donde estás parado y la usás para todo el intervalo:
+Tomás la pendiente en el punto donde estás parado y la usás para todo el intervalo. Es la
+**fórmula 7.3**:
 
 $$y_{i+1} = y_i + f(x_i, y_i)\,h$$
+
+Esto es la fórmula 7.2 con $\phi$ igual a $f$ evaluada en el punto donde estás. **La única
+novedad respecto de la 7.2 es que se reemplazó la $\phi$ por algo concreto**, y de acá en
+adelante todos los métodos hacen exactamente eso.
+
+Y leé bien los dos argumentos de la $f$: son $x_i$ e $y_i$, los **dos del punto viejo**.
+Ese es el rasgo que define a Euler y lo que lo distingue de todo lo que viene después: no
+mira a ningún otro lado.
 
 Gráficamente: trazás la **recta tangente** en el punto donde estás y caminás sobre ella una
 distancia $h$. Nada más.
@@ -151,13 +189,28 @@ La solución es elegante: **primero lo estimás con Euler, y después lo correg�
 
 ### Las dos fórmulas
 
-El **predictor**, que es Euler común:
+El **predictor**, que es Euler común. Es la **fórmula 7.4**:
 
 $$y^0_{i+1} = y_i + f(x_i, y_i)\,h$$
 
-Y el **corrector**, que usa el promedio de las dos pendientes:
+**Ojo con ese cero de arriba, sobre todo escuchando.** El lector lo pronuncia "elevado a
+cero", pero **no es un exponente**: es un contador de iteración. Quiere decir "la versión
+número cero de este valor", o sea el primer tanteo, el que todavía no corregiste. Si fuera
+un exponente valdría uno siempre y la fórmula no tendría sentido. Cuando escuches "elevado
+a cero" en este tramo, pensá "el valor predicho".
+
+Y el **corrector**, que usa el promedio de las dos pendientes. Es la **fórmula 7.5**:
 
 $$y_{i+1} = y_i + \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}\,h$$
+
+**Leé los argumentos de las dos $f$, que ahí está todo.** La primera se evalúa en $x_i$ e
+$y_i$: es la pendiente al principio, la misma de Euler, que ya la tenías calculada y no hay
+que recalcular. La segunda se evalúa en $x_{i+1}$ y en el valor **predicho**: es la
+pendiente al final, estimada con el tanteo del predictor. Y las dos se promedian, que es lo
+que dice la barra del medio y el dos del denominador.
+
+Dicho con la fórmula 7.2: esto es $\phi$ igual al promedio de dos pendientes. Nada más
+cambió.
 
 ### Qué significa predictor-corrector
 
@@ -223,7 +276,14 @@ Dos: calculá la pendiente **ahí**.
 Tres, y acá está el detalle que todo el mundo se come: usá esa pendiente para dar el paso
 **completo**, pero **partiendo del punto original**, no del punto medio.
 
+Es la **fórmula 7.6**:
+
 $$y_{i+1} = y_i + f(x_{i+1/2},\, y_{i+1/2})\,h$$
+
+**Lo que hay que mirar acá es la mezcla de subíndices.** A la derecha del igual conviven
+dos cosas distintas: el $y_i$ suelto, que es el punto **original**, y los dos subíndices
+$i$ más un medio, que son el punto **medio**. Arrancás del original y usás la pendiente del
+medio. Si usaras $y_{i+1/2}$ también afuera, estarías dando medio paso en vez de uno.
 
 El punto medio es solo un **andamio**: vas hasta ahí para medir la pendiente y después
 volvés al principio para dar el salto bueno.
@@ -255,13 +315,22 @@ función en varios puntos del intervalo.
 Y eso es enorme, porque derivar una función de dos variables varias veces, con regla de la
 cadena, se vuelve impracticable muy rápido.
 
-La forma general es:
+La forma general es la **fórmula 7.7**:
 
 $$y_{i+1} = y_i + \phi h, \qquad \phi = a_1 k_1 + a_2 k_2 + \cdots + a_n k_n$$
 
 Esa $\phi$ se llama **función incremento**, y cada $k$ es una pendiente evaluada en un
 punto que depende de la $k$ anterior. Las constantes salen de igualar con la serie de
 Taylor.
+
+**Fijate qué es esto en realidad: es la fórmula 7.2 con la $\phi$ abierta.** La primera
+mitad es idéntica, letra por letra. La segunda mitad nada más dice que esa pendiente única
+se arma sumando varias pendientes, cada una con su peso. Y los pesos son los $a$, que **no
+son los coeficientes de ninguna ecuación**: son los números que elegís, o que te vienen
+dados, para repartir la importancia entre las pendientes.
+
+Ahí se ve por qué la tabla del principio no era una lista de métodos sueltos: era esta
+misma fórmula con distinta cantidad de $k$ y distintos pesos.
 
 Y acá va un dato que ordena todo: **con una sola pendiente, sale Euler.** O sea que **Euler
 es el Runge-Kutta de primer orden**. No es un método aparte: es el caso más chico de esta
@@ -311,6 +380,8 @@ amontonar, va todavía más pegado a la verdadera que esas dos.
 Este es **el más usado del mundo** para resolver ecuaciones diferenciales. Si te preguntan
 uno solo, es este.
 
+Es la **fórmula 7.8**:
+
 $$y_{i+1} = y_i + \frac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)h$$
 
 con las cuatro pendientes:
@@ -323,12 +394,38 @@ $$k_3 = f\!\left(x_i + \tfrac12 h,\ y_i + \tfrac12 k_2 h\right)$$
 
 $$k_4 = f\!\left(x_i + h,\ y_i + k_3 h\right)$$
 
+**Cómo se leen esas cuatro, que parecen un enchastre y en realidad son todas iguales.**
+Cada $k$ es la función $f$ evaluada en dos argumentos, y los dos tienen la misma forma:
+
+- El **primer argumento** dice **dónde** en el eje horizontal: en $x_i$, o sea al
+  principio; en $x_i$ más medio paso, o sea en el medio; o en $x_i$ más un paso entero, o
+  sea al final.
+- El **segundo argumento** dice **con qué pendiente llegaste hasta ahí**: siempre es $y_i$
+  más esa misma fracción de paso, multiplicada por **la $k$ anterior**.
+
+O sea que las dos fracciones de cada renglón son la misma: si avanzás medio paso en $x$,
+avanzás medio paso en $y$. Esa es toda la regla, y con ella podés reconstruir las cuatro
+sin memorizarlas.
+
+| La pendiente… | se mide en… | llegando ahí con… |
+|---|---|---|
+| $k_1$ | el principio | nada, es el punto donde estás |
+| $k_2$ | el medio | $k_1$ |
+| $k_3$ | el medio otra vez | $k_2$ |
+| $k_4$ | el final | $k_3$ |
+
 Dicho en palabras, que es como hay que contarlo en un parcial:
 
 La primera es la pendiente **al principio**, que es la de Euler. La segunda es la pendiente
 **en el medio**, llegando ahí con la primera. La tercera es la pendiente **en el medio otra
 vez**, pero llegando con la segunda, que es una estimación mejor. Y la cuarta es la
 pendiente **al final**, llegando con la tercera.
+
+**Y por qué el medio se visita dos veces**, que es la pregunta obvia: porque la segunda
+visita se hace con mejor información. Para calcular $k_2$ llegaste al medio usando la
+pendiente del principio, que es el tanteo más pobre que hay. Para $k_3$ llegás al mismo
+lugar usando $k_2$, que ya es una pendiente medida ahí mismo. Es el mismo medio punto,
+estimado dos veces, la segunda mejor que la primera.
 
 O sea: tantea, mejora el tanteo, vuelve a mejorarlo, y recién entonces mira el final.
 
@@ -408,17 +505,30 @@ parcial, se nota que entendiste.
 Tomemos la ecuación de prueba más simple: la derivada de $y$ igual a menos $a$ por $y$, con
 $a$ positivo. Su solución exacta es una exponencial decreciente: **tiende a cero**.
 
-Apliquemos Euler:
+Apliquemos Euler, o sea la fórmula 7.3. Acá la $f$ es simplemente menos $a$ por $y$, así
+que la reemplazo y saco factor común $y_i$. Es la **fórmula 7.9**:
 
 $$y_{i+1} = y_i + (-a y_i)h = (1 - ah)\,y_i$$
 
+**Seguí ese factor común despacio**, porque es el paso que hace toda la magia. Del primer
+renglón al segundo no hice nada raro: los dos términos tienen $y_i$, así que lo saco
+afuera, y adentro del paréntesis queda uno menos $a$ por $h$. Nada más.
+
 Y ahora mirá bien lo que quedó. **Eso es una ecuación en diferencias de primer orden.**
-Exactamente las del capítulo 5 de Señales.
+Exactamente las del capítulo 5 de Señales: el valor nuevo es una constante por el valor
+viejo. La constante es ese paréntesis.
 
 Su valor característico es $z$ igual a uno menos $a$ por $h$. Y el criterio de estabilidad
 del capítulo 5 decía que el módulo de $z$ tiene que ser menor que uno. Aplicándolo:
 
 $$\lvert 1 - ah\rvert < 1 \iff 0 < h < \frac{2}{a}$$
+
+**De dónde sale ese despeje**, que conviene saber hacerlo y no solo citarlo. Que el módulo
+de algo sea menor que uno quiere decir que ese algo está **entre menos uno y uno**.
+Entonces uno menos $a h$ tiene que ser mayor que menos uno y menor que uno. De la primera
+condición, pasando términos, sale que $a h$ es menor que dos, o sea $h$ menor que dos sobre
+$a$. De la segunda sale que $a h$ es mayor que cero, o sea $h$ positivo, que ya lo sabías.
+Las dos juntas dan el intervalo.
 
 Y eso es **exactamente** lo que dice Chapra por su lado, sin mencionar señales en ningún
 momento: **si el paso supera dos sobre $a$, Euler explota**, aunque la solución verdadera
@@ -459,9 +569,16 @@ estabilidad. No importa que la solución esté suave: si agrandás el paso, el m
 ### La solución: métodos implícitos
 
 Euler **hacia atrás**, también llamado implícito, evalúa la pendiente en el punto **nuevo**
-en vez del viejo:
+en vez del viejo. Es la **fórmula 7.10**:
 
 $$y_{i+1} = y_i + f(x_{i+1}, y_{i+1})\,h$$
+
+**Compará esto con la fórmula 7.3 renglón contra renglón.** Son idénticas salvo por los
+subíndices de adentro de la $f$: donde Euler común decía $i$, acá dice $i$ más uno. Eso es
+todo el cambio, y de ahí sale tanto la ventaja como el precio. La ventaja es que mirás la
+pendiente donde vas a terminar y no donde arrancaste. El precio es que **el valor que
+querés calcular aparece de los dos lados del igual**, y por eso no lo podés despejar
+mirando: la fórmula ya no te lo da hecho.
 
 Para la ecuación de prueba, eso da un valor característico de uno sobre uno más $a$ por
 $h$. Y ese número tiene módulo menor que uno **para cualquier paso positivo**. O sea que es
