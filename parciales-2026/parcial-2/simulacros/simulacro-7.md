@@ -1,8 +1,17 @@
-# Simulacro 7 — Recuperatorio del Parcial 2 (Análisis Numérico 2026)
+# Simulacro 7 — práctica extendida, NO es el molde del parcial
 
-Mismo alcance que el recuperatorio: cap. 5 y cap. 7 (7.1–7.4) de Mata Hernández como práctica, y cap. 9 de Chapra como teoría.
+> **Ojo con este archivo.** Está escrito con el **formato viejo de cinco ejercicios** y
+> con el **alcance anunciado** en el pizarrón, no con lo que el parcial realmente tomó.
+> Se armó antes de conocer el enunciado del 25/11. El molde verdadero son los
+> **simulacros 4, 5 y 6**: cuatro ejercicios, más mecánicos, con espectros de Fourier y
+> teoría de EDO.
 
-**Tiempo sugerido: 2 horas, sin mirar apuntes.** La resolución está en `simulacro-7-resuelto.md`: no abrirla hasta terminar.
+Sirve igual, y mucho, como **práctica más exigente**: pide justificaciones, convolución
+discreta, estabilidad y respuesta total con condiciones iniciales, que son cosas que el
+parcial no pidió pero están dentro del alcance y podrían volver.
+
+**Tiempo sugerido: 2 horas, sin mirar apuntes.** La resolución está en el archivo resuelto
+de este mismo simulacro: no abrirla hasta terminar.
 
 Puntaje sugerido: 20 puntos por ejercicio. Se aprueba con 60.
 
