@@ -1,6 +1,6 @@
 # Resumen hablado — Recuperatorio del Parcial 2
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Pensado para la víspera y la
+> Apunte para escuchar. Pensado para la víspera y la
 > mañana del parcial: escuchalo entero de una, que dura más o menos lo que un viaje.
 
 ## Cómo usar esto

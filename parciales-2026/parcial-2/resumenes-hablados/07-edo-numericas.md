@@ -1,6 +1,6 @@
 # EDO numéricas habladas — Euler, Heun, punto medio y Runge-Kutta
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están en KaTeX
+> Apunte para escuchar. Las fórmulas están en KaTeX
 > porque el lector las pronuncia.
 
 ## Antes de arrancar

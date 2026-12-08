@@ -1,6 +1,6 @@
 # Eliminación de Gauss hablada — el capítulo 9 de Chapra entero
 
-> Versión para escuchar de los apuntes de Chapra de la carpeta de la Parte 3. Las fórmulas
+> Apunte para escuchar. Las fórmulas
 > están en KaTeX porque el lector las pronuncia.
 
 ## Antes de arrancar

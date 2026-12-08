@@ -1,6 +1,6 @@
 # Punto 2 hablado — Respuesta al impulso y convolución
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están en
+> Apunte para escuchar. Las fórmulas están en
 > KaTeX porque el lector las pronuncia: podés seguirlo sin mirar la pantalla.
 
 ## Antes de arrancar

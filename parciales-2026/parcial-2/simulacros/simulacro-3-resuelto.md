@@ -212,7 +212,7 @@ reales, y el resultado sale mal — en particular se perderían las muestras de
 $y[-2]$ y $y[-1]$, que existen justamente porque el sistema es no causal.
 
 > **Es el mismo error de la hoja `Parcial/ejercicio4-rec2.jpg`**, documentado en
-> `../teoria/02-convolucion-discreta.md`. Los límites se **deducen intersecando soportes**,
+> `../resumenes-hablados/02-convolucion-discreta.md`. Los límites se **deducen intersecando soportes**,
 > nunca se escriben de memoria.
 
 ---
@@ -274,7 +274,7 @@ $$\boxed{\,x(t) = \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k}\sin(k\pi 
 > **Usar la Ec. (7.16) con el signo $+$ junto con la Ec. (7.14)**, que es la
 > pareja consistente. El libro tiene un problema de signo en esa página: si se
 > mezcla con la definición vía la fase (Ecs. 7.12–7.13), la serie sale invertida.
-> Está desarrollado en `../teoria/05-serie-de-fourier.md`.
+> Está desarrollado en `../resumenes-hablados/05-serie-de-fourier.md`.
 
 ### c) Los `a_k` por los puentes
 

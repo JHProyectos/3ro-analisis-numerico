@@ -1,6 +1,6 @@
 # Punto 5 hablado — La serie de Fourier y sus tres formas
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están en KaTeX
+> Apunte para escuchar. Las fórmulas están en KaTeX
 > porque el lector las pronuncia.
 
 ## Antes de arrancar

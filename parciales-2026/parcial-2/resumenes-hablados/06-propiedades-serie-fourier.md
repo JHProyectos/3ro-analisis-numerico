@@ -1,6 +1,6 @@
 # Punto 6 hablado — Propiedades de la serie y espectros
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están en
+> Apunte para escuchar. Las fórmulas están en
 > KaTeX porque el lector las pronuncia.
 
 ## Antes de arrancar

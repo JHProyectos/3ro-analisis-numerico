@@ -2,6 +2,13 @@
 
 [TOC]
 
+> **Archivo histórico (8/12/2026).** Este plan registra cómo se fue armando el material y
+> qué se encontró en cada sesión; la bitácora del final sigue valiendo. Pero los archivos
+> que nombra, los de `teoria/` y los de `chapra-parte3/`, **ya no se usan**: están en
+> `obsoletos/`. El material de estudio es únicamente el de `resumenes-hablados/`, que tiene
+> los mismos nombres. No se actualizan las rutas de más abajo a propósito, para no
+> falsear lo que pasó en cada fecha.
+
 ## El dato duro
 
 > **Actualización 4/12:** el alumno no se presentó al Parcial 2 del 25/11. El objetivo

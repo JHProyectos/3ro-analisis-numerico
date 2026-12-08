@@ -1,6 +1,6 @@
 # Punto 1 hablado — Ecuaciones en diferencias
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Mismo contenido, contado
+> Apunte para escuchar. Mismo contenido, contado
 > como una clase. Las fórmulas están escritas en KaTeX porque el lector las pronuncia:
 > no hace falta leer la pantalla para seguirlo.
 

@@ -1,6 +1,6 @@
 # Punto 3 hablado — Entrada cero, estado cero y estabilidad en discreto
 
-> Versión para escuchar del archivo equivalente en la carpeta de teoría. Las fórmulas están
+> Apunte para escuchar. Las fórmulas están
 > en KaTeX porque el lector las pronuncia.
 
 ## Antes de arrancar
