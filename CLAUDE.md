@@ -532,7 +532,7 @@ pivoteo). Grande, dispersa y diagonalmente dominante → Gauss-Seidel.
 - **Las EDO entran aunque no estén en el alcance escrito.** El parcial preguntó por los
   métodos numéricos para resolver EDO, que son la **Parte 7 de Chapra**: cap. 25 (Euler,
   Heun, punto medio, Runge-Kutta) y cap. 26 (rigidez y pasos múltiples). Están
-  desarrollados en los `-resuelto` de los simulacros 4, 5 y 6 y, desde el 4/12, en su
+  desarrollados en los `-resuelto` de los simulacros 4 a 7 y, desde el 4/12, en su
   propio archivo de estudio: `parciales-2026/parcial-2/resumenes-hablados/07-edo-numericas.md`
   (resumido en la sección 5 del `RESUMEN-parcial-2.md` hablado).
 
@@ -573,7 +573,7 @@ archivado en `obsoletos/`, con su `LEEME.md`. **No se nombra ni se usa más.**
 | `parciales-2026/parcial-2/resumenes-hablados/07-edo-numericas.md` | **EDO numéricas (Chapra caps. 25–26)**, que cayeron fuera del alcance escrito: Euler, Heun, punto medio, RK2/RK4, orden y error, estabilidad (puente $z = 1 - ah$ con el cap. 5), rigidez, un paso vs pasos múltiples, sistemas, respuestas modelo y autoevaluación | Máxima |
 | `parciales-2026/parcial-2/resumenes-hablados/08-eliminacion-de-gauss.md` | **El cap. 9 de Chapra entero**: las dos fases, el Ejemplo 9.5 contado, el determinante, el costo `2n³/3`, 9.3 y 9.4 (división entre cero, redondeo, mal condicionamiento, singular, pivoteo, escalamiento), Gauss-Jordan, 9.6 con el Jacobiano, respuestas modelo, un ejercicio de práctica resuelto y autoevaluación | Máxima |
 | `parciales-2026/parcial-2/resumenes-hablados/ejemplo-7-6-explicado.md` | La serie de Fourier de la señal cuadrada resuelta paso a paso, con la errata del libro y el origen del factor 2 | Máxima |
-| `parciales-2026/parcial-2/simulacros/simulacro-4.md` en adelante + sus `-resuelto.md` | **Simulacros con el molde real**: cuatro ejercicios, incluidos espectros de Fourier y teoría de EDO. Cubren FIR, `h[n]` no causal, promedio móvil, raíces reales distintas, dobles y complejas; cuadrada, pulso par y triangular; Euler, Heun y RK4 | Máxima |
+| `parciales-2026/parcial-2/simulacros/simulacro-4.md` a `simulacro-7.md` + sus `-resuelto.md` | **Simulacros con el molde real**: cuatro ejercicios, incluidos espectros de Fourier y teoría de EDO. Cubren FIR (con huecos y no causal), promedio móvil, acumulador con polo en `z=1`, raíces reales distintas, dobles, complejas y de signo opuesto; entrada de frecuencia negativa; cuadrada, pulso par, triangular y pulso de ciclo de trabajo un cuarto; Euler, Heun, RK4, estabilidad del paso, rigidez, determinante, pivoteo y Gauss-Jordan | Máxima |
 | `parciales-2026/parcial-2/simulacros/simulacro-1.md` a `simulacro-3.md` + sus `-resuelto.md` | Los tres simulacros viejos, de cinco ejercicios: más exigentes que el parcial real. Cubren raíz simple, doble y compleja; convolución por deltas, por tabla y con `h[n]` no causal; diente de sierra, pulso par y señal impar; entrada coseno, multiarmónica y seno | Máxima |
 | `parciales-2026/parcial-2/temas-parcial-2.jpeg` | La foto del pizarrón con el alcance **anunciado**. Ojo: no agotó lo que entró | Alta |
 | `parciales-2026/parcial-2/PLAN-parcial-2.md` | Índice histórico: cómo se fue armando el material. La bitácora sirve; las rutas que nombra ya no | Baja |

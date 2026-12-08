@@ -1,351 +1,496 @@
 # Simulacro 7 — Resolución
 
-[TOC]
-
 > No abrir hasta haber resuelto `simulacro-7.md`.
 
-Puntaje sugerido: 20 puntos por ejercicio. Aprobás con 60. Al corregir, anotá **en qué paso** te equivocaste y buscá ese error en la lista de `../resumenes-hablados/RESUMEN-parcial-2.md`.
+Puntaje sugerido: 25 puntos cada ejercicio. Aprobás con 60.
+
+[TOC]
 
 ---
 
-## 1) Ecuación en diferencias
+## 1) Respuesta al impulso de tres sistemas
 
-$$y[n] - 0.75\,y[n-1] + 0.125\,y[n-2] = x[n], \qquad y[-1] = 1,\; y[-2] = 0,\; x[n] = u[n]$$
+### a) $y[n] = x[n] - 2x[n-2] + x[n-5]$
 
-### a) Iteración
+No recursivo: la salida depende solo de la entrada. Los coeficientes de la entrada **son**
+$h[n]$, sin ninguna cuenta.
 
-**Paso 1 — Despejar** $y[n]$:
+$$\boxed{\,h[n] = \delta[n] - 2\delta[n-2] + \delta[n-5]\,}$$
 
-$$y[n] = x[n] + 0.75\,y[n-1] - 0.125\,y[n-2]$$
+$$h[n] = \{\,1,\ 0,\ -2,\ 0,\ 0,\ 1\,\} \quad \text{para } n = 0,1,2,3,4,5$$
 
-**Paso 2 — Iterar** desde $n = 0$, con $x[n] = 1$ para $n \ge 0$:
+**Los ceros del medio cuentan.** El sistema es un FIR de **seis muestras de largo**
+($n=0$ hasta $n=5$), aunque solo tres sean distintas de cero. Al escribir la secuencia hay
+que poner los ceros de $n=1$, $n=3$ y $n=4$: si los salteás, la secuencia queda corrida y
+cualquier convolución posterior sale mal.
 
-| $n$ | cuenta | $y[n]$ |
-|---|---|---|
-| 0 | $1 + 0.75(1) - 0.125(0)$ | $1.75$ |
-| 1 | $1 + 0.75(1.75) - 0.125(1)$ | $2.1875$ |
-| 2 | $1 + 0.75(2.1875) - 0.125(1.75)$ | $2.421875$ |
+**La ganancia de continua es cero:**
 
-### b) Entrada cero
+$$\sum_n h[n] = 1 - 2 + 1 = 0$$
 
-**Paso 1 — Ecuación característica.** Con $y[n] \to z^2$, $y[n-1] \to z$ y $y[n-2] \to 1$:
+O sea que si entra una constante, sale cero. Este sistema **borra la componente de
+continua**. Es la diferencia con los FIR de los simulacros 4 y 6, donde los coeficientes
+eran todos positivos y la ganancia daba un número grande.
 
-$$z^2 - 0.75z + 0.125 = 0 \;\Longrightarrow\; z = \frac{0.75 \pm \sqrt{0.5625 - 0.5}}{2} = \frac{0.75 \pm 0.25}{2}$$
+FIR de largo finito, por lo tanto **estable** siempre: una suma finita de términos finitos
+no puede divergir.
 
-$$z_1 = 0.5 \qquad z_2 = 0.25$$
+### b) $y[n] - y[n-1] = x[n]$
 
-**Paso 2 — Forma** (raíces distintas, Ec. 5.30):
+Despejo la salida actual:
 
-$$y_{zi}[n] = C_1(0.5)^n + C_2(0.25)^n$$
+$$y[n] = y[n-1] + x[n]$$
 
-**Paso 3 — Constantes.** Toda la condición inicial va a $y_{zi}$. Recordá que $(0.5)^{-1} = 2$ y $(0.25)^{-1} = 4$:
+Y recurso con $x[n] = \delta[n]$ y reposo inicial ($h[n] = 0$ para $n<0$):
 
-$$y_{zi}[-1] = 2C_1 + 4C_2 = 1 \qquad y_{zi}[-2] = 4C_1 + 16C_2 = 0$$
-
-De la segunda, $C_1 = -4C_2$. En la primera: $-8C_2 + 4C_2 = 1$, así que $C_2 = -0.25$ y $C_1 = 1$.
-
-$$\boxed{\,y_{zi}[n] = (0.5)^n - 0.25\,(0.25)^n, \quad n \ge 0\,}$$
-
-**Chequeo:** iterando la homogénea, $y_{zi}[0] = 0.75(1) - 0.125(0) = 0.75$, y la fórmula da $1 - 0.25 = 0.75$. ✔
-
-### c) Respuesta al impulso
-
-**Paso 1 — Forma:** la misma que $y_{zi}$, con otras constantes: $h[n] = A(0.5)^n + B(0.25)^n$.
-
-**Paso 2 — Iterar en reposo** con $x[n] = \delta[n]$:
-
-- $h[0] = 1$
-- $h[1] = 0.75(1) = 0.75$
-
-**Paso 3 — Ajustar:**
-
-$$A + B = 1 \qquad 0.5A + 0.25B = 0.75$$
-
-Reemplazando $B = 1 - A$: $0.5A + 0.25 - 0.25A = 0.75$, así que $0.25A = 0.5$, $A = 2$ y $B = -1$.
-
-$$\boxed{\,h[n] = \left[2(0.5)^n - (0.25)^n\right]u[n]\,}$$
-
-**Chequeo:** iterando, $h[2] = 0.75(0.75) - 0.125(1) = 0.4375$, y la fórmula da $2(0.25) - 0.0625 = 0.4375$. ✔
-
-### d) Estado cero
-
-**Paso 1 — Plantear.** $h$ es causal y $x = u[n]$ arranca en 0, así que valen los límites de $0$ a $n$ (Ec. 5.22). Usando la conmutatividad:
-
-$$y_{zs}[n] = \sum_{m=0}^{n} h[m]\,x[n-m] = \sum_{m=0}^{n} h[m] = 2\sum_{m=0}^{n}(0.5)^m - \sum_{m=0}^{n}(0.25)^m$$
-
-**Paso 2 — Serie geométrica:**
-
-$$2\cdot\frac{1 - 0.5^{n+1}}{0.5} = 4 - 2(0.5)^n \qquad \frac{1 - 0.25^{n+1}}{0.75} = \frac{4}{3} - \frac{1}{3}(0.25)^n$$
-
-**Paso 3 — Restar:**
-
-$$\boxed{\,y_{zs}[n] = \left[\frac{8}{3} - 2(0.5)^n + \frac{1}{3}(0.25)^n\right]u[n]\,}$$
-
-**Chequeo:** $y_{zs}[0] = \frac{8}{3} - 2 + \frac{1}{3} = 1 = h[0]$ ✔ y $y_{zs}[1] = \frac{8}{3} - 1 + \frac{1}{12} = 1.75 = h[0] + h[1]$ ✔.
-
-### e) Total, transitoria y permanente
-
-$$y[n] = y_{zi} + y_{zs} = \frac{8}{3} + (1 - 2)(0.5)^n + \left(\frac{1}{3} - \frac{1}{4}\right)(0.25)^n$$
-
-$$\boxed{\,y[n] = \frac{8}{3} - (0.5)^n + \frac{1}{12}(0.25)^n, \quad n \ge 0\,}$$
-
-- **Permanente:** $\dfrac{8}{3}$, lo que no tiende a cero. Coincide con $H(1) = \dfrac{1}{1 - 0.75 + 0.125} = \dfrac{1}{0.375} = \dfrac{8}{3}$.
-- **Transitoria:** $-(0.5)^n + \dfrac{1}{12}(0.25)^n$, que tiende a cero.
-
-**Verificación con a):**
-
-| $n$ | fórmula | iteración |
-|---|---|---|
-| 0 | $2.66667 - 1 + 0.08333 = 1.75$ | $1.75$ ✔ |
-| 1 | $2.66667 - 0.5 + 0.02083 = 2.1875$ | $2.1875$ ✔ |
-| 2 | $2.66667 - 0.25 + 0.00521 = 2.421875$ | $2.421875$ ✔ |
-
-### f) Estabilidad
-
-Las dos raíces cumplen $\lvert z_1 \rvert = 0.5 < 1$ y $\lvert z_2 \rvert = 0.25 < 1$: están dentro del círculo unitario, así que el sistema es **estable**. Se confirma con $h$:
-
-$$\sum_{n=0}^{\infty} \lvert h[n] \rvert \le 2\sum (0.5)^n + \sum (0.25)^n = 4 + \frac{4}{3} < \infty$$
-
----
-
-## 2) Convolución discreta
-
-$$x[n] = \delta[n+1] + 2\delta[n] - \delta[n-2] \qquad h[n] = \delta[n] - \delta[n-1] + 3\delta[n-2]$$
-
-### a) Método de las deltas
-
-**Regla:** $\delta[n-a] * \delta[n-b] = \delta[n-(a+b)]$. Los corrimientos se suman, y se multiplica todos contra todos.
-
-**Paso 1 — Primer término de $x$**, $\delta[n+1]$ (corrimiento $-1$):
-
-$$\delta[n+1] - \delta[n] + 3\delta[n-1]$$
-
-**Paso 2 — Segundo término**, $2\delta[n]$:
-
-$$2\delta[n] - 2\delta[n-1] + 6\delta[n-2]$$
-
-**Paso 3 — Tercer término**, $-\delta[n-2]$:
-
-$$-\delta[n-2] + \delta[n-3] - 3\delta[n-4]$$
-
-**Paso 4 — Juntar términos iguales:**
-
-$$\boxed{\,y[n] = \delta[n+1] + \delta[n] + \delta[n-1] + 5\delta[n-2] + \delta[n-3] - 3\delta[n-4]\,}$$
-
-**Verificación por tabla.** $x$ arranca en $n = -1$ con valores $[1,\ 2,\ 0,\ -1]$; $h$ arranca en $n = 0$ con $[1,\ -1,\ 3]$. La salida arranca en $-1 + 0 = -1$ y tiene $4 + 3 - 1 = 6$ muestras:
-
-| $n$ | productos | $y[n]$ |
-|---|---|---|
-| −1 | $1\cdot1$ | 1 |
-| 0 | $1(-1) + 2(1)$ | 1 |
-| 1 | $1(3) + 2(-1) + 0(1)$ | 1 |
-| 2 | $2(3) + 0(-1) + (-1)(1)$ | 5 |
-| 3 | $0(3) + (-1)(-1)$ | 1 |
-| 4 | $(-1)(3)$ | −3 |
-
-**Chequeo de sumas:** $\sum x = 1 + 2 - 1 = 2$ y $\sum h = 1 - 1 + 3 = 3$, así que $\sum y$ tiene que dar 6. Y da $1 + 1 + 1 + 5 + 1 - 3 = 6$. ✔
-
-### b) $y[2]$ por el método gráfico
-
-$$y[2] = \sum_m x[m]\,h[2-m]$$
-
-**Paso 1 — Reflejar y desplazar $h$.** $h[2-m]$ vale $h[0] = 1$ en $m = 2$, $h[1] = -1$ en $m = 1$ y $h[2] = 3$ en $m = 0$.
-
-**Paso 2 — Superponer con $x[m]$** y multiplicar punto a punto:
-
-| $m$ | $x[m]$ | $h[2-m]$ | producto |
+| $n$ | $h[n-1]$ | $\delta[n]$ | $h[n]$ |
 |---|---|---|---|
-| −1 | 1 | 0 | 0 |
-| 0 | 2 | 3 | 6 |
-| 1 | 0 | −1 | 0 |
-| 2 | −1 | 1 | −1 |
+| 0 | $0$ | $1$ | $\mathbf{1}$ |
+| 1 | $1$ | $0$ | $\mathbf{1}$ |
+| 2 | $1$ | $0$ | $\mathbf{1}$ |
+| 3 | $1$ | $0$ | $\mathbf{1}$ |
 
-**Paso 3 — Sumar:** $y[2] = 6 - 1 = 5$. ✔
+No decae nunca: el impulso entra una vez, se guarda, y queda guardado para siempre.
 
-### c) ¿Sirve $\sum_{m=0}^{n}$?
+$$\boxed{\,h[n] = u[n]\,}$$
 
-**No.** El límite inferior $m = 0$ exige que $x[m] = 0$ para $m < 0$, y acá $x[-1] = 1$. Se perdería toda la contribución de $\delta[n+1]$: por ejemplo, daría $y[-1] = 0$ en lugar de 1. El límite superior $n$ sí vale, porque $h$ es causal. La sumatoria correcta es $\sum_{m=-1}^{n}$ (o la general, de $-\infty$ a $\infty$). Es el mismo error de la hoja vieja `ejercicio4-rec2.jpg`.
+**Qué hace este sistema: es un acumulador.** Suma todo lo que entró hasta el momento. Es
+el equivalente discreto de un integrador.
 
-### d) Causalidad y estabilidad
+$$y[n] = \sum_{m=-\infty}^{n} x[m]$$
 
-- **Causal:** sí, porque $h[n] = 0$ para todo $n < 0$ (arranca en $n = 0$).
-- **Estable:** sí, porque $\sum \lvert h[n] \rvert = 1 + 1 + 3 = 5 < \infty$ (Ec. 5.57). Toda $h$ de duración finita es absolutamente sumable.
+**Y acá está lo que hay que ver.** La ecuación característica es
 
----
+$$z - 1 = 0 \ \Longrightarrow\ z = 1$$
 
-## 3) Serie de Fourier
+con $\lvert z\rvert = 1$: el polo cae **justo sobre** la circunferencia unitaria, ni
+adentro ni afuera. El sistema **no es estable**:
 
-$x(t) = 2$ en $0 < t < 1$ y $0$ en $1 < t < 2$, con $T = 2$.
+$$\sum_{n=0}^{\infty} \lvert h[n]\rvert = 1 + 1 + 1 + \cdots = \infty$$
 
-### a) $\omega_0$ y $a_0$
+Se lo llama **marginalmente estable**. No explota como lo haría un polo con
+$\lvert z\rvert>1$ — la respuesta al impulso se queda quieta en uno, no crece —, pero
+alcanza con una entrada acotada para que la salida se vaya a infinito: con $x[n] = u[n]$,
+la salida es $y[n] = n+1$, una rampa que no para de crecer. Es el contraejemplo clásico
+de que **acotada la entrada no implica acotada la salida** si el polo toca la
+circunferencia.
 
-$$\omega_0 = \frac{2\pi}{T} = \pi \qquad a_0 = \frac{\text{área en un período}}{T} = \frac{2\cdot 1}{2} = 1$$
+### c) $y[n] + 0{,}6\,y[n-1] - 0{,}16\,y[n-2] = x[n]$
 
-### b) Coeficientes $a_k$
+$$y[n] = -0{,}6\,y[n-1] + 0{,}16\,y[n-2] + x[n]$$
 
-**Paso 1 — Plantear** (Ec. 7.9), integrando solo donde la señal no es cero:
+Recurso con el impulso y reposo inicial:
 
-$$a_k = \frac{1}{2}\int_0^1 2\,e^{-jk\pi t}\,dt = \int_0^1 e^{-jk\pi t}\,dt$$
+| $n$ | $-0{,}6\,h[n-1]$ | $0{,}16\,h[n-2]$ | $\delta[n]$ | $h[n]$ |
+|---|---|---|---|---|
+| 0 | $0$ | $0$ | $1$ | $\mathbf{1}$ |
+| 1 | $-0{,}6$ | $0$ | $0$ | $\mathbf{-0{,}6}$ |
+| 2 | $0{,}36$ | $0{,}16$ | $0$ | $\mathbf{0{,}52}$ |
+| 3 | $-0{,}312$ | $-0{,}096$ | $0$ | $\mathbf{-0{,}408}$ |
 
-**Paso 2 — Integrar** (se divide por $-jk\pi$ completo):
+Los signos alternan, pero las magnitudes no decaen parejo: eso avisa que hay **dos modos**
+mezclados, uno positivo y uno negativo.
 
-$$a_k = \frac{e^{-jk\pi t}}{-jk\pi}\Bigg|_0^1 = \frac{e^{-jk\pi} - 1}{-jk\pi} = \frac{1 - e^{-jk\pi}}{jk\pi}$$
+**La forma cerrada.** Reescribo con adelantos para armar la característica:
 
-**Paso 3 — Usar $e^{-jk\pi} = (-1)^k$:**
+$$z^2 + 0{,}6z - 0{,}16 = 0$$
 
-$$a_k = \frac{1 - (-1)^k}{jk\pi} = \begin{cases} \dfrac{2}{jk\pi} = -j\,\dfrac{2}{k\pi} & k \text{ impar} \\[2mm] 0 & k \text{ par},\ k \ne 0 \end{cases}$$
+$$z = \frac{-0{,}6 \pm \sqrt{0{,}36 + 0{,}64}}{2} = \frac{-0{,}6 \pm 1}{2}$$
 
-Los $a_k$ son **imaginarios puros** (salvo $a_0$). Eso anticipa la simetría del inciso d).
+$$z_1 = 0{,}2 \qquad z_2 = -0{,}8$$
 
-### c) Forma cosenoidal (7.11)
+Dos raíces **reales, distintas y de signo opuesto**. Entonces
 
-**Paso 1 — Módulo y fase** para $k$ impar positivo: $a_k = \dfrac{2}{k\pi}\,e^{-j\pi/2}$, así que
+$$h[n] = \left[\,C_1\,(0{,}2)^n + C_2\,(-0{,}8)^n\,\right] u[n]$$
 
-$$A_k = \frac{2}{k\pi} \qquad \theta_k = -\frac{\pi}{2}$$
+Impongo los dos primeros valores que ya calculé:
 
-**Paso 2 — Armar la (7.11)**, $x(t) = a_0 + 2\sum A_k\cos(k\omega_0 t + \theta_k)$, con amplitud $2A_k = \dfrac{4}{k\pi}$:
+$$h[0] = C_1 + C_2 = 1$$
 
-$$x(t) = 1 + \frac{4}{\pi}\cos\!\left(\pi t - \frac{\pi}{2}\right) + \frac{4}{3\pi}\cos\!\left(3\pi t - \frac{\pi}{2}\right) + \frac{4}{5\pi}\cos\!\left(5\pi t - \frac{\pi}{2}\right) + \cdots$$
+$$h[1] = 0{,}2\,C_1 - 0{,}8\,C_2 = -0{,}6$$
 
-Amplitudes: $1.273$, $0.424$, $0.255$. Caen como $1/k$.
+De la primera, $C_1 = 1 - C_2$. Reemplazando en la segunda:
 
-### d) Forma trigonométrica (7.16) y simetría
+$$0{,}2 - 0{,}2\,C_2 - 0{,}8\,C_2 = -0{,}6 \ \Longrightarrow\ C_2 = 0{,}8 \ \Longrightarrow\ C_1 = 0{,}2$$
 
-**Paso 1 — Puentes (7.15):**
+$$h[n] = \left[\,0{,}2\,(0{,}2)^n + 0{,}8\,(-0{,}8)^n\,\right] u[n]$$
 
-$$b_k = 2\,\mathrm{Re}\{a_k\} = 0 \qquad c_k = -2\,\mathrm{Im}\{a_k\} = -2\left(-\frac{2}{k\pi}\right) = \frac{4}{k\pi}\;\;(k \text{ impar})$$
+Y como $0{,}2\,(0{,}2)^n = (0{,}2)^{n+1}$ y $0{,}8\,(-0{,}8)^n = -(-0{,}8)^{n+1}$, queda
+más corto:
 
-y $\dfrac{b_0}{2} = a_0 = 1$.
+$$\boxed{\,h[n] = \left[\,(0{,}2)^{n+1} - (-0{,}8)^{n+1}\,\right] u[n]\,}$$
 
-**Paso 2 — Chequeo integrando directo (7.14):**
+**Verificación en $n=3$:** $(0{,}2)^4 - (-0{,}8)^4 = 0{,}0016 - 0{,}4096 = -0{,}408$ ✓
 
-$$c_k = \frac{2}{2}\int_0^1 2\sin(k\pi t)\,dt = \frac{2\left(1 - \cos k\pi\right)}{k\pi} = \frac{4}{k\pi} \text{ si } k \text{ es impar} \;✔ \qquad b_k = \int_0^1 2\cos(k\pi t)\,dt = \frac{2\sin k\pi}{k\pi} = 0 \;✔$$
+**Qué modo manda.** El modo de $-0{,}8$ pesa cuatro veces más que el de $0{,}2$ al
+arrancar ($C_2 = 0{,}8$ contra $C_1 = 0{,}2$) y además decae mucho más despacio. Para
+$n$ grande, $h[n]$ es prácticamente $-(-0{,}8)^{n+1}$: una exponencial decreciente que
+**cambia de signo en cada muestra**. El modo de $0{,}2$ se apaga en tres o cuatro muestras.
 
-**Paso 3 — Serie:**
+Las dos raíces tienen $\lvert z\rvert < 1$ ⟹ **estable**.
 
-$$\boxed{\,x(t) = 1 + \frac{4}{\pi}\left(\sin\pi t + \frac{1}{3}\sin 3\pi t + \frac{1}{5}\sin 5\pi t + \cdots\right)\,}$$
+**Control por la ganancia de continua:**
 
-Coincide con la (7.11), porque $\cos(\theta - \pi/2) = \sin\theta$.
+$$\sum_{n=0}^{\infty} h[n] = \frac{0{,}2}{1-0{,}2} + \frac{0{,}8}{1+0{,}8} = 0{,}25 + 0{,}4\overline{4} = 0{,}6944$$
 
-**Por qué no hay cosenos:** $x(t) - 1$ vale $+1$ en $(0, 1)$ y $-1$ en $(1, 2)$: es una onda cuadrada **impar**. Una señal real e impar tiene $a_k$ imaginarios puros y $b_k = 0$ (solo senos). Sumar la constante 1 solo cambia $a_0$.
-
-### e) Valor en $t = 0$
-
-En $t = 0$ hay un salto: justo antes ($t = 0^-$, que equivale a $t = 2^-$) la señal vale 0, y justo después vale 2. Por las **condiciones de Dirichlet**, en una discontinuidad la serie converge al **promedio** de los dos lados:
-
-$$\frac{0 + 2}{2} = 1$$
-
-Se confirma en la serie: en $t = 0$ todos los senos valen cero y queda $x(0) = 1$. ✔
-
-**Chequeo extra (Parseval):** $\frac{1}{2}\int_0^1 4\,dt = 2$, y $\sum \lvert a_k \rvert^2 = 1 + 2\sum_{k\,\text{impar}}\frac{4}{k^2\pi^2} = 1 + \frac{8}{\pi^2}\cdot\frac{\pi^2}{8} = 2$. ✔
-
----
-
-## 4) Función propia y valor propio
-
-$$y'' + 2y' + 2y = 2x$$
-
-### a) Definiciones y $H(s)$
-
-*Si a un sistema LIT estable se le aplica una exponencial compleja $e^{j\omega_0 t}$, la salida en estado permanente es la misma exponencial multiplicada por un número complejo: $y(t) = H(j\omega_0)\,e^{j\omega_0 t}$. Por eso $e^{j\omega_0 t}$ es una **función propia** del sistema (no cambia de forma), y $H(j\omega_0)$, la función de transferencia evaluada en la frecuencia de la entrada, es su **valor propio**.*
-
-**$H(s)$:** proponiendo $y = H(s)e^{st}$ (o Laplace con condiciones iniciales nulas), cada derivada pasa a una potencia de $s$:
-
-$$H(s)\left(s^2 + 2s + 2\right) = 2 \;\Longrightarrow\; H(s) = \frac{2}{s^2 + 2s + 2}$$
-
-### b) Entrada $e^{j\sqrt{2}t}$
-
-**Paso 1 — Evaluar en $s = j\sqrt{2}$**, con $s^2 = -2$:
-
-$$H(j\sqrt{2}) = \frac{2}{-2 + 2\sqrt{2}\,j + 2} = \frac{2}{2\sqrt{2}\,j} = \frac{1}{\sqrt{2}\,j} = -\frac{j}{\sqrt{2}}$$
-
-**Paso 2 — Polar:** $\lvert H \rvert = \dfrac{1}{\sqrt{2}}$ y $\angle H = -\dfrac{\pi}{2}$.
-
-**Paso 3 — Salida:**
-
-$$\boxed{\,y(t) = \frac{1}{\sqrt{2}}\,e^{j\left(\sqrt{2}\,t - \frac{\pi}{2}\right)}\,}$$
-
-### c) Entrada $4 + 3\cos(\sqrt{2}t + \pi/6)$
-
-**Paso 1 — Superposición.** Cada componente pasa por separado.
-
-**Paso 2 — Continua:** $H(0) = \dfrac{2}{2} = 1$, así que la constante sale como $4 \cdot 1 = 4$.
-
-**Paso 3 — Coseno:** el módulo multiplica la amplitud y el ángulo se suma a la fase:
-
-$$3\cdot\frac{1}{\sqrt{2}} = \frac{3}{\sqrt{2}} \approx 2.121 \qquad \frac{\pi}{6} - \frac{\pi}{2} = -\frac{\pi}{3}$$
-
-$$\boxed{\,y(t) = 4 + \frac{3}{\sqrt{2}}\cos\!\left(\sqrt{2}\,t - \frac{\pi}{3}\right)\,}$$
-
-**Chequeo del módulo** con la fórmula general: $\lvert H(j\omega) \rvert = \dfrac{2}{\sqrt{(2 - \omega^2)^2 + (2\omega)^2}}$. Con $\omega = \sqrt{2}$ da $\dfrac{2}{\sqrt{0 + 8}} = \dfrac{1}{\sqrt{2}}$. ✔
-
-### d) Por qué hay estado permanente
-
-Los polos son las raíces de $s^2 + 2s + 2 = 0$: $s = -1 \pm j$. Tienen parte real negativa, así que el sistema es **estable**: sus modos naturales, $e^{-t}\cos t$ y $e^{-t}\sin t$, se extinguen. Cuando desaparece el transitorio, solo queda la parte forzada, que es la que da el valor propio. Además, la integral (7.3) que define $H(j\omega_0)$ converge porque $h(t)$ es absolutamente integrable.
-
-Si el sistema fuera **inestable**, los modos naturales crecerían sin límite y dominarían la salida: no habría un estado permanente senoidal, y el resultado $H(j\omega_0)e^{j\omega_0 t}$ no describiría lo que se observa.
+Y desde la ecuación en diferencias, con entrada constante $x$ y salida estabilizada en
+$y$: $y + 0{,}6y - 0{,}16y = x \Rightarrow 1{,}44\,y = x \Rightarrow y = 0{,}6944\,x$ ✓
 
 ---
 
-## 5) Teoría — Chapra, cap. 9
+## 2) Respuesta a una exponencial compleja
 
-### a) Mal condicionado vs singular
+> $h(t) = 4e^{-3t}u(t)$, entrada $x(t) = 2e^{-j3t}$.
 
-*Un sistema está **mal condicionado** cuando pequeños cambios en sus coeficientes producen grandes cambios en la solución. Tiene solución única, pero es muy sensible al redondeo; su determinante es cercano a cero. Un sistema **singular** tiene determinante exactamente cero, porque al menos una ecuación es combinación de las otras: no tiene solución única (ninguna o infinitas). Gráficamente, en un sistema de 2×2, el mal condicionado son dos rectas **casi paralelas**, cuyo punto de corte es difícil de precisar; el singular son rectas **paralelas** (sin solución) o **coincidentes** (infinitas).*
+### Paso 1 — Función de transferencia
 
-### b) El sistema numérico
+De la forma $h(t) = Ke^{-at}u(t)$ sale directo $H(s) = K/(s+a)$:
 
-$$4x_1 + 2x_2 = 6 \qquad 2x_1 + 1.01x_2 = 3.01$$
+$$H(s) = \frac{4}{s+3}$$
 
-**1. Determinantes.**
+### Paso 2 — Valor propio en $\omega_0 = -3$
 
-- Sin escalar: $D = 4(1.01) - 2(2) = 4.04 - 4 = 0.04$.
-- Escalado (cada renglón dividido por su máximo, 4 y 2): $x_1 + 0.5x_2 = 1.5$ y $x_1 + 0.505x_2 = 1.505$, así que $D = 1(0.505) - 0.5(1) = 0.005$.
+**Acá está el detalle de este ejercicio: la frecuencia es negativa.** La entrada es
+$e^{-j3t}$, o sea $e^{j\omega_0 t}$ con $\omega_0 = -3$. Hay que evaluar en
+$s = j\omega_0 = -j3$, no en $+j3$:
 
-**Conclusión:** escalado, el determinante es mucho menor que 1 (un sistema bien condicionado da del orden de 1; en el Ej. 9.8, $1.333$). El sistema está **mal condicionado**. Las pendientes, $-2$ y $-2/1.01 \approx -1.98$, son casi iguales.
+$$H(-j3) = \frac{4}{-j3 + 3} = \frac{4}{3 - j3}$$
 
-**2. Eliminación de Gauss.** Pivoteo parcial: en la columna 1, $\lvert 4 \rvert > \lvert 2 \rvert$, así que no hay intercambio.
+Magnitud y ángulo del denominador:
 
-$$f_{21} = \frac{2}{4} = 0.5 \qquad \left[\begin{array}{cc|c} 4 & 2 & 6 \\ 0 & 1.01 - 0.5(2) & 3.01 - 0.5(6) \end{array}\right] = \left[\begin{array}{cc|c} 4 & 2 & 6 \\ 0 & 0.01 & 0.01 \end{array}\right]$$
+$$\lvert 3 - j3\rvert = \sqrt{9+9} = 3\sqrt{2} \approx 4{,}2426$$
 
-Sustitución hacia atrás: $x_2 = \dfrac{0.01}{0.01} = 1$ y $x_1 = \dfrac{6 - 2(1)}{4} = 1$.
+$$\angle(3 - j3) = \arctan\frac{-3}{3} = -\frac{\pi}{4}$$
 
-**Chequeo:** $4 + 2 = 6$ ✔ y $2 + 1.01 = 3.01$ ✔. Además, $D = 4 \cdot 0.01 = 0.04$, que coincide con el inciso 1 (producto de la diagonal, sin intercambios).
+Como el denominador divide, su magnitud divide y su ángulo **se resta**:
 
-**3. Con $3.02$.** El renglón 2 queda $[0,\ 0.01 \mid 3.02 - 3] = [0,\ 0.01 \mid 0.02]$, así que $x_2 = 2$ y $x_1 = \dfrac{6 - 4}{4} = 0.5$.
+$$\lvert H(-j3)\rvert = \frac{4}{3\sqrt2} = \frac{2\sqrt2}{3} \approx 0{,}9428$$
 
-**Interpretación:** un cambio del $0.33\,\%$ en un término independiente movió la solución de $(1, 1)$ a $(0.5, 2)$: **la duplicó**. Es la definición de mal condicionado. Y la trampa de la sustitución: $(0.5, 2)$ en el sistema original da $6$ ✔ y $3.02 \approx 3.01$. Parece que "cierra", pero la solución está muy lejos.
+$$\angle H(-j3) = 0 - \left(-\frac{\pi}{4}\right) = +\frac{\pi}{4}$$
 
-### c) Pivoteo parcial
+**El ángulo salió positivo.** Con una frecuencia positiva este sistema atrasaría la señal;
+con la frecuencia negativa la adelanta. No es un error de signo: es la propiedad de que
+la magnitud de $H(j\omega)$ es **par** y su ángulo es **impar**. Si querés verificarlo,
+$H(j3) = 4/(3+j3)$ tiene la misma magnitud y ángulo $-\pi/4$, o sea que
+$H(-j3)$ es el conjugado de $H(j3)$.
 
-*Antes de eliminar con el renglón $k$, se busca en la columna $k$, de la diagonal hacia abajo, el elemento de mayor valor absoluto, y se intercambian renglones para que quede como pivote. Evita la división entre cero y reduce el error de redondeo: un pivote chico genera factores $f = a_{ik}/a_{kk}$ grandes, que amplifican los errores del renglón pivote, y en la sustitución se divide por él y aparecen restas de números casi iguales. Con el mayor pivote, los factores quedan con módulo $\le 1$. El pivoteo completo busca también en las columnas, pero casi no se usa: intercambiar columnas cambia el orden de las incógnitas y complica el programa sin una ganancia que lo justifique.* Además, **cada intercambio cambia el signo del determinante**.
+### Paso 3 — Respuesta
 
-### d) Escalamiento
+La exponencial compleja es función propia: sale la misma exponencial multiplicada por el
+valor propio.
 
-*Es dividir cada ecuación por su coeficiente de mayor valor absoluto, de modo que el máximo de cada renglón sea 1. Hace falta cuando los coeficientes tienen magnitudes muy distintas (por ejemplo, por usar unidades diferentes), porque el pivoteo por valor absoluto puede elegir un pivote grande en términos absolutos pero chico en relación con su renglón (Ej. 9.10: $2x_1 + 100\,000x_2 = 100\,000$, $x_1 + x_2 = 2$, que sin escalar da $x_1 = 0$ con 3 cifras). Como el escalamiento también introduce redondeo, se recomienda usar los valores escalados **solo para decidir el pivoteo** y hacer las cuentas con los coeficientes originales.*
+$$y(t) = 2 \cdot H(-j3)\,e^{-j3t} = 2\cdot\frac{2\sqrt2}{3}\,e^{j\pi/4}\,e^{-j3t}$$
 
-### e) Newton-Raphson para sistemas no lineales
+$$\boxed{\,y(t) = \frac{4\sqrt2}{3}\,e^{\,j(-3t + \pi/4)} \approx 1{,}886\,e^{\,j(-3t+\pi/4)}\,}$$
 
-*Para cada ecuación $f_k(x_1, \dots, x_n) = 0$ se escribe un desarrollo de Taylor de primer orden alrededor de la aproximación actual $\{X_i\}$ y se lo iguala a cero, como en la raíz. Como los valores de las funciones y sus derivadas en $\{X_i\}$ son conocidos, queda un sistema **lineal**:*
+### En la forma pedida
 
-$$[Z]\{X_{i+1}\} = -\{F_i\} + [Z]\{X_i\} \qquad\text{o bien}\qquad [Z]\{\Delta X\} = -\{F_i\}$$
+| Qué le pasó a la entrada… | cuánto… |
+|---|---|
+| amplitud multiplicada por… | $\lvert H\rvert = 2\sqrt2/3 \approx 0{,}943$ |
+| fase desplazada en… | $\angle H = +\pi/4$, o sea **adelanto** de 45° |
+| frecuencia… | **no cambia**: sigue siendo $-3$ |
 
-*donde $[Z]$ es el **Jacobiano** (elemento $kj$: $\partial f_k/\partial x_j$ evaluada en $X_i$) y $\{F_i\}$ el vector de funciones evaluadas. Se resuelve por eliminación de Gauss, se actualiza la aproximación y se repite hasta que el error sea menor que la tolerancia.*
-
-**Desventajas:** *(1) a menudo no es fácil evaluar el Jacobiano, y por eso hay una variante que aproxima las derivadas por diferencias finitas; (2) requiere valores iniciales excelentes para converger, y con varias variables no hay un método simple para conseguirlos. Una alternativa más lenta pero de mejor convergencia es minimizar $\sum f_i^2$ (optimización).*
-
-### f) Gauss vs Gauss-Jordan
-
-*Gauss-Jordan elimina cada incógnita de **todas** las demás ecuaciones (no solo de las siguientes) y normaliza cada renglón dividiéndolo por su pivote. La matriz se transforma en la identidad y la solución queda en el vector del lado derecho, sin sustitución hacia atrás. Pero requiere $\approx n^3$ operaciones contra $\approx 2n^3/3$ de Gauss, un 50 % más. La sustitución hacia atrás que se ahorra cuesta solo del orden de $n^2$. Por eso **se prefiere la eliminación de Gauss**; Gauss-Jordan se sigue usando, por ejemplo, para calcular la matriz inversa.*
+La amplitud pasó de $2$ a $4\sqrt2/3 \approx 1{,}886$: el sistema **atenúa** un poco,
+porque a esta frecuencia ya está fuera de su banda de paso. En continua la ganancia sería
+$H(0) = 4/3 \approx 1{,}33$.
 
 ---
 
-## Autoevaluación
+## 3) Serie de Fourier de un pulso con ciclo de trabajo un cuarto
 
-| Ej. | Si fallaste en… | Repasá |
+### a) Período y frecuencia angular
+
+$$T = 4 \qquad\Longrightarrow\qquad \omega_0 = \frac{2\pi}{T} = \frac{\pi}{2}$$
+
+### b) Los coeficientes $a_k$
+
+**El término de continua** es el valor medio: un pulso de altura $2$ y ancho $1$ dentro de
+un período de $4$.
+
+$$a_0 = \frac{1}{T}\int_0^{T} x(t)\,dt = \frac{1}{4}\int_0^1 2\,dt = \frac{2}{4} = \frac{1}{2}$$
+
+**Los demás.** La integral solo corre de $0$ a $1$, porque afuera la señal vale cero:
+
+$$a_k = \frac{1}{4}\int_0^1 2\,e^{-jk\pi t/2}\,dt = \frac{1}{2}\int_0^1 e^{-jk\pi t/2}\,dt$$
+
+$$a_k = \frac{1}{2}\left[\frac{e^{-jk\pi t/2}}{-jk\pi/2}\right]_0^1 = \frac{e^{-jk\pi/2} - 1}{-jk\pi} = \frac{1 - e^{-jk\pi/2}}{jk\pi}$$
+
+**Ahora el paso que conviene saber de memoria**, porque es el mismo del Ejemplo 7.6 y el
+del diente de sierra: sacar factor común la mitad del exponente para que aparezca un seno.
+
+$$1 - e^{-j\theta} = e^{-j\theta/2}\left(e^{j\theta/2} - e^{-j\theta/2}\right) = e^{-j\theta/2}\cdot 2j\sin\frac{\theta}{2}$$
+
+Con $\theta = k\pi/2$, la mitad es $k\pi/4$:
+
+$$a_k = \frac{e^{-jk\pi/4}\cdot 2j\,\sin(k\pi/4)}{jk\pi}$$
+
+La $j$ se cancela arriba y abajo:
+
+$$\boxed{\,a_k = \frac{2\sin(k\pi/4)}{k\pi}\;e^{-jk\pi/4}\,}$$
+
+Que es exactamente lo que pedía el enunciado: **un número real por una exponencial
+compleja**. Llamemos $S_k$ al factor real:
+
+$$S_k = \frac{2\sin(k\pi/4)}{k\pi}$$
+
+**Dos chequeos antes de seguir.**
+
+Primero, el límite en $k\to 0$: como $\sin(k\pi/4) \approx k\pi/4$ para $k$ chico, queda
+$S_k \to 2(k\pi/4)/(k\pi) = 1/2$, que es el $a_0$ que calculamos aparte ✓
+
+Segundo, **la forma general del pulso**. Para un pulso de altura $A$ y ancho $\tau$ que
+arranca en $t=0$ dentro de un período $T$:
+
+$$a_k = \frac{A\tau}{T}\cdot\frac{\sin(k\omega_0\tau/2)}{k\omega_0\tau/2}\cdot e^{-jk\omega_0\tau/2}$$
+
+Con $A=2$, $\tau=1$, $T=4$: el primer factor da $1/2$, y $k\omega_0\tau/2 = k\pi/4$ ✓
+La exponencial es el **desplazamiento**: el pulso no está centrado en el origen sino
+corrido media anchura a la derecha, y ese corrimiento es toda la fase.
+
+**Los ceros del espectro.** $S_k = 0$ cuando $\sin(k\pi/4)=0$, o sea cuando $k$ es
+**múltiplo de 4**. Eso es consecuencia directa del ciclo de trabajo: ancho $\tau = T/4$
+pone ceros cada 4 armónicas. En el simulacro 5, con ciclo de trabajo un medio, los ceros
+caían cada 2.
+
+### c) Espectros de magnitud y fase
+
+Los valores, de $k=-5$ a $k=5$:
+
+| $k$ | $-5$ | $-4$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $S_k$ | $-0{,}0900$ | 0 | 0,1501 | 0,3183 | 0,4502 | 0,5 | 0,4502 | 0,3183 | 0,1501 | 0 | $-0{,}0900$ |
+| $\lvert a_k\rvert$ | 0,0900 | 0 | 0,1501 | 0,3183 | 0,4502 | 0,5 | 0,4502 | 0,3183 | 0,1501 | 0 | 0,0900 |
+| $\theta_k$ | $+\pi/4$ | — | $+3\pi/4$ | $+\pi/2$ | $+\pi/4$ | 0 | $-\pi/4$ | $-\pi/2$ | $-3\pi/4$ | — | $-\pi/4$ |
+
+**De dónde sale cada fase.** Mientras $S_k$ es positivo, la fase es la del exponente y
+nada más: $\theta_k = -k\pi/4$. Por eso $k=1,2,3$ dan $-\pi/4$, $-\pi/2$ y $-3\pi/4$: una
+recta que baja.
+
+**En $k=5$ se rompe la recta**, y es lo que más se cobra en este ejercicio. Ahí
+$\sin(5\pi/4)$ es **negativo**, así que $S_5 < 0$. Un número real negativo aporta $\pi$ de
+fase:
+
+$$a_5 = S_5\,e^{-j5\pi/4} = \lvert S_5\rvert\,e^{j\pi}e^{-j5\pi/4} = \lvert S_5\rvert\,e^{-j\pi/4}$$
+
+O sea $\theta_5 = -\pi/4$, no $-5\pi/4$. La recta de fase se quiebra cada vez que el
+espectro cruza un cero.
+
+**En $k=\pm4$ la fase no existe**, porque $a_k = 0$. En el gráfico se dibuja como cero,
+pero en la hoja conviene escribir una raya y aclararlo: una fase de un número nulo no
+significa nada.
+
+**Para los $k$ negativos** no hace falta recalcular nada. Como $x(t)$ es **real**, vale
+$a_{-k} = \overline{a_k}$, y de ahí:
+
+$$\lvert a_{-k}\rvert = \lvert a_k\rvert \quad\text{(magnitud par)} \qquad \theta_{-k} = -\theta_k \quad\text{(fase impar)}$$
+
+```grafico
+tipo: barras
+titulo: Espectro de magnitud
+
+k, magnitud
+-5, 0.0900
+-4, 0
+-3, 0.1501
+-2, 0.3183
+-1, 0.4502
+0, 0.5
+1, 0.4502
+2, 0.3183
+3, 0.1501
+4, 0
+5, 0.0900
+```
+
+```grafico
+tipo: barras
+titulo: Espectro de fase
+unidad: rad
+
+k, fase
+-5, 0.7854
+-4, 0
+-3, 2.3562
+-2, 1.5708
+-1, 0.7854
+0, 0
+1, -0.7854
+2, -1.5708
+3, -2.3562
+4, 0
+5, -0.7854
+```
+
+**Cómo se lee este par de gráficos.** La magnitud es **simétrica respecto del eje
+vertical** y la fase es **antisimétrica**: eso no es casualidad del ejercicio, es
+obligatorio para toda señal real, y sirve de control. Si te da una magnitud que no es par,
+revisá las cuentas antes de seguir.
+
+La magnitud decae como $1/\lvert k\rvert$, porque la señal **tiene saltos**: es la misma
+velocidad que la cuadrada del simulacro 4 y el diente de sierra del parcial, y mucho más
+lenta que la triangular del simulacro 6, que decaía como $1/k^2$.
+
+### d) Representación por cosenos hasta el quinto armónico
+
+$$x(t) = a_0 + 2\sum_{k=1}^{\infty}\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$$
+
+Con $\omega_0 = \pi/2$ y los cinco primeros armónicos:
+
+$$x(t) \approx \frac{1}{2} + \frac{2\sqrt2}{\pi}\cos\!\left(\frac{\pi t}{2} - \frac{\pi}{4}\right) + \frac{2}{\pi}\cos\!\left(\pi t - \frac{\pi}{2}\right) + \frac{2\sqrt2}{3\pi}\cos\!\left(\frac{3\pi t}{2} - \frac{3\pi}{4}\right) + \frac{2\sqrt2}{5\pi}\cos\!\left(\frac{5\pi t}{2} - \frac{\pi}{4}\right)$$
+
+En números:
+
+$$x(t) \approx 0{,}5 + 0{,}9003\cos\!\left(\frac{\pi t}{2} - \frac{\pi}{4}\right) + 0{,}6366\cos\!\left(\pi t - \frac{\pi}{2}\right) + 0{,}3003\cos\!\left(\frac{3\pi t}{2} - \frac{3\pi}{4}\right) + 0{,}1801\cos\!\left(\frac{5\pi t}{2} - \frac{\pi}{4}\right)$$
+
+**El cuarto armónico no aparece** porque $a_4 = 0$. No es un olvido: hay que decirlo.
+
+**Verificación en el salto.** En $t=0$ la señal salta de $0$ a $2$, así que la serie tiene
+que converger al punto medio, $1$:
+
+$$0{,}5 + 0{,}9003(0{,}7071) + 0{,}6366(0) + 0{,}3003(-0{,}7071) + 0{,}1801(0{,}7071)$$
+
+$$= 0{,}5 + 0{,}6366 + 0 - 0{,}2124 + 0{,}1273 = 1{,}052$$
+
+Con solo cinco armónicos, cerca de $1$ ✓ La diferencia es el **fenómeno de Gibbs**: cerca
+de una discontinuidad la suma parcial se pasa, y el sobrepico no se achica por más
+armónicos que agregues.
+
+**Verificación en el medio del tramo nulo.** En $t=2$ la señal vale $0$:
+
+$$0{,}5 + 0{,}9003(-0{,}7071) + 0 + 0{,}3003(0{,}7071) + 0{,}1801(-0{,}7071)$$
+
+$$= 0{,}5 - 0{,}6366 + 0 + 0{,}2124 - 0{,}1273 = -0{,}052$$
+
+Cerca de $0$, y con el mismo error que el chequeo anterior pero cambiado de signo ✓
+
+---
+
+## 4) Teoría
+
+### a) Euler: por qué el paso decide la estabilidad
+
+**Respuesta modelo.**
+
+El método de Euler avanza sobre la recta tangente: toma la pendiente en el punto donde
+está parado y la extrapola un paso.
+
+Para ver qué pasa con la estabilidad se usa la ecuación de prueba $y' = -a\,y$ con $a>0$,
+cuya solución exacta es una exponencial decreciente que **tiende a cero**. Aplicando Euler
+y sacando factor común:
+
+$$y_{i+1} = y_i + (-a\,y_i)h = (1 - ah)\,y_i$$
+
+**Eso que quedó es una ecuación en diferencias de primer orden**: el valor nuevo es una
+constante por el valor viejo. Su valor característico es $z = 1 - ah$, y el criterio de
+estabilidad en tiempo discreto exige que su módulo sea menor que uno:
+
+$$\lvert 1 - ah\rvert < 1 \qquad\Longleftrightarrow\qquad 0 < h < \frac{2}{a}$$
+
+**El despeje**, que conviene saber hacer y no solo citar: que el módulo sea menor que uno
+quiere decir que $1-ah$ está entre $-1$ y $1$. De $1-ah > -1$ sale $h < 2/a$; de
+$1-ah < 1$ sale $h > 0$.
+
+**La conclusión.** Si el paso supera $2/a$, la solución numérica **crece sin límite**
+aunque la verdadera tienda tranquilamente a cero. Y hay un caso intermedio: si el paso
+está entre $1/a$ y $2/a$, el valor característico es negativo y la solución numérica
+**oscila cambiando de signo** en cada paso, cosa que la verdadera no hace.
+
+Dicho de una vez: **un método numérico convierte una ecuación diferencial en una ecuación
+en diferencias, y la estabilidad del método es la estabilidad de esa ecuación en
+diferencias.**
+
+### b) División entre cero y pivoteo parcial
+
+**Respuesta modelo.**
+
+La eliminación hacia adelante calcula, en cada paso, el factor
+
+$$f = \frac{a_{ik}}{a_{kk}}$$
+
+donde $a_{kk}$ es el **pivote**. Si el pivote vale cero, el método **se cae**: hay que
+dividir por cero. Pasa, por ejemplo, si el primer coeficiente de la primera ecuación es
+cero, o si un coeficiente se vuelve cero durante la eliminación.
+
+**Lo importante es que el sistema puede estar perfecto.** Puede tener solución única. El
+problema no es el sistema: es **el orden en que están escritas las ecuaciones**. Por eso
+el remedio es intercambiar filas.
+
+**El pivoteo parcial** hace exactamente eso: antes de eliminar con la fila $k$, busca en
+la **columna** $k$, **de la diagonal hacia abajo**, el elemento de **mayor valor
+absoluto**, e intercambia ese renglón con el renglón $k$.
+
+Tres detalles que se cobran si se dicen mal: se busca en la columna y no en el renglón; se
+busca de la diagonal hacia abajo y no en toda la columna; y es por valor absoluto, no por
+signo.
+
+**Sirve para tres cosas, no una:**
+
+1. **Evita la división entre cero.** Si abajo del pivote hay algún elemento no nulo, queda
+   un pivote no nulo. Si toda la columna da cero, el sistema es **singular** y no hay nada
+   que hacer.
+2. **Reduce el error de redondeo**, y esta es la razón que hay que poder explicar: el
+   pivote está en el **denominador** del factor. Un pivote chico da un factor enorme, y ese
+   factor multiplica toda la fila pivote, errores de redondeo incluidos. Eligiendo el mayor
+   de la columna, todos los factores quedan con módulo menor o igual a uno, y multiplicar
+   un error por algo menor que uno lo **achica**.
+3. **Ayuda en parte con el mal condicionamiento**, aunque no lo cura.
+
+**No olvidar:** cada intercambio de renglones **cambia el signo del determinante**.
+
+### c) Ecuaciones rígidas y métodos implícitos
+
+**Respuesta modelo.**
+
+Una ecuación es **rígida** cuando su solución tiene componentes que cambian **muy rápido**
+junto con otros que cambian **muy lento**: por ejemplo, dos exponenciales, una que se
+apaga en milésimas y otra que tarda varias unidades de tiempo.
+
+**El problema.** La componente rapidísima desaparece casi al instante, así que después de
+un ratito no influye en el resultado. Pero **por estabilidad** obliga a usar un paso
+chiquísimo **durante todo el intervalo**, incluso cuando esa componente ya no existe. Es
+como manejar a treinta por hora en toda la autopista porque los primeros diez metros
+tenían un lomo de burro.
+
+Y el paso adaptativo **no salva**, porque el límite no es de exactitud sino de
+estabilidad: por suave que esté la solución, si agrandás el paso el método explota.
+
+**La solución son los métodos implícitos.** Euler hacia atrás evalúa la pendiente en el
+punto **nuevo** en vez del viejo:
+
+$$y_{i+1} = y_i + f(x_{i+1},\,y_{i+1})\,h$$
+
+Comparada con Euler común, la única diferencia son los subíndices de adentro de la $f$.
+Para la ecuación de prueba, el valor característico pasa a ser $1/(1+ah)$, que tiene
+módulo menor que uno **para cualquier paso positivo**: el método es
+**incondicionalmente estable**.
+
+**El precio**, porque siempre hay uno: la incógnita queda de los dos lados del igual, así
+que en cada paso hay que resolver una ecuación — un sistema si hay varias variables, y con
+Newton-Raphson si además es no lineal. Y Euler hacia atrás es de primer orden. El más
+usado en la práctica para sistemas rígidos es el **método de Gear**, implícito y basado en
+diferencias hacia atrás.
+
+| En un método… | la pendiente se evalúa en… | y el paso… |
 |---|---|---|
-| 1 | $(0.5)^{-1}$, constantes, $h$ en reposo | `../resumenes-hablados/03-respuestas-tiempo-discreto.md`, secciones 2 y 3 |
-| 2 | corrimientos, límites de la suma | `../resumenes-hablados/02-convolucion-discreta.md`, secciones 2 y 4 |
-| 3 | $a_0$, primitiva, signo de $c_k$, el 2 de la (7.11) | `../resumenes-hablados/05-serie-de-fourier.md`, las tres formas y los puentes |
-| 4 | $H(j\omega)$, fase | `../resumenes-hablados/04-funcion-propia.md`, secciones 3 y 4 |
-| 5 | definiciones | `../resumenes-hablados/RESUMEN-parcial-2.md`, sección 4 |
+| **explícito** | el punto conocido | se calcula directo, pero la estabilidad depende de $h$ |
+| **implícito** | el punto nuevo | exige resolver una ecuación, pero es estable con cualquier $h$ |
+
+Explícitos: Euler, Heun, Runge-Kutta. Implícitos: Euler hacia atrás, Gear.
+
+---
+
+## Resumen de resultados
+
+| Ejercicio | Resultado |
+|---|---|
+| 1a | $h[n] = \delta[n] - 2\delta[n-2] + \delta[n-5]$, ganancia de continua nula |
+| 1b | $h[n] = u[n]$, acumulador, polo en $z=1$, no estable |
+| 1c | $h[n] = \left[(0{,}2)^{n+1} - (-0{,}8)^{n+1}\right]u[n]$, estable |
+| 2 | $y(t) = \frac{4\sqrt2}{3}e^{\,j(-3t+\pi/4)}$, atenúa 0,943 y adelanta $\pi/4$ |
+| 3b | $a_k = \frac{2\sin(k\pi/4)}{k\pi}e^{-jk\pi/4}$, con $a_0 = 1/2$ |
+| 3c | magnitud par, fase impar, ceros en $k$ múltiplo de 4, quiebre de fase en $k=\pm5$ |
+| 3d | $0{,}5 + 0{,}9003\cos(\frac{\pi t}{2}-\frac{\pi}{4}) + 0{,}6366\cos(\pi t - \frac{\pi}{2}) + 0{,}3003\cos(\frac{3\pi t}{2}-\frac{3\pi}{4}) + 0{,}1801\cos(\frac{5\pi t}{2}-\frac{\pi}{4})$ |
+| 4a | $\lvert 1-ah\rvert<1$, o sea $0 < h < 2/a$ |
+| 4b | pivote nulo ⟹ se cae; pivoteo parcial busca el mayor de la columna hacia abajo |
+| 4c | rígida = rápida y lenta juntas; implícitos son incondicionalmente estables |
