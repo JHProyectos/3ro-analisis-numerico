@@ -17,7 +17,8 @@ coeficientes ya calculados para sacar los de **otras** señales sin integrar nad
 llaman **fórmula**: fórmula 6.1, fórmula 6.2, y así, donde el seis es el número de este
 apunte. Las del libro se citan siempre con la palabra **ecuación** adelante, y los ejemplos
 con la palabra **ejemplo**. Entonces podés pedirme "explicame la fórmula 6.4" sin
-ambigüedad.
+ambigüedad. Son nueve, de la 6.1 a la 6.9, y una sola está fuera de orden: la 6.9, la de
+inversión en el tiempo, aparece en el medio porque la agregamos después.
 
 ## 1. La idea: dejá de integrar
 
@@ -58,9 +59,67 @@ Ojo con $T_1$, que es el que más se confunde: **no es el ancho del pulso, es la
 pulso del Ejemplo 7.6 mide dos de ancho, y $T_1$ vale uno. Si metés el ancho entero, todo
 el ejercicio sale mal desde el primer renglón.
 
-Con esos números, la fórmula 6.1 se copia y queda el valor medio en un medio y el
-coeficiente general en seno de $k\pi$ sobre dos, dividido $k\pi$. Esa es la versión que vas
-a usar todo el apunte.
+### La fórmula 6.1 copiada con los números adentro
+
+Esto es lo que hay que hacer en la hoja, así que hagámoslo entero y no de palabra. Del
+Ejemplo 7.6 tenemos período cuatro, semiancho uno y frecuencia fundamental pi sobre dos.
+
+El valor medio sale de una sola cuenta:
+
+$$a_0 = \frac{2T_1}{T} = \frac{2\cdot 1}{4} = \frac{1}{2}$$
+
+El coeficiente general tiene **dos lugares** donde meter números: el denominador de afuera
+y el argumento del seno. Conviene resolverlos por separado, que es la mitad del truco para
+no equivocarse.
+
+Primero el denominador de afuera:
+
+$$k\omega_0 T = k\cdot\frac{\pi}{2}\cdot 4 = 2k\pi$$
+
+Y ahora el argumento del seno, que lleva $T_1$ y **no** lleva $T$:
+
+$$k\omega_0 T_1 = k\cdot\frac{\pi}{2}\cdot 1 = \frac{k\pi}{2}$$
+
+Ese par de cuentas es donde se pierde el ejercicio: **las dos empiezan igual, con $k$ por
+omega cero, pero una termina multiplicada por el período y la otra por el semiancho.** Si
+las mezclás, el seno te queda con el argumento equivocado y todo lo demás sale mal aunque
+el álgebra esté bien.
+
+Ahora sí, los dos resultados adentro de la fórmula 6.1:
+
+$$a_k = \frac{2}{2k\pi}\,\sin\frac{k\pi}{2}$$
+
+El dos de arriba y el dos de abajo se van, y queda la versión que vas a usar todo el
+apunte:
+
+$$a_k = \frac{\sin(k\pi/2)}{k\pi}$$
+
+De oído: **seno de ka pi sobre dos, dividido ka pi.** Reconocela, porque reaparece en cada
+sección de acá en adelante.
+
+### Qué valores da, armónica por armónica
+
+Conviene tenerlos a mano, porque todos los ejemplos del apunte los usan.
+
+| Para $k$ igual a… | el seno vale… | y el coeficiente queda… |
+|---|---|---|
+| uno | uno | uno sobre pi, alrededor de 0.318 |
+| dos | cero | **cero** |
+| tres | menos uno | menos uno sobre tres pi, alrededor de menos 0.106 |
+| cuatro | cero | **cero** |
+| cinco | uno | uno sobre cinco pi, alrededor de 0.064 |
+
+Dos cosas para llevarse de esa tabla, y las dos se preguntan.
+
+**Todas las armónicas pares se apagan.** No es casualidad ni es una cuenta que te salió
+bien: el seno de $k$ pi sobre dos vale cero cada vez que $k$ es par, porque ahí el
+argumento es un múltiplo entero de pi. Así que de esta señal sobreviven únicamente las
+impares.
+
+**Los signos se van alternando.** Uno, menos uno, uno, menos uno. Eso también sale del
+seno, que va pasando por el máximo y por el mínimo. Ese signo alternado no es un detalle:
+es lo que después, en los espectros, se convierte en una fase que vale pi en unas armónicas
+y cero en otras.
 
 ## 2. Las propiedades que de verdad se usan
 
@@ -121,15 +180,82 @@ Y tiene todo el sentido físico del mundo. Si escuchás un acorde ahora o lo esc
 segundo después, es el mismo acorde: las mismas notas con los mismos volúmenes. Lo único
 que cambió es cuándo arrancó cada onda. Eso es la fase.
 
-Por qué sale así: en la ecuación de síntesis, cambiar $t$ por $t$ menos $t_0$ convierte la
-exponencial en ella misma por un factor constante. Y ese factor se pega al coeficiente.
+### De dónde sale la fórmula 6.3, paso a paso
+
+Esta demostración vale la pena escucharla entera, por dos razones. Primero, porque es
+corta. Y segundo, porque **la misma maniobra sirve para demostrar casi todas las demás
+propiedades**, así que si la entendés una vez las entendés todas.
+
+**Paso uno: arrancar de la ecuación de síntesis.** Es la que arma la señal a partir de sus
+coeficientes:
+
+$$x(t) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$$
+
+**Paso dos: reemplazar $t$ por $t$ menos $t_0$, en todos lados.** Del lado izquierdo queda
+la señal corrida, que es la que nos interesa. Del lado derecho, el único lugar donde
+aparece la $t$ es adentro de la exponencial:
+
+$$x(t-t_0) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 (t-t_0)}$$
+
+**Paso tres: abrir el paréntesis del exponente.** Multiplicando $jk\omega_0$ por cada
+término queda una resta de dos exponentes:
+
+$$jk\omega_0(t-t_0) = jk\omega_0 t - jk\omega_0 t_0$$
+
+**Paso cuatro: partir la exponencial en dos.** Acá está el único truco, y es la regla de
+siempre: una exponencial de una suma es el producto de dos exponenciales. Como el exponente
+es una resta, queda una exponencial multiplicada por otra con signo menos:
+
+$$e^{jk\omega_0 t - jk\omega_0 t_0} = e^{jk\omega_0 t}\cdot e^{-jk\omega_0 t_0}$$
+
+**Paso cinco: mirar cuál de los dos factores depende de $t$.** El primero sí. El segundo
+**no**: adentro tiene $k$, $\omega_0$ y $t_0$, y los tres son números fijos una vez que te
+dieron el enunciado. O sea que, para la sumatoria, ese segundo factor es una constante que
+acompaña al coeficiente. Reagrupando con paréntesis para que se vea:
+
+$$x(t-t_0) = \sum_{k=-\infty}^{\infty} \left(a_k\,e^{-jk\omega_0 t_0}\right) e^{jk\omega_0 t}$$
+
+**Paso seis: comparar con el paso uno.** Y acá se cierra. La ecuación de síntesis dice que
+**lo que multiplica a $e^{jk\omega_0 t}$ es, por definición, el coeficiente**. En el paso
+uno eso era $a_k$. Acá es todo lo que quedó adentro del paréntesis. Entonces el coeficiente
+nuevo es $a_k$ por la exponencial, que es exactamente la fórmula 6.3.
+
+**Y fijate dónde quedó el $t_0$**, que es lo que explica todo lo demás: se fue adentro de
+una exponencial que **no tiene parte real en el exponente**, solo imaginaria. Una
+exponencial así vive sobre el círculo de radio uno. Por eso no puede agrandar ni achicar
+nada, y lo único que le puede hacer al coeficiente es girarlo. Girar un complejo es cambiar
+su fase. Ahí tenés, demostrado y no memorizado, por qué el módulo no se mueve.
+
+**Inversión en el tiempo.** Es la **fórmula 6.9** —le tocó ese número porque la agregamos
+después, así que es la única cuyo número no sigue el orden en que aparece.
+
+$$x(-t) \ \leftrightarrow \ a_{-k}$$
+
+Dar vuelta la señal en el tiempo da vuelta el espectro en el índice, y nada más. Sale con
+la misma maniobra de recién: en la síntesis reemplazás $t$ por menos $t$, y después
+renombrás el contador llamando $k$ a lo que era menos $k$. Como el contador recorre de
+menos infinito a infinito, renombrarlo así no cambia la suma: recorre los mismos términos
+en otro orden.
 
 **Diferenciación.** Derivar multiplica por $jk\omega_0$. Es la **fórmula 6.4**:
 
 $$\frac{dx}{dt} \ \leftrightarrow \ jk\omega_0\,a_k$$
 
-O sea que **las armónicas altas crecen**, porque el factor crece con $k$. Por eso derivar
-una señal le saca ruido a la vista: amplifica lo que oscila rápido.
+También sale de la síntesis, en dos renglones. Derivás los dos lados; del lado derecho, lo
+único que depende de $t$ es la exponencial, así que la derivada entra adentro de la
+sumatoria y le pega a ella sola:
+
+$$\frac{d}{dt}\,e^{jk\omega_0 t} = jk\omega_0\,e^{jk\omega_0 t}$$
+
+O sea que la exponencial **se reproduce a sí misma multiplicada por una constante**, que es
+justamente lo que la hace función propia; eso es el punto 4 entero. Y esa constante que
+quedó colgando se junta con el coeficiente, igual que en el desplazamiento.
+
+De ahí salen las dos consecuencias que hay que saber decir. Una: **las armónicas altas
+crecen**, porque el factor crece con $k$. Por eso derivar una señal le saca ruido a la
+vista, amplifica lo que oscila rápido. Y dos: **el valor medio desaparece**, porque con $k$
+igual a cero el factor es cero. Tiene todo el sentido, la derivada de una constante es
+cero.
 
 Y es exactamente lo mismo que viste en el punto 4, donde cada derivada se reemplazaba por
 una potencia de $s$. Es la misma regla con otro traje: allá la variable era $s$ y acá es
@@ -140,12 +266,26 @@ armónica $k$.
 
 $$\int x(t)\,dt \ \leftrightarrow \ \frac{a_k}{jk\omega_0}$$
 
+El motivo es el mismo dado vuelta: la primitiva de la exponencial es ella misma dividida
+por lo que multiplica a la $t$ en el exponente.
+
+$$\int e^{jk\omega_0 t}\,dt = \frac{e^{jk\omega_0 t}}{jk\omega_0}$$
+
 Así que **las armónicas altas se achican**. Integrar suaviza.
 
-Pero ojo con la condición: **hace falta que el valor medio sea cero.** Y el motivo es
-simple: si la señal tiene una componente constante, al integrarla te da una **rampa**, que
-crece sin parar y no es periódica. Entonces no tiene serie de Fourier. Por eso antes de
-integrar hay que sacarle la continua.
+Pero ojo con la condición: **hace falta que el valor medio sea cero.** Hay dos maneras de
+ver por qué, y conviene tener las dos.
+
+La razón **formal** la tenés a la vista en la fórmula 6.5: poné $k$ igual a cero y mirá el
+denominador. Queda un cero abajo. La fórmula no es que dé un resultado feo, es que
+literalmente **no existe** para la armónica cero. Por eso esa armónica tiene que valer cero
+antes de empezar.
+
+La razón **física** es la misma contada de otro modo: si la señal tiene una componente
+constante, al integrarla te da una **rampa**, que crece sin parar y no vuelve nunca. Y algo
+que no vuelve no es periódico, así que no tiene serie de Fourier. Por eso antes de integrar
+hay que sacarle la continua, que es exactamente el paso uno del Ejemplo 7.9 que viene más
+adelante.
 
 **Parseval.** Dice que la potencia media de la señal es igual a la suma de las potencias de
 sus armónicas. Es la **fórmula 6.6**, y es la única de todas que **sí es un igual** y no
@@ -155,11 +295,30 @@ $$\frac{1}{T}\int_T x^2(t)\,dt = \sum_{k=-\infty}^{\infty} A_k^2$$
 
 donde $A_k$ es la magnitud del coeficiente $k$, y la señal se toma real.
 
+**Una advertencia para el que escucha**, la misma del apunte 5: la $a$ minúscula con
+subíndice y la $A$ mayúscula con subíndice **se pronuncian exactamente igual**, las dos
+"a sub ka". De oído no las vas a poder separar. Distinguilas por lo que se está haciendo:
+la minúscula es el coeficiente completo, que puede ser **complejo**; la mayúscula es
+**su magnitud**, que siempre es un número real y nunca negativo. En esta fórmula, todo lo
+que está adentro de la sumatoria son magnitudes, porque están elevadas al cuadrado y tienen
+que dar potencia.
+
+Cada lado del igual, en palabras, para que quede claro qué se compara con qué. **A la
+izquierda** está la potencia media de la señal: elevás la señal al cuadrado, la integrás a
+lo largo de un período y dividís por el período, que es el promedio de toda la vida. **A la
+derecha** está la suma de las potencias de cada armónica por separado. Lo que afirma
+Parseval es que esas dos cuentas, que parecen no tener nada que ver, dan el mismo número.
+
 La analogía: es un presupuesto. La potencia total es la plata que tenés, y cada armónica se
 lleva su parte. Nada se pierde y nada aparece de la nada.
 
-Sale de la ortogonalidad, la misma Ecuación 7.8 del punto anterior: al elevar al cuadrado,
-todos los productos cruzados se anulan en la integral y sobreviven solo los cuadrados.
+Sale de la ortogonalidad, la misma Ecuación 7.8 del punto anterior. Vale la pena escuchar
+el mecanismo, porque es el mismo de todo el capítulo. Al elevar la serie al cuadrado te
+aparecen dos tipos de términos: los **cuadrados**, donde una armónica se multiplica por
+ella misma, y los **cruzados**, donde una armónica se multiplica por otra distinta. La
+ortogonalidad dice que los cruzados, al integrarlos sobre un período, dan **cero**. Así que
+se borran todos y sobreviven únicamente los cuadrados. De ahí la suma de cuadrados del lado
+derecho.
 
 ### Las que casi no se usan
 
@@ -202,12 +361,19 @@ la operación. Es la **fórmula 6.7**, la magnitud:
 
 $$\lvert a_k \rvert = \sqrt{(\operatorname{Re} a_k)^2 + (\operatorname{Im} a_k)^2}$$
 
-Y la fase, que se suele llamar $\theta_k$:
+Y la fase, que se suele llamar $\theta_k$. Es la **fórmula 6.8**:
 
 $$\theta_k = \angle a_k = \arctan\frac{\operatorname{Im} a_k}{\operatorname{Re} a_k}$$
 
 Son las mismas dos cuentas del apunte 4, cuando sacabas magnitud y ángulo del valor propio.
 **No hay nada nuevo**: es pasar un complejo de binómica a polar, otra vez.
+
+Vale la pena decir en voz alta qué hace cada una, porque son dos preguntas distintas sobre
+el mismo número. La magnitud pregunta **cuán grande es**: es la distancia desde el origen
+hasta el punto, y por eso sale un teorema de Pitágoras, con los catetos siendo la parte
+real y la imaginaria. La fase pregunta **hacia dónde apunta**: es el ángulo de ese mismo
+punto medido desde el eje real, y por eso sale un arco tangente, que es cateto opuesto
+sobre cateto adyacente.
 
 **Y en la práctica casi nunca hace falta calcularlas**, porque los coeficientes suelen
 caer en uno de tres casos. Esta tabla es la que conviene tener en la cabeza:
@@ -237,6 +403,93 @@ en los espectros.
 
 Ese último punto es gratis y te salva el ejercicio: **es un control que se hace mirando el
 dibujo**, sin recalcular nada.
+
+### Los dos espectros de la cuadrada, hechos de verdad
+
+Hagámoslo completo con la señal que ya tenemos, porque leerlo hecho vale más que la receta.
+Los coeficientes son los de la tabla del principio: un medio en la armónica cero, uno sobre
+pi en la uno, cero en la dos, menos uno sobre tres pi en la tres, cero en la cuatro, uno
+sobre cinco pi en la cinco.
+
+Ahora los paso por la tabla de los tres casos, uno por uno, diciendo en voz alta por qué.
+
+| La armónica… | tiene coeficiente… | entonces la magnitud… | y la fase… |
+|---|---|---|---|
+| cero | 0.5, real positivo | 0.5 | cero |
+| uno | 0.318, real positivo | 0.318 | cero |
+| dos | cero | 0 | no está definida, se deja en cero |
+| tres | menos 0.106, real **negativo** | 0.106 | **pi** |
+| cuatro | cero | 0 | no está definida, se deja en cero |
+| cinco | 0.064, real positivo | 0.064 | cero |
+
+Mirá la fila de la armónica tres, que es toda la lección. El coeficiente era **negativo** y
+la magnitud salió **positiva**. El signo menos no se perdió: se fue al otro gráfico,
+convertido en una fase de pi. Y eso tiene una explicación de una línea: multiplicar por
+menos uno es lo mismo que girar media vuelta, y media vuelta son pi radianes.
+
+Así queda el espectro de magnitud, de la armónica menos cinco a la cinco:
+
+```grafico
+tipo: barras
+titulo: Espectro de magnitud de la cuadrada
+
+Armonica, Magnitud
+-5, 0.064
+-4, 0
+-3, 0.106
+-2, 0
+-1, 0.318
+0, 0.5
+1, 0.318
+2, 0
+3, 0.106
+4, 0
+5, 0.064
+```
+
+Y el de fase, con los mismos índices:
+
+```grafico
+tipo: barras
+titulo: Espectro de fase de la cuadrada, en radianes
+
+Armonica, Fase
+-5, 0
+-4, 0
+-3, 3.1416
+-2, 0
+-1, 0
+0, 0
+1, 0
+2, 0
+3, 3.1416
+4, 0
+5, 0
+```
+
+Escuchá los dos gráficos y fijate en tres cosas.
+
+**Primero: ningún palito del gráfico de arriba va para abajo.** Ninguno. Si al dibujar el
+tuyo te sale uno negativo, está mal, y lo podés ver sin revisar una sola cuenta.
+
+**Segundo: el gráfico de magnitud es simétrico.** El palito de la armónica tres y el de la
+menos tres son idénticos. Eso es lo que tiene que pasar siempre que la señal sea real, y es
+el chequeo del paso seis.
+
+**Tercero, y acá hay una sutileza que conviene tener clara.** La regla general dice que la
+fase de una señal real es **antisimétrica**, o sea que el palito de la izquierda tendría
+que ser el opuesto del de la derecha. Pero acá los dos valen pi, no uno pi y el otro menos
+pi. ¿Está mal? No. Pasa que **pi y menos pi son el mismo ángulo**: girar media vuelta para
+un lado te deja en el mismo lugar que girar media vuelta para el otro. Así que la
+antisimetría se cumple igual, solo que en este caso no se nota. Si en el parcial lo dibujás
+con menos pi del lado izquierdo, también está bien.
+
+Y el motivo de fondo de que acá solo aparezcan ceros y pis es que esta señal es **par**, y
+una señal real y par tiene coeficientes reales. Un coeficiente real solo puede apuntar en
+dos direcciones: hacia adelante, fase cero, o hacia atrás, fase pi. No hay más opciones.
+Cuando la señal se corre y deja de ser par, los coeficientes se vuelven complejos y ahí sí
+la fase toma todos los valores intermedios, que es justo lo que pasa en el ejemplo que
+viene.
 
 Dos cosas que hay que tener claras.
 
@@ -275,15 +528,27 @@ derecha. Y te pido los coeficientes **sin integrar**.
 coeficiente general es el seno de $k\pi$ sobre dos, dividido $k\pi$, y la frecuencia
 fundamental es pi sobre dos.
 
-**Paso dos: aplico la fórmula 6.3**, con un desplazamiento de una unidad. Copio la fórmula
-y le meto los números: el $a_k$ es el que traje del paso uno, el $t_0$ vale uno porque es
-una unidad, y el $\omega_0$ vale pi sobre dos. El exponente queda entonces menos $jk$ por
-pi sobre dos por uno, o sea menos $jk\pi$ sobre dos:
+**Paso dos: aplico la fórmula 6.3**, con un desplazamiento de una unidad.
+
+Igual que antes, conviene resolver el exponente aparte y recién después armar el resultado,
+porque es donde está todo el riesgo. La fórmula pide menos $j$ por $k$ por $\omega_0$ por
+$t_0$. Acá $\omega_0$ vale pi sobre dos y $t_0$ vale uno:
+
+$$-jk\omega_0 t_0 = -j\,k\cdot\frac{\pi}{2}\cdot 1 = -\frac{jk\pi}{2}$$
+
+**El signo, que es lo único que se pregunta.** El enunciado dice "corrida una unidad hacia
+la derecha", y eso se escribe $x(t-1)$, con **menos** adentro. Entonces el exponente
+también lleva menos. No lo memorices: copialo de cómo está escrito el argumento.
+
+Ahora sí, el coeficiente del paso uno multiplicado por esa exponencial:
 
 $$b_k = \frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$$
 
 Y el valor medio no se toca: sigue siendo un medio, porque correr una señal no le cambia el
-promedio.
+promedio. Pensalo con la fórmula en la mano: con $k$ igual a cero, el exponente completo
+vale cero, y una exponencial de cero vale uno. Multiplicar por uno no hace nada. **La
+armónica cero es la única que el desplazamiento no puede tocar**, y eso vale siempre, no
+solo en este ejemplo.
 
 **Si te piden los espectros de esto**, que es el molde del parcial: la magnitud es el
 primer factor solo, porque la exponencial tiene módulo uno y no aporta nada. Y la fase es
@@ -318,18 +583,45 @@ la cuadrada del 7.6 tiene valor medio un medio. Así que le resto un medio. Por 
 exactamente iguales**: restarle una constante a la señal es sumarle una señal que solo
 tiene coeficiente cero, así que no puede tocar a ningún otro.
 
-**Paso dos: aplicar la fórmula 6.5**, o sea dividir por $jk\omega_0$:
+**Paso dos: aplicar la fórmula 6.5**, o sea dividir por $jk\omega_0$. Llamo $\tilde{a}_k$ a
+los coeficientes de la cuadrada sin continua, que son los mismos de siempre salvo el cero.
 
-$$b_k = \frac{\tilde{a}_k}{jk\omega_0} = -j\,\frac{2\sin(k\pi/2)}{(k\pi)^2}$$
+$$b_k = \frac{\tilde{a}_k}{jk\omega_0}$$
 
-**De dónde sale cada cosa en ese segundo renglón**, que es donde se pierde la gente. Arriba
-había seno de $k\pi$ sobre dos dividido $k\pi$, y abajo apareció $j$ por $k$ por pi sobre
-dos. Al dividir, los dos $k\pi$ se juntan y dan $k\pi$ al cuadrado; el dos del denominador
-de la frecuencia sube al numerador; y queda una $j$ dividiendo, que se saca de ahí porque
-**uno sobre $j$ es menos $j$.** De ese paso sale el menos $j$ de adelante, no de ningún
-signo del enunciado.
+Acá es donde se pierde la gente, así que lo hago renglón por renglón y no de una.
 
-Y listo. Esa es toda la cuenta.
+**Renglón uno: escribir arriba y abajo con los números adentro.** Arriba va el coeficiente
+de la cuadrada y abajo $j$ por $k$ por pi sobre dos:
+
+$$b_k = \left[\frac{\sin(k\pi/2)}{k\pi}\right] \div \left[\frac{jk\pi}{2}\right]$$
+
+**Renglón dos: dividir por una fracción es multiplicar por la fracción dada vuelta.** El
+$jk\pi$ sobre dos pasa a ser dos sobre $jk\pi$:
+
+$$b_k = \frac{\sin(k\pi/2)}{k\pi}\cdot\frac{2}{jk\pi}$$
+
+**Renglón tres: multiplicar las dos fracciones.** Arriba queda dos por el seno. Abajo
+quedan $j$ y dos veces $k\pi$, que juntos son $k\pi$ al cuadrado:
+
+$$b_k = \frac{2\sin(k\pi/2)}{j\,(k\pi)^2}$$
+
+**Renglón cuatro: sacar la $j$ del denominador**, porque un complejo no se deja abajo. Y
+acá está la identidad que hay que tener:
+
+$$\frac{1}{j} = -j$$
+
+**Por qué.** Multiplicás arriba y abajo por $j$, que no cambia nada porque es multiplicar
+por uno disfrazado. Arriba te queda $j$. Abajo te queda $j$ por $j$, que es $j$ al
+cuadrado, que es **menos uno**. Entonces tenés $j$ dividido menos uno, que es menos $j$.
+Esa es toda la cuenta y conviene saberla de memoria, porque aparece cada vez que se integra.
+
+**Renglón cinco**, aplicando eso:
+
+$$b_k = -j\,\frac{2\sin(k\pi/2)}{(k\pi)^2}$$
+
+Y listo. **Ese menos $j$ de adelante no salió de ningún signo del enunciado**: salió de
+haber dado vuelta la $j$ que estaba dividiendo. Es un error clásico buscarle un origen en
+la señal.
 
 **Paso tres: mirar el resultado.** Salieron **imaginarios puros**. ¿Era esperable? Sí: la
 integral de una señal par es impar, y la tabla de simetrías dice que una señal real e impar
@@ -357,6 +649,81 @@ tiene que pasar en una señal real e impar.
 **Paso cuatro, lo más importante del ejemplo.** Pasando a la forma trigonométrica queda:
 
 $$x_1(t) = \frac{4}{\pi^2}\left[\sin\frac{\pi t}{2} - \frac{1}{3^2}\sin\frac{3\pi t}{2} + \frac{1}{5^2}\sin\frac{5\pi t}{2} - \cdots\right]$$
+
+### De dónde sale ese cuatro sobre pi cuadrado
+
+Esto el libro lo escribe sin mostrar el paso, y es razonable preguntarse de dónde salió un
+cuatro si en el paso dos había un dos. Lo hacemos entero, porque es el camino que une las
+dos formas de la serie y puede caer pedido así.
+
+**Paso A: ponerle nombre a la parte real.** El coeficiente es imaginario puro, o sea que es
+menos $j$ multiplicado por un número real. A ese número real llamémoslo $\beta_k$, para no
+arrastrar la fracción entera en cada renglón:
+
+$$\beta_k = \frac{2\sin(k\pi/2)}{(k\pi)^2} \qquad\text{y entonces}\qquad b_k = -j\,\beta_k$$
+
+**Paso B: juntar la armónica $k$ con la armónica menos $k$.** Acá está la clave de todo el
+pasaje. La serie exponencial tiene términos con índice positivo y con índice negativo, y
+**los senos y cosenos aparecen recién cuando juntás los dos de a pares**. Uno solo no
+alcanza, porque uno solo es complejo.
+
+Antes de juntarlos necesito saber cuánto vale el de índice negativo. Reemplazo menos $k$ en
+$\beta_k$: arriba el seno cambia de signo, porque el seno es impar; abajo no cambia nada,
+porque está elevado al cuadrado. Resultado:
+
+$$\beta_{-k} = -\beta_k \qquad\text{y por lo tanto}\qquad b_{-k} = +j\,\beta_k$$
+
+**Paso C: sumar los dos términos del par.** Cada término de la serie es el coeficiente por
+su exponencial:
+
+$$b_k\,e^{jk\omega_0 t} + b_{-k}\,e^{-jk\omega_0 t} = -j\beta_k\,e^{jk\omega_0 t} + j\beta_k\,e^{-jk\omega_0 t}$$
+
+Saco $-j\beta_k$ como factor común. Fijate que al sacarlo del segundo término, que tenía
+más $j$, adentro queda un menos:
+
+$$= -j\beta_k\left(e^{jk\omega_0 t} - e^{-jk\omega_0 t}\right)$$
+
+**Paso D: usar Euler.** Esa resta de exponenciales tiene nombre y es una de las dos
+identidades que hay que llevar sabidas:
+
+$$e^{j\theta} - e^{-j\theta} = 2j\sin\theta$$
+
+Reemplazo:
+
+$$= -j\beta_k\cdot 2j\sin(k\omega_0 t)$$
+
+**Paso E: resolver el producto de las dos jotas.** Menos $j$ por $j$ es menos $j$ al
+cuadrado, y $j$ al cuadrado es menos uno, así que menos por menos da **más**:
+
+$$= 2\beta_k\,\sin(k\omega_0 t)$$
+
+Y ahí está el dos que faltaba. **No salió de ninguna cuenta nueva: salió de que cada
+armónica aparece dos veces en la serie exponencial, una con índice positivo y otra con
+índice negativo.** Es el mismo dos que viste en la forma cosenoidal del apunte 5.
+
+**Paso F: reemplazar $\beta_k$ y separar lo que no depende de $k$.** El coeficiente que
+acompaña al seno es dos por $\beta_k$:
+
+$$2\beta_k = \frac{4\sin(k\pi/2)}{(k\pi)^2} = \frac{4}{\pi^2}\cdot\frac{\sin(k\pi/2)}{k^2}$$
+
+El $k\pi$ al cuadrado del denominador se abre en $k$ al cuadrado por pi al cuadrado, y el
+pi al cuadrado, que es el mismo para todas las armónicas, se va afuera del corchete junto
+con el cuatro. **Ese es el cuatro sobre pi cuadrado del libro.**
+
+**Paso G: evaluar armónica por armónica**, que es lo que termina de armar el corchete.
+Acordate de que $\omega_0$ vale pi sobre dos, así que $k\omega_0 t$ es $k$ pi $t$ sobre dos.
+
+| Para $k$ igual a… | el seno de $k\pi$ sobre dos vale… | y el término queda… |
+|---|---|---|
+| uno | uno | más seno de pi $t$ sobre dos |
+| dos | cero | **no hay término** |
+| tres | menos uno | menos un noveno de seno de tres pi $t$ sobre dos |
+| cuatro | cero | **no hay término** |
+| cinco | uno | más un veinticincoavo de seno de cinco pi $t$ sobre dos |
+
+Compará esa última columna con el corchete del libro y vas a ver que es exactamente lo
+mismo, término por término, signos incluidos. **Los signos alternados del corchete son el
+seno de $k$ pi sobre dos haciendo su trabajo**, no una convención.
 
 Y acá viene la observación que vale más que el ejercicio entero.
 
@@ -397,8 +764,36 @@ menos uno da menos uno. Es ella.
 **Paso dos: linealidad.** El valor medio es dos por un medio, menos uno: **cero**. Y los
 demás coeficientes son simplemente el doble de los del Ejemplo 7.8.
 
-**Paso tres: comparar.** Evaluando para $k$ igual a uno y a tres, da menos $j$ por dos sobre
-$k\pi$ en los impares. Que es **exactamente** lo que había salido integrando en el punto 5.
+**Paso tres: comparar.** Acá hay que hacer una cuentita que el resumen viejo se saltaba, y
+es la que convierte el resultado en algo reconocible.
+
+Duplicar los coeficientes del Ejemplo 7.8 da esto:
+
+$$2\,\frac{\sin(k\pi/2)}{k\pi}\;e^{-jk\pi/2}$$
+
+Esa exponencial todavía está escrita en forma polar y hay que abrirla. Con Euler:
+
+$$e^{-jk\pi/2} = \cos\frac{k\pi}{2} - j\sin\frac{k\pi}{2}$$
+
+Y ahora el detalle que simplifica todo: **para $k$ impar, el coseno de $k$ pi sobre dos
+vale cero.** Mirá los valores: coseno de pi sobre dos es cero, coseno de tres pi sobre dos
+es cero, y así siempre. O sea que en las armónicas impares, que son las únicas que
+sobreviven, la exponencial se queda sin parte real:
+
+$$e^{-jk\pi/2} = -j\sin\frac{k\pi}{2} \qquad (k \text{ impar})$$
+
+Lo meto en el coeficiente y junto los dos senos:
+
+$$2\,\frac{\sin(k\pi/2)}{k\pi}\cdot\left(-j\sin\frac{k\pi}{2}\right) = -j\,\frac{2\sin^2(k\pi/2)}{k\pi}$$
+
+Y el último paso es el más lindo: **para $k$ impar el seno vale uno o menos uno, y al
+cuadrado vale uno en los dos casos.** El seno al cuadrado desaparece:
+
+$$b_k = -j\,\frac{2}{k\pi} \qquad (k \text{ impar})$$
+
+Que es **exactamente** lo que había salido integrando en el punto 5. Probalo en la primera
+armónica si querés verlo con números: con $k$ igual a uno queda menos $j$ por dos sobre pi;
+con $k$ igual a tres, menos $j$ por dos sobre tres pi.
 
 Dos propiedades, tres renglones, cero integrales. Esa es la idea de todo el capítulo.
 
@@ -406,11 +801,41 @@ Dos propiedades, tres renglones, cero integrales. Esa es la idea de todo el cap�
 
 Hagámoslo con la cuadrada del 7.6, período cuatro, pulso de ancho dos.
 
-**Por izquierda**, la potencia: la señal al cuadrado vale uno durante dos unidades de cada
-cuatro. Promedio: **un medio**.
+**Por izquierda, la potencia.** La señal vale uno adentro del pulso y cero afuera, así que
+al elevarla al cuadrado sigue valiendo uno adentro y cero afuera: elevar al cuadrado no le
+hace nada a una señal que solo vale cero o uno. Entonces la integral a lo largo de un
+período es, simplemente, el ancho del pulso, que es dos. Dividido por el período, que es
+cuatro:
 
-**Por derecha**, la suma: el valor medio al cuadrado da un cuarto, y la suma de todos los
-impares da otro cuarto. Total: **un medio**. Cierra.
+$$\frac{1}{T}\int_T x^2(t)\,dt = \frac{2}{4} = \frac{1}{2}$$
+
+**Por derecha, la suma.** Acá hay que sumar los cuadrados de todas las magnitudes, y
+conviene partirla en dos pedazos porque la armónica cero se porta distinta que las demás.
+
+El primer pedazo es la armónica cero, que vale un medio. Al cuadrado:
+
+$$A_0^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}$$
+
+El segundo pedazo son todas las impares. La magnitud de cada una es uno sobre $k\pi$, así
+que al cuadrado es uno sobre $k$ al cuadrado pi al cuadrado. Y hay que contarlas **dos
+veces**, la positiva y la negativa, porque la sumatoria de Parseval va de menos infinito a
+infinito y las dos tienen la misma magnitud. Entonces:
+
+$$\sum_{k \text{ impar}} A_k^2 = 2\sum_{k=1,3,5,\ldots} \frac{1}{k^2\pi^2} = \frac{2}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \cdots\right)$$
+
+Y esa suma entre paréntesis ya apareció un par de secciones atrás, en el chequeo de la
+triangular: **la suma de los inversos de los cuadrados impares vale pi al cuadrado sobre
+ocho.** Es un número que conviene tener anotado, porque la cátedra lo usa sin avisar.
+
+$$\frac{2}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{2}{8} = \frac{1}{4}$$
+
+Los pi al cuadrado se cancelan y queda un cuarto limpio. Sumando los dos pedazos:
+
+$$\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$$
+
+Que es lo mismo que dio por izquierda. **Cierra.** Y fijate lo que acabás de verificar sin
+quererlo: la mitad de la potencia de esta señal está en la componente continua y la otra
+mitad repartida entre todas las armónicas impares juntas.
 
 Y para qué sirve además de verificar: para responder preguntas del tipo "qué porcentaje de
 la potencia está en la componente continua". Acá, la mitad. O "cuánto hay en la primera
