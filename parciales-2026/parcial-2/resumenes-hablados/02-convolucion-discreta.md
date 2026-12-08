@@ -13,6 +13,34 @@ Te aviso de entrada dónde está el peligro, porque es uno solo y es grande: **l
 de la sumatoria**. No se escriben de memoria, se deducen. Ahí se pierde el ejercicio, y de
 hecho ahí lo perdió la hoja del recuperatorio viejo que vamos a rehacer al final.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 2.1, fórmula 2.2, y así, donde el dos es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante: la ecuación
+5.15, la ecuación 5.22. Son ocho fórmulas en total. Y cuando haga falta traer algo del
+apunte anterior lo vas a escuchar como fórmula 1 punto algo, que son las del punto 1.
+
+### Las letras que vas a escuchar
+
+Son pocas y se repiten todo el tiempo, así que conviene tenerlas claras antes de arrancar.
+
+| La letra… | quiere decir… |
+|---|---|
+| $n$ | la muestra que estás mirando, la que queda libre al final |
+| $m$ | el contador de la sumatoria, que recorre todas las posiciones |
+| $k$ | cuántos lugares está corrida una delta |
+| $x[n]$ | la entrada, que siempre te la dan |
+| $h[n]$ | la respuesta al impulso, el eco del sistema |
+| $y_{zs}[n]$ | la salida de estado cero, que es lo que calculás |
+
+Falta una sola más, que no es una letra sino un símbolo: el **asterisco**, que es el signo
+de la convolución. Se escribe entre las dos señales, como si fuera una multiplicación, y no
+lo es.
+
+**Dos advertencias para el que escucha.** La primera: ese asterisco se pronuncia
+"convolucionado con", así que cada vez que escuches esa frase es el signo de la convolución
+y no una multiplicación. La segunda: la ene minúscula y la ene mayúscula suenan igual, las dos
+"ene"; acá casi siempre vas a escuchar la minúscula, que es la muestra.
+
 Vamos por partes.
 
 ## 1. Qué es la respuesta al impulso
@@ -35,7 +63,8 @@ de entrada cero, que es el punto 3.
 
 ### El caso general y por qué se simplifica
 
-El libro arranca del caso más general, la ecuación 5.15:
+**Fórmula 2.1, la respuesta al impulso en el caso más general.** Es la ecuación 5.15 del
+libro.
 
 $$H\{\delta[n-m]\} = h[n,m]$$
 
@@ -43,14 +72,29 @@ Se lee así: $h[n,m]$ es la salida en el instante $n$ cuando el impulso se aplic
 instante $m$. Dos índices, porque en general el sistema podría responder distinto según
 cuándo lo golpeás.
 
+Un detalle de notación que conviene aclarar porque no vuelve a aparecer: esa hache grande
+de afuera, la que está pegada a la llave, no es la misma hache que la de adentro. **La
+hache grande es el sistema**, la caja; aplicarla a algo quiere decir "metele esto a la caja
+y mirá qué sale". **La hache chica es la salida**, el resultado. Entonces la fórmula dice,
+palabra por palabra: metele al sistema una delta parada en $m$, y lo que sale se llama
+$h[n,m]$.
+
 Volvé a la iglesia. ¿El eco de un aplauso a las tres de la tarde es distinto del de un
 aplauso a las cinco? No, si la iglesia no cambió. Lo único que importa es **cuánto tiempo
 pasó desde el aplauso**. Eso es la invariancia en el tiempo, y es lo que hace colapsar los
 dos índices en uno solo: $h[n,m]$ se convierte en $h[n-m]$.
 
-Y ahí aparece la suma de convolución, la ecuación 5.19, que es la fórmula del punto:
+Y ahí aparece la suma de convolución.
+
+**Fórmula 2.2, la suma de convolución.** Es la ecuación 5.19 del libro, y es la fórmula de
+todo el punto.
 
 $$y_{zs}[n] = \sum_{m=-\infty}^{\infty} x[m]\,h[n-m]$$
+
+Si venís del punto 1, esto ya lo viste: es la fórmula 1.10. Y si la comparás con la
+propiedad de muestreo, que era la fórmula 1.9, vas a ver que cambió una sola letra. Donde
+la propiedad de muestreo tenía una delta, acá hay una $h$. Ese cambio de letra es todo lo
+que separa "escribir una señal en pedacitos" de "hacerla pasar por un sistema".
 
 ### Qué dice esta fórmula, desde cero
 
@@ -196,7 +240,20 @@ sale de la **causalidad del sistema**: no puede responder antes de que lo golpee
 límite inferior $m$ mayor o igual que cero sale de que **la entrada arranca en cero**. Son
 dos cosas distintas, de dos orígenes distintos, y hay que poder decir cuál es cuál.
 
+Como la última fila de esa tabla es la que vas a usar de verdad, la escribo aparte y le
+pongo número.
+
+**Fórmula 2.3, la convolución en condiciones de parcial.** Es la ecuación 5.22 del libro:
+sistema lineal, causal e invariante, y entrada que arranca en cero.
+
+$$y_{zs}[n] = \sum_{m=0}^{n} x[m]\,h[n-m]$$
+
+La diferencia con la fórmula 2.2 son los dos límites, nada más. Y ninguno de los dos se
+escribe de memoria: los dos se deducen, y la sección que viene es justamente eso.
+
 ### La convolución conmuta
+
+**Fórmula 2.4, la convolución conmuta.**
 
 $$y_{zs}[n] = x[n] * h[n] = h[n] * x[n]$$
 
@@ -294,7 +351,9 @@ es puramente aritmética: el término es un **producto**, y basta con que uno so
 factores sea cero para que el producto entero sea cero. No alcanza con que la entrada esté
 prendida si la respuesta al impulso está apagada, ni al revés.
 
-Por eso se intersecan:
+Por eso se intersecan.
+
+**Fórmula 2.5, el rango del contador cuando las dos señales son causales.**
 
 $$0 \le m \le n$$
 
@@ -302,6 +361,11 @@ Y ahora lo importante, que es de dónde salió cada extremo: **el cero de abajo 
 entrada** (paso uno) y **el $n$ de arriba lo puso la respuesta al impulso** (paso dos). Son
 dos hechos distintos, con dos orígenes distintos, y el parcial puede pedirte justamente que
 digas cuál es cuál.
+
+Fijate además que la fórmula 2.5 es exactamente lo que está escrito abajo y arriba de la
+sumatoria de la fórmula 2.3. **La fórmula 2.3 no se usa: se deduce cada vez, y lo que se
+deduce son estos dos números.** Si escribís los límites sin este razonamiento al lado,
+estás escribiendo de memoria algo que el ejercicio pide justificar.
 
 Con eso la suma ya tiene límites, y como la entrada vale uno en todo ese rango, lo único
 que queda adentro es la $h$:
@@ -549,12 +613,19 @@ dos muestras, y no la $x$, que tiene tres.
 Esta es la herramienta que resuelve los ejercicios tipo parcial en tres renglones. Si tengo
 que apostar a qué forma va a tener el ejercicio de convolución, apuesto a esta.
 
-Todo sale de una sola propiedad:
+Todo sale de una sola propiedad.
+
+**Fórmula 2.6, el atajo de las deltas.**
 
 $$x[n] * \delta[n-k] = x[n-k]$$
 
 En palabras: **convolucionar con una delta corrida es, simplemente, correr la señal.** La
 delta no deforma nada, solo mueve.
+
+Prestá atención a lo que hizo la $k$, porque es toda la fórmula. A la izquierda, la $k$
+está adentro de la delta. A la derecha, la misma $k$ está adentro de la señal. O sea que
+el corrimiento **se mudó de la delta a la señal**, con el mismo signo y el mismo número.
+Nada más que eso.
 
 Y si $k$ vale cero, queda que convolucionar con $\delta[n]$ te devuelve la misma señal. O
 sea que **la delta es el elemento neutro de la convolución**, lo que el uno es a la
@@ -576,6 +647,8 @@ los hacés de memoria te olvidás uno.
 
 Este es regalado y conviene hacerlo siempre: **la suma de las amplitudes de la salida tiene
 que dar el producto de las sumas de amplitudes de las dos entradas.**
+
+**Fórmula 2.7, el chequeo de las sumas.**
 
 $$\sum_n y[n] = \Big(\sum_n x[n]\Big)\Big(\sum_n h[n]\Big)$$
 
@@ -673,10 +746,15 @@ porque cada uno aporta a la salida.
 Es, otra vez, la misma estructura de la tabla de productos del método B. La diferencia es
 que ahora las muestras están escritas como deltas en vez de dibujadas.
 
-**Segundo, la regla de cada producto.** Todo se apoya en una sola identidad, la del atajo
-de las deltas que vimos recién:
+**Segundo, la regla de cada producto.** Todo se apoya en una sola identidad, que es la
+fórmula 2.6 con una amplitud de cada lado.
+
+**Fórmula 2.8, el producto de dos deltas con amplitud.**
 
 $$A\,\delta[n-k] \;*\; B\,\delta[n-l] \;=\; AB\,\delta[n-(k+l)]$$
+
+Acá entran dos letras nuevas: $A$ y $B$ son las amplitudes, los números que multiplican a
+cada delta, y $l$ es el corrimiento de la segunda, igual que $k$ era el de la primera.
 
 Que en castellano es: **las amplitudes se multiplican y las posiciones se suman.** Y las
 dos partes tienen su razón. Las amplitudes se multiplican porque son constantes y salen
@@ -800,14 +878,14 @@ Primero: $h[n]$ es el eco del sistema ante un solo golpe, con el sistema en repo
 siempre es respuesta de estado cero.
 
 Segundo, y es el corazón del punto: los límites de la sumatoria se **deducen** intersecando
-los soportes. De ahí sale el $u[n]$ del resultado.
+los soportes, y eso es la fórmula 2.5. De ahí sale el $u[n]$ del resultado.
 
-Tercero: la convolución con deltas es multiplicar polinomios. Las amplitudes se multiplican
-y los corrimientos se suman.
+Tercero: la convolución con deltas es multiplicar polinomios, y eso es la fórmula 2.8. Las
+amplitudes se multiplican y los corrimientos se suman.
 
 Cuarto: hay dos chequeos gratis y hay que hacer los dos. El de rango, donde los índices
-extremos se suman. Y el de la suma de amplitudes, donde el total de la salida es el
-producto de los totales.
+extremos se suman. Y el de la suma de amplitudes, que es la fórmula 2.7, donde el total de
+la salida es el producto de los totales.
 
 Y quinto: si hay condiciones iniciales, la convolución sola no alcanza. Falta la respuesta
 de entrada cero, que es el punto 3.

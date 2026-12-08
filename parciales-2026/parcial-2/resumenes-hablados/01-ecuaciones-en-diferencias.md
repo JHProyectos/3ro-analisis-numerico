@@ -17,6 +17,34 @@ Tercero: el método recursivo, que resuelve con aritmética de primaria. Cuarto:
 señales que tenés que saber de memoria. Y quinto: la propiedad de muestreo, que es la
 puerta de entrada a todo lo que viene después.
 
+**Cómo están numeradas las fórmulas acá.** Las que armamos nosotros llevan número y se
+llaman **fórmula**: fórmula 1.1, fórmula 1.2, y así, donde el uno es el número de este
+apunte. Las del libro se citan siempre con la palabra **ecuación** adelante: la ecuación
+5.1, la ecuación 5.12. Son once fórmulas en total y están todas en este apunte, así que
+cuando quieras volver sobre una te alcanza con el número.
+
+### Las letras que vas a escuchar
+
+Antes de arrancar conviene tener claro quién es quién, porque son pocas y se repiten todo
+el tiempo.
+
+| La letra… | quiere decir… |
+|---|---|
+| $n$ | el número de muestra, siempre entero |
+| $m$ | un índice auxiliar, que corre adentro de una sumatoria |
+| $N$ | el orden de la ecuación, o el largo de un pulso |
+| $x[n]$ | la entrada |
+| $y[n]$ | la salida |
+| $\delta[n]$ | el impulso unitario |
+| $u[n]$ | el escalón unitario |
+| $r[n]$ | la rampa |
+
+**Una advertencia para el que escucha.** La ene minúscula y la ene mayúscula se pronuncian
+igual, las dos suenan "ene", así que de oído no las vas a poder separar. Distinguilas por
+el contexto: la minúscula es siempre la muestra que estás mirando, la que va entre
+corchetes. La mayúscula es siempre una cantidad fija, un orden o un largo, y nunca va
+entre corchetes sola.
+
 Arranquemos.
 
 ## 1. El capítulo 5 es el capítulo 3 traducido
@@ -108,9 +136,68 @@ mismo, calculado de dos maneras.
 
 Guardá esos dos nombres, I I R y F I R, porque el parcial los usa.
 
+### La forma general, y por qué conviene conocerla
+
+Todos los ejemplos que viste hasta acá son casos particulares de una sola forma. Vale la
+pena escribirla una vez, porque después todo lo demás se lee contra ella.
+
+**Fórmula 1.1, la forma general de una ecuación en diferencias.** Todos los términos de la
+salida de un lado y todos los de la entrada del otro.
+
+$$\sum_{k=0}^{N} a_k\,y[n-k] = \sum_{r=0}^{M} b_r\,x[n-r]$$
+
+Desarrollada, que es como la vas a ver en un enunciado:
+
+$$a_0\,y[n] + a_1\,y[n-1] + \cdots + a_N\,y[n-N] = b_0\,x[n] + b_1\,x[n-1] + \cdots + b_M\,x[n-M]$$
+
+La regla para leer los subíndices es la misma de siempre: **el subíndice de cada
+coeficiente es cuántas muestras hacia atrás está el término que acompaña.** El $a_0$ va con
+la salida de hoy, el $a_1$ con la de ayer, el $a_3$ con la de hace tres muestras. Lo mismo
+del lado de la entrada con las $b$.
+
+Y ahora lo importante, que es ver que la forma general no es nada nuevo. Agarrá la caja de
+ahorro, pasá todo lo de la salida a la izquierda y mirá qué queda:
+
+$$y[n] - (1+i)\,y[n-1] = x[n]$$
+
+Comparala término por término con la forma general y leé los coeficientes.
+
+| El término… | tiene coeficiente… | y ese coeficiente se llama… |
+|---|---|---|
+| $y[n]$ | $1$ | $a_0$ |
+| $y[n-1]$ | $-(1+i)$ | $a_1$ |
+| $x[n]$ | $1$ | $b_0$ |
+
+O sea que la caja de ahorro es la fórmula 1.1 con $N$ igual a uno, $M$ igual a cero, y esos
+tres números adentro. **La forma general no se usa: se copia con los números adentro.** Eso
+va a pasar todo el tiempo de acá en adelante, así que acostumbrate ahora.
+
+Un detalle que conviene no dejar pasar: el coeficiente $a_1$ quedó **negativo**. No es un
+error. Es lo que pasa siempre que pasás un término al otro lado del igual, y es la razón
+por la que al despejar vuelve a aparecer con el signo cambiado.
+
+**Fórmula 1.2, el despeje recursivo.** Esto es la fórmula 1.1 con la salida de hoy
+despejada, y es la que vas a usar de verdad para iterar.
+
+$$y[n] = \frac{1}{a_0}\left(\sum_{r=0}^{M} b_r\,x[n-r] - \sum_{k=1}^{N} a_k\,y[n-k]\right)$$
+
+Mirá un detalle de esa sumatoria: la de la entrada arranca en cero y la de la salida
+arranca en **uno**. No es un capricho. El término con $k$ igual a cero es justamente
+$y[n]$, que es lo que estás despejando, así que ya no puede quedar del lado derecho. Por
+eso el despeje empieza en uno.
+
+Y el $a_0$ dividiendo es el que casi siempre vale uno, porque los enunciados vienen
+normalizados. Cuando vale uno, la fórmula 1.2 se simplifica a "la salida de hoy es la
+entrada menos lo que arrastrás de antes", que es exactamente lo que vas a hacer en el
+punto siguiente.
+
 ### El orden
 
 El orden es la diferencia entre el índice más alto y el índice más bajo de la salida.
+
+**Fórmula 1.3, el orden.**
+
+$$\text{orden} = (\text{índice más alto de } y) - (\text{índice más bajo de } y)$$
 
 En la caja de ahorro el más alto es $n$ y el más bajo es $n-1$. La resta da uno: es de
 primer orden. En cambio acá:
@@ -154,6 +241,10 @@ con la condición inicial $y[-1] = 4$ y con el escalón unitario como entrada.
 **Paso uno, despejar la salida de hoy.** Pasás el término atrasado al otro lado:
 
 $$y[n] = 0.5\,y[n-1] + x[n]$$
+
+Eso es la fórmula 1.2 con los números adentro: acá $a_0$ vale uno, $a_1$ vale menos cero
+coma cinco y $b_0$ vale uno. El menos de la ecuación original se convirtió en un más al
+pasar de lado, que es el signo que invierte el despeje.
 
 **Paso dos, anotar los datos.** La condición inicial es $y[-1] = 4$. La entrada es el
 escalón, así que $x[n]$ vale uno para todo $n$ mayor o igual que cero.
@@ -216,6 +307,8 @@ Tres señales. Las tenés que poder escribir sin pensar.
 
 ### El impulso unitario
 
+**Fórmula 1.4, el impulso unitario.**
+
 $$\delta[n] = \begin{cases} 1 & n = 0 \\ 0 & n \neq 0 \end{cases}$$
 
 Es la delta de Kronecker. Una sola muestra encendida, en el origen, y todo lo demás
@@ -247,6 +340,8 @@ infinito en el origen. No. Esa es la continua. La discreta vale uno.
 
 ### El escalón unitario
 
+**Fórmula 1.5, el escalón unitario.**
+
 $$u[n] = \begin{cases} 1 & n \geq 0 \\ 0 & n < 0 \end{cases}$$
 
 Atención al mayor o igual: $u[0]$ vale uno. El escalón discreto ya está prendido en el
@@ -257,14 +352,25 @@ origen, no se prende después. Es un detalle chiquito que arruina cuentas.
 Son la versión discreta de lo que ya sabés: que la delta es la derivada del escalón y que
 el escalón es la integral de la delta.
 
-La primera, la ecuación 5.10, dice que el escalón es una suma de deltas:
+**Fórmula 1.6, el escalón como suma de deltas.** Es la ecuación 5.10 del libro.
 
 $$u[n] = \sum_{m=0}^{\infty} \delta[n-m]$$
 
 Tiene sentido si lo pensás: si vas apilando un uno en la posición cero, otro en la uno,
 otro en la dos, lo que queda prendido de ahí en adelante es un escalón.
 
-La segunda, la ecuación 5.11, es la más útil de las dos:
+Desarrollada, que es como se entiende sola:
+
+$$u[n] = \delta[n] + \delta[n-1] + \delta[n-2] + \delta[n-3] + \cdots$$
+
+Probala en una muestra cualquiera, por ejemplo la dos. Ahí la única delta que está
+encendida es $\delta[n-2]$, porque es la única cuyo paréntesis se hace cero. Todas las
+demás valen cero. Así que la suma da uno, que es justo lo que tiene que valer el escalón
+en la muestra dos. Y en la muestra menos uno no se enciende ninguna, porque todas las
+deltas de la lista están en posiciones mayores o iguales que cero: la suma da cero.
+
+**Fórmula 1.7, la delta como diferencia de escalones.** Es la ecuación 5.11, y es la más
+útil de las dos.
 
 $$\delta[n] = u[n] - u[n-1]$$
 
@@ -274,6 +380,8 @@ es restarle el valor anterior.
 
 ### La rampa
 
+**Fórmula 1.8, la rampa.**
+
 $$r[n] = n\,u[n]$$
 
 Vale $n$ para $n$ mayor o igual que cero, y cero para $n$ negativo. Sube de a uno por
@@ -282,12 +390,26 @@ muestra.
 ## 5. La propiedad de muestreo
 
 Llegamos a lo más importante del punto 1. Si de todo esto te llevás una sola cosa, que sea
-esta. Es la ecuación 5.12.
+esta.
+
+**Fórmula 1.9, la propiedad de muestreo.** Es la ecuación 5.12 del libro.
 
 $$x[n] = \sum_{m=-\infty}^{\infty} x[m]\,\delta[n-m]$$
 
 En palabras: cualquier secuencia se puede escribir como una suma de impulsos desplazados,
 donde cada impulso está multiplicado por el valor que la señal tiene en ese lugar.
+
+Antes de seguir, parate en un detalle que después se cobra caro: ahí hay **dos letras
+distintas y hacen cosas distintas**. La $n$ es la muestra que estás mirando, la que te
+queda sola del lado izquierdo del igual. La $m$ es un índice mudo: corre por todas las
+posiciones, vive adentro de la sumatoria, y cuando terminás de sumar ya no está en ninguna
+parte. Podrías llamarla $k$ o $p$ y la fórmula diría exactamente lo mismo.
+
+Por eso $x[m]$ y $\delta[n-m]$ no cumplen el mismo papel. El $x[m]$ es un número, el valor
+que la señal tiene en la posición $m$. El $\delta[n-m]$ es un interruptor que se enciende
+solo cuando $n$ y $m$ coinciden. El error que se ve es escribir la $n$ donde va la $m$: ahí
+la sumatoria deja de tener sentido, porque estarías sumando sobre la misma letra que
+querés dejar libre.
 
 Suena abstracto. Desarrollada se entiende sola:
 
@@ -308,9 +430,14 @@ punto 2.
 
 El libro lo hace así en la sección 5.4. Agarra la señal escrita como suma de deltas, la
 mete adentro del sistema, usa linealidad para sacar la sumatoria afuera, y lo que queda es
-la convolución:
+la convolución.
+
+**Fórmula 1.10, la suma de convolución.**
 
 $$y_{zs}[n] = \sum_{m} x[m]\,h[n-m]$$
+
+Compará esa fórmula con la 1.9 y vas a ver que es la misma, con un solo cambio: donde
+había una delta ahora hay una $h$. Ese cambio es todo el punto 2.
 
 Dicho de otro modo: si sabés cómo responde el sistema a un solo golpe, y sabés que tu señal
 es una suma de golpes, entonces ya sabés cómo responde a cualquier cosa. Eso es la
@@ -346,8 +473,14 @@ Y verificalo siempre evaluando los dos bordes, que son dos cuentas de cinco segu
 la muestra cuatro, $u[4] - u[-1] = 1 - 0 = 1$, está adentro. En la muestra cinco,
 $u[5] - u[0] = 1 - 1 = 0$, está afuera.
 
-La regla general, por si la querés memorizada: $u[n] - u[n-N]$ dura $N$ muestras, que van
-desde cero hasta $N-1$.
+**Fórmula 1.11, el pulso de $N$ muestras.**
+
+$$p[n] = u[n] - u[n-N]$$
+
+Dura $N$ muestras, que van desde la cero hasta la $N-1$. Acá vuelve la advertencia del
+principio: la ene minúscula es la muestra que estás mirando y la ene mayúscula es el largo
+del pulso, y las dos suenan igual. En esta fórmula la mayúscula aparece una sola vez,
+adentro del segundo escalón, y es el número que tenés que elegir bien.
 
 ### La verificación de los bordes, despacio
 
@@ -433,17 +566,18 @@ Cinco cosas y terminamos.
 
 Primero: $n$ es entero y va entre corchetes. El álbum de fotos, no la película.
 
-Segundo: el orden es la distancia entre el índice más alto y el más bajo, y manda cuántas
-condiciones iniciales necesitás.
+Segundo: el orden, que es la fórmula 1.3, es la distancia entre el índice más alto y el más
+bajo, y manda cuántas condiciones iniciales necesitás.
 
-Tercero: el método recursivo resuelve valores numéricos con aritmética simple, y siempre,
-siempre se chequea con el valor de régimen permanente.
+Tercero: el método recursivo, que es la fórmula 1.2 con los números adentro, resuelve
+valores numéricos con aritmética simple, y siempre, siempre se chequea con el valor de
+régimen permanente.
 
-Cuarto: $\delta[n]$ vale uno en el origen. Esa es la diferencia con la continua, y es una
-pregunta conceptual muy probable.
+Cuarto: $\delta[n]$ vale uno en el origen, que es la fórmula 1.4. Esa es la diferencia con
+la continua, y es una pregunta conceptual muy probable.
 
-Y quinto, el más importante: la propiedad de muestreo descompone cualquier señal en deltas,
-y de ahí sale la convolución entera del punto 2.
+Y quinto, el más importante: la propiedad de muestreo, que es la fórmula 1.9, descompone
+cualquier señal en deltas, y de ahí sale la convolución entera del punto 2.
 
 Y ahora, la autoevaluación: son cinco ejercicios cortos y están acá abajo. Si los sacás,
 este punto está cerrado.
