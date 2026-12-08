@@ -674,7 +674,9 @@ achica y repite.
 
 ## 12. Respuestas armadas para el parcial
 
-Te doy la más importante, que es la que ya cayó. Las otras están en el archivo de teoría.
+Son cinco: la primera es la que ya cayó en el parcial del veinticinco de noviembre, y las
+otras cuatro son las que aparecieron en los simulacros. Cada una está pensada para que
+entre en media carilla.
 
 ### "Explique los métodos numéricos para resolver ecuaciones diferenciales"
 
@@ -698,6 +700,76 @@ además puntos anteriores. Y para ecuaciones **rígidas** se usan métodos **imp
 son estables con cualquier paso.
 
 Eso, dicho así, es media carilla y cubre la pregunta entera.
+
+### "Explique el método de Euler. Fórmula y principal limitación"
+
+Aproxima la solución avanzando sobre la recta tangente, que es la fórmula 7.3:
+
+$$y_{i+1} = y_i + f(x_i, y_i)\,h$$
+
+Es la serie de Taylor cortada en el término lineal, y por eso su error local es de orden
+$h$ al cuadrado y el global de orden $h$: es **de primer orden**.
+
+**La limitación** es que supone que la pendiente del principio del intervalo vale para todo
+el intervalo. El error se acumula paso a paso, y para achicarlo hay que usar un paso muy
+chico, o sea muchísimos pasos: dividir el paso por dos divide el error apenas por dos.
+Además, con paso grande se puede volver **inestable**: para la ecuación de prueba
+$y' = -a\,y$ el método explota si el paso supera dos sobre $a$.
+
+### "Explique Heun. ¿Qué es predictor-corrector y qué ventaja tiene sobre Euler?"
+
+Heun estima la pendiente como el **promedio** de la del principio y la del final del
+intervalo. El problema es que la del final necesita el valor nuevo, que todavía no
+conocés. Por eso va en dos tiempos: primero lo **predice** con Euler, que es la fórmula
+7.4, y después lo **corrige** con el promedio, que es la fórmula 7.5.
+
+Eso es un método **predictor-corrector**: una fórmula da una estimación inicial y otra la
+mejora. Y el corrector incluso se puede iterar, volviendo a entrar con el valor corregido
+hasta que deje de cambiar.
+
+**La ventaja sobre Euler** es que es de **segundo orden**: el error global pasa de orden
+$h$ a orden $h$ al cuadrado. Equivale a la regla del trapecio y es exacto cuando la
+solución es una parábola. En el ejemplo del libro, un solo paso baja el error del 19.3 por
+ciento al 8.2 por ciento. El precio son **dos evaluaciones** de la función por paso en vez
+de una.
+
+### "Explique Runge-Kutta de cuarto orden y por qué es el más usado"
+
+Calcula **cuatro pendientes** por paso: la primera al principio, la segunda y la tercera en
+el medio del intervalo, cada una llegando ahí con la anterior, y la cuarta al final. Y
+después las promedia con pesos uno, dos, dos, uno, que es la fórmula 7.8.
+
+Es el más usado por cuatro razones juntas.
+
+Primero, es de **cuarto orden**: el error global es de orden $h$ a la cuarta, así que
+dividir el paso por dos divide el error por dieciséis.
+
+Segundo, consigue la exactitud de la serie de Taylor de cuarto orden **sin tener que
+derivar** la función, que es justamente lo que hace impracticable a Taylor.
+
+Tercero, es **de un paso**: arranca solo con la condición inicial y te deja cambiar el paso
+cuando quieras.
+
+Y cuarto, tiene la mejor relación entre exactitud y trabajo. Los de orden más alto cuestan
+más evaluaciones de las que ganan: de quinto orden en adelante, la cuenta deja de cerrar.
+
+### "Diferencia entre métodos de un paso y de pasos múltiples. Un ejemplo de cada uno"
+
+Los **de un paso** calculan el valor nuevo usando solo el punto anterior. Si necesitan más
+información, la buscan evaluando la función en puntos intermedios **del mismo intervalo**,
+no en el pasado. Son **autoiniciables**, porque les alcanza con la condición inicial, y
+dejan cambiar el paso con facilidad. Ejemplo: Runge-Kutta de cuarto orden, o Euler, o Heun.
+
+Los **de pasos múltiples** usan varios puntos ya calculados, o sea el valor anterior y
+también los de antes, para aprovechar la curvatura que la solución ya mostró. A cambio
+necesitan menos evaluaciones de la función por paso, y dan de regalo una **estimación del
+error**, comparando lo que dice el predictor con lo que dice el corrector. La contra es que
+**no son autoiniciables**: los primeros valores hay que sacarlos con un método de un paso.
+Ejemplo: Heun sin autoinicio, cuyo predictor mira dos puntos para atrás, o
+Adams-Bashforth-Moulton.
+
+Y un detalle que suma: **todos los de pasos múltiples son predictor-corrector, pero no al
+revés.** Heun es predictor-corrector y es de un paso.
 
 ## 13. Los errores que más se cobran
 
