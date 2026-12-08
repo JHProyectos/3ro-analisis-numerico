@@ -655,28 +655,149 @@ Si de toda esta charla te llevás una sola tabla, que sea esta segunda.
 
 ## 7. Un ejemplo completo, el 5.13
 
-Este ejemplo tiene de todo: raíz doble, método B, convolución y condiciones iniciales. Te
-cuento el recorrido sin detenerme en cada cuenta, que está en el archivo original.
+Este es el ejemplo más completo del capítulo: tiene raíz doble, tiene el método de las
+constantes auxiliares, tiene convolución y tiene condiciones iniciales en índices
+negativos. Lo hacemos paso a paso, con todas las cuentas, porque es justo el que se presta
+a perderse.
 
-El sistema tiene característica $z^2 + 4z + 4$, que factoriza como $(z+2)$ al cuadrado. O
-sea **raíz doble en menos dos**. Por lo tanto la respuesta de entrada cero lleva el factor
-$n$:
+El enunciado es este. El sistema es:
+
+$$y[n+2] + 4y[n+1] + 4y[n] = x[n+2] - x[n+1]$$
+
+La entrada es $x[n] = n\,u[n]$, o sea una rampa, y las condiciones iniciales son
+$y[-2] = -1$ y $y[-1] = 1$. Se pide la respuesta completa.
+
+**Paso uno, la ecuación característica.**
+
+$$z^2 + 4z + 4 = 0 \Longrightarrow (z+2)^2 = 0 \Longrightarrow z_1 = z_2 = -2$$
+
+Raíz doble en menos dos. Por lo tanto la respuesta de entrada cero lleva el factor $n$ en
+uno de los dos términos:
 
 $$y_{zi}[n] = C_1\,n(-2)^n + C_2(-2)^n$$
 
-Y de paso, estabilidad gratis: el módulo de la raíz es dos, mayor que uno, así que el
+Y de paso, estabilidad gratis: la magnitud de la raíz es dos, mayor que uno, así que el
 sistema es **inestable**. Vas a ver que el resultado crece, y eso confirma la lectura.
 
-Después vienen las constantes auxiliares, la respuesta al impulso, y la convolución. Y acá
-hay algo que conviene saber porque tranquiliza: **el libro deja la respuesta de estado cero
+**Paso dos, las constantes auxiliares.**
+
+Acá arranca el método que vimos antes. Reescribís la misma forma pero con constantes
+nuevas, $D_1$ y $D_2$, que son el andamio, y les imponés las condiciones de la fórmula 3.7.
+El orden es dos y el coeficiente $a_2$ vale uno, así que las dos condiciones son: el valor
+en cero es cero, y el valor en uno es uno.
+
+Evaluando en cero, el término que lleva $n$ se anula solo y queda:
+
+$$y_{zi}[0] = 0 = D_2 \Longrightarrow D_2 = 0$$
+
+Evaluando en uno, y ya sabiendo que $D_2$ es cero:
+
+$$y_{zi}[1] = 1 = D_1(-2) \Longrightarrow D_1 = -\tfrac{1}{2}$$
+
+**Acá es donde más gente se pierde**, así que lo digo con todas las letras: ese menos un
+medio **no** es una constante de la respuesta real. Es andamio. Las constantes de verdad,
+$C_1$ y $C_2$, todavía no aparecieron y van a salir recién en el paso seis, de las
+condiciones iniciales del enunciado.
+
+**Paso tres, la respuesta al impulso de la excitación.**
+
+Con la fórmula 3.8, que es correr una muestra y recortar con el escalón:
+
+$$h_f[n] = -\tfrac{1}{2}(n-1)(-2)^{\,n-1}u[n-1]$$
+
+Fijate que los dos índices van en $n$ menos uno: el de adentro de la función y el del
+escalón. Ese es el olvido clásico.
+
+**Paso cuatro, pasar de la excitación a la entrada.**
+
+El lado derecho del sistema es $x[n+2] - x[n+1]$, o sea que el coeficiente $b_2$ vale uno,
+el $b_1$ vale menos uno, y el $b_0$ vale cero. Con la fórmula 3.9:
+
+$$h[n] = h_f[n+2] - h_f[n+1]$$
+
+Reemplazando:
+
+$$h[n] = -\tfrac{1}{2}(n+1)(-2)^{\,n+1}u[n+1] + \tfrac{1}{2}\,n(-2)^n u[n]$$
+
+Ahora se saca factor común. En el primer término, $(-2)^{n+1}$ es $(-2)^n$ por menos dos, y
+ese menos dos multiplicado por el menos un medio de adelante da más uno. Dejando todo
+sobre dos:
+
+$$h[n] = \frac{(-2)^n}{2}\left[\,2(n+1)u[n+1] + n\,u[n]\,\right]$$
+
+Y acá viene el detalle fino. Ese escalón $u[n+1]$ hace que el primer término viva desde $n$
+igual a menos uno. Pero en menos uno el factor $2(n+1)$ vale cero, así que el término se
+anula igual. O sea que los dos escalones se pueden unificar en $u[n]$. Sumando $2n+2$ más
+$n$, que da $3n+2$:
+
+$$h[n] = \frac{(-2)^n}{2}\,(3n+2)\,u[n]$$
+
+**Paso cinco, la respuesta de estado cero por convolución.**
+
+Convolucionás la rampa con esa respuesta al impulso. Los dos escalones recortan la
+sumatoria entre cero y $n$, igual que siempre:
+
+$$y_{zs}[n] = \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+
+Y acá hay algo que conviene saber porque tranquiliza: **el libro deja esta respuesta
 escrita como sumatoria, sin cerrarla.** A veces no hay forma cerrada simple y lo que se
 pide son los primeros términos. Si en el parcial te pasa eso, dejar la sumatoria planteada
-y evaluar los primeros valores es una respuesta válida.
+y evaluar los primeros valores es una respuesta válida y completa.
 
-La respuesta total da la secuencia cero, menos tres, trece, menos treinta y nueve. Fijate
-dos cosas: **los signos alternan**, porque la raíz es negativa, y **los módulos crecen**,
-porque es mayor que uno en magnitud. Las dos lecturas que veníamos anunciando, juntas en un
-mismo resultado.
+Evaluando a mano los primeros cuatro:
+
+$$y_{zs}[0] = 0,\quad y_{zs}[1] = 1,\quad y_{zs}[2] = -3,\quad y_{zs}[3] = 9$$
+
+El de índice uno, por ejemplo, sale de un medio por dos, que es uno. El de índice dos sale
+de un medio por cuatro menos diez, que es menos tres.
+
+**Paso seis, las condiciones iniciales sobre la respuesta total.**
+
+La total es la suma de las dos:
+
+$$y[n] = C_1\,n(-2)^n + C_2(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+
+Y ahora el truco que hace que esto funcione: las condiciones están en índices **negativos**,
+menos uno y menos dos. Para esos índices **la sumatoria está vacía**, porque arranca en
+cero y terminaría en un número menor que cero. O sea que vale cero y la parte de estado
+cero desaparece. Te quedan dos ecuaciones con solo $C_1$ y $C_2$.
+
+En menos uno, $(-2)^{-1}$ vale menos un medio:
+
+$$y[-1] = 1 = C_1(-1)\left(-\tfrac{1}{2}\right) + C_2\left(-\tfrac{1}{2}\right) = \tfrac{C_1}{2} - \tfrac{C_2}{2}$$
+
+que es lo mismo que decir $C_1 - C_2 = 2$.
+
+En menos dos, $(-2)^{-2}$ vale un cuarto:
+
+$$y[-2] = -1 = C_1(-2)\left(\tfrac{1}{4}\right) + C_2\left(\tfrac{1}{4}\right) = -\tfrac{C_1}{2} + \tfrac{C_2}{4}$$
+
+Sustituís $C_2 = C_1 - 2$ en la segunda, multiplicás todo por cuatro y te queda
+$-C_1 - 2 = -4$, o sea:
+
+$$C_1 = 2,\qquad C_2 = 0$$
+
+**La respuesta completa**, entonces:
+
+$$y[n] = 2n(-2)^n + \frac{1}{2}\sum_{m=0}^{n}(n-m)(3m+2)(-2)^m$$
+
+**Paso siete, el chequeo.**
+
+Armá la tabla de los primeros valores sumando las dos columnas:
+
+| Para este índice… | la entrada cero vale… | el estado cero vale… | y la total vale… |
+|---|---|---|---|
+| cero… | cero… | cero… | cero… |
+| uno… | menos cuatro… | uno… | menos tres… |
+| dos… | dieciséis… | menos tres… | trece… |
+| tres… | menos cuarenta y ocho… | nueve… | menos treinta y nueve… |
+
+Cero, menos tres, trece, menos treinta y nueve. Es exactamente lo que da el libro, que
+sigue con ciento cinco y menos doscientos sesenta y tres.
+
+Fijate dos cosas en esa secuencia: **los signos alternan**, porque la raíz es negativa, y
+**los módulos crecen**, porque la magnitud de la raíz es mayor que uno. Las dos lecturas
+que veníamos anunciando, juntas en un mismo resultado.
 
 Y el chequeo rápido de siempre: verificá que la respuesta de estado cero valga cero en el
 origen. Es la propiedad que define el estado cero, igual que en continuo.
