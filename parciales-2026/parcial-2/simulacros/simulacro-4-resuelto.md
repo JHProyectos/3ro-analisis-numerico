@@ -80,10 +80,7 @@ $h[n] = 0{,}25\,h[n-1]$: ya no entra nada de afuera, cada valor es el anterior p
 $0{,}25$. Ese "multiplicarse por $0{,}25$ en cada paso" es el **modo natural**: la forma
 propia de moverse del sistema, que no depende de la entrada. Como el eco que se apaga.
 
-**De dónde sale el $0{,}25$ y qué es "pasar a adelantos".** El $0{,}25$ no sale de
-ninguna cuenta: **ya está en el enunciado**, es el número que multiplica a $y[n-1]$ en
-$y[n] - \mathbf{0{,}25}\,y[n-1] = x[n] - 2x[n-1]$. Los adelantos y la característica
-solo lo copian a otro lugar. Mecánicamente:
+**Qué es "pasar a adelantos".** Mecánicamente:
 
 *Paso a — tirar el lado de la $x$.* La característica describe al sistema sin entrada:
 $y[n] - 0{,}25\,y[n-1] = 0$.
@@ -108,11 +105,6 @@ corchete es el exponente: $y[n+1] \to z^1 = z$, $y[n] \to z^0 = 1$. **Los coefic
 se quedan donde estaban:**
 
 $$1 \cdot \underbrace{y[n+1]}_{\to\, z} - 0{,}25 \cdot \underbrace{y[n]}_{\to\, 1} = 0 \ \Longrightarrow\ z - 0{,}25 = 0 \ \Longrightarrow\ z = 0{,}25$$
-
-**Por qué tiene sentido que sea justo ese número.** Despejando la original sin entrada,
-$y[n] = 0{,}25\,y[n-1]$: "cada valor es $0{,}25$ veces el anterior". El coeficiente del
-enunciado **es** el factor por el que se multiplica la salida en cada paso; la
-característica es la forma de leerlo, y en 2º orden, donde no se ve a ojo, la única.
 
 **La receta es siempre igual.** Simulacro 5b, $y[n] - y[n-1] + 0{,}24\,y[n-2] = x[n]$:
 sin entrada, $y[n] - y[n-1] + 0{,}24\,y[n-2] = 0$; el más atrasado es $n-2$, así que se
