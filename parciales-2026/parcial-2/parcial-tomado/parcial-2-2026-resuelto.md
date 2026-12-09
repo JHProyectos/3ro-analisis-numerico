@@ -97,9 +97,12 @@ Recursivo. Se despeja la salida actual:
 
 $$y[n] = -2\,y[n-1] + x[n] + x[n-1]$$
 
-Con $x[n]=\delta[n]$ y $y[n]=0$ para $n<0$:
+Con $x[n]=\delta[n]$ la salida pasa a llamarse $h[n]$, y con reposo inicial $h[n]=0$
+para $n<0$. Conviene escribir la ecuación ya reemplazada, así no se mezclan las letras:
 
-| $n$ | $-2y[n-1]$ | $x[n]$ | $x[n-1]$ | $h[n]$ |
+$$h[n] = -2\,h[n-1] + \delta[n] + \delta[n-1]$$
+
+| $n$ | $-2h[n-1]$ | $\delta[n]$ | $\delta[n-1]$ | $h[n]$ |
 |---|---|---|---|---|
 | 0 | $-2(0)=0$ | $1$ | $0$ | $\mathbf{1}$ |
 | 1 | $-2(1)=-2$ | $0$ | $1$ | $\mathbf{-1}$ |
@@ -149,7 +152,9 @@ $$y[n] = 0{,}5\,y[n-2] + 2x[n] - x[n-2]$$
 
 Con $x[n]=\delta[n]$ y reposo inicial:
 
-| $n$ | $0{,}5\,y[n-2]$ | $2x[n]$ | $-x[n-2]$ | $h[n]$ |
+$$h[n] = 0{,}5\,h[n-2] + 2\,\delta[n] - \delta[n-2]$$
+
+| $n$ | $0{,}5\,h[n-2]$ | $2\delta[n]$ | $-\delta[n-2]$ | $h[n]$ |
 |---|---|---|---|---|
 | 0 | $0{,}5(0)=0$ | $2$ | $0$ | $\mathbf{2}$ |
 | 1 | $0{,}5(0)=0$ | $0$ | $0$ | $\mathbf{0}$ |
